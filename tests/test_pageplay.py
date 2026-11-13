@@ -5,7 +5,7 @@ from umber import checks, color, cvd, pageplay, palettepage, readability
 P = load_real_palette()
 CORE = REPO / "tools/umber/play_core.js"
 BASE = {"colors": P.colors, "ansi": P.ansi}
-DATA = pageplay.data(P)
+DATA = json.loads(pageplay.data_block(P))   # what the page carries: keys sorted
 PAGE = palettepage.render(P)
 STYLE = re.search(r"<style>(.*?)</style>", PAGE, re.S).group(1)
 
@@ -46,7 +46,7 @@ class CoreParityTest(unittest.TestCase):
             self.assertLess(color.luminance(down), color.luminance(P.colors[name]))
 
     def test_hex_field_input(self):
-        self.assertEqual(node("p.map(U.parseHex)", ["#12", "red", "#e08374", "E08374"]), [None, None, [224, 131, 116], None])
+        self.assertEqual(node("p.map(U.parseHex)", ["#12", "red", "#e08374", "E08374"]), [None, None, [224, 131, 116], [224, 131, 116]])
 
     def test_the_base_palette_has_no_findings(self):
         self.assertEqual(node("U.evaluate(U.resolve(p.base, {}, p.data), p.data)", {"base": BASE, "data": DATA}), [])
@@ -59,6 +59,71 @@ class CoreParityTest(unittest.TestCase):
         self.assertIn(("away", "red_elsewhere"), keys({"roles": {"syntax.keyword": "red"}}))
         self.assertIn(("away", "uneven"), keys({"colors": {"yellow": {"dl": 8}}}))
         self.assertIn(("away", "bg_too_dark"), keys({"colors": {"bg": {"dl": -6}}}))
+
+    def test_more_findings(self):
+        def found(state):
+            return node("U.evaluate(U.resolve(p.base, p.state, p.data), p.data).map(f => [f.level, f.key, f.at, f.text])",
+                        {"base": BASE, "data": DATA, "state": state})
+        def keys(state):
+            return [(lv, k, at) for lv, k, at, _ in found(state)]
+        self.assertIn(("away", "too_bright", "text_bright"), keys({"colors": {"text_bright": {"dl": 5}}}))
+        saturated = [t for lv, k, at, t in found({"colors": {"red": {"dc": 50}}}) if k == "too_saturated"]
+        self.assertEqual(len(saturated), 1)
+        self.assertRegex(saturated[0], r"% more colorful .* the limit is 15 %")
+        self.assertIn("too_close", [k for _, k, _ in keys({"colors": {"blue": {"dl": 3}}})])
+        self.assertIn(("away", "uneven", "orange"), keys({"colors": {"orange": {"dl": 10}}}))
+        self.assertNotIn("uneven", [k for _, k, _ in keys({"colors": {"red": {"dl": -3}}})])   # red sits low on purpose
+        dark = [t for _, k, _, t in found({"colors": {"blue": {"dl": -3}}}) if k == "uneven"]
+        self.assertTrue(dark and "below" in dark[0] and "loud" not in dark[0], dark)
+
+    def test_a_role_on_another_color_keeps_its_floor(self):
+        def floors(state):
+            return [(k, at) for lv, k, at in node("U.evaluate(U.resolve(p.base, p.state, p.data), p.data).map(f => [f.level, f.key, f.at])",
+                                                  {"base": BASE, "data": DATA, "state": state}) if lv == "floor"]
+        self.assertIn(("syntax.comment on ui.bg", "syntax.comment"), floors({"roles": {"syntax.comment": "inactive"}}))
+        self.assertIn(("ui.focus on ui.bg", "ui.focus"), floors({"roles": {"ui.focus": "inactive"}}))
+        self.assertTrue(any(at == "ui.bg" for _, at in floors({"roles": {"ui.bg": "text"}})))
+        self.assertTrue(any(at == "ui.text" for _, at in floors({"roles": {"ui.text": "bg_dim"}})))
+
+    def test_one_message_per_control_under_the_control_used(self):
+        def summary(state):
+            return node("U.summarize(U.evaluate(U.resolve(p.base, p.state, p.data), p.data), p.data)",
+                        {"base": BASE, "data": DATA, "state": state})
+        muted = summary({"colors": {"muted": {"dl": -5}}})
+        self.assertEqual([(m["level"], m["at"]) for m in muted], [("floor", "muted")])
+        self.assertTrue(muted[0]["text"].startswith("Too little contrast for muted on "), muted[0]["text"])
+        self.assertIn("And 6 more places", muted[0]["text"])
+        focus = summary({"roles": {"ui.focus": "green"}})
+        self.assertEqual([(m["level"], m["at"]) for m in focus], [("away", "ui.focus")])
+        self.assertIn("added lines, success marks, inline code and strings", focus[0]["text"])
+        red = summary({"colors": {"red": {"dl": -10}}})
+        self.assertEqual({m["at"] for m in red}, {"red"})              # no copy under bg for the terminal's red
+
+    def test_messages_are_plain_and_true(self):
+        states = [{"colors": {"muted": {"dl": -5}}}, {"colors": {"bg": {"dl": 6}}}, {"colors": {"bg": {"dl": -6}}},
+                  {"colors": {"red": {"dc": 50}, "blue": {"dl": 3}, "dim_text": {"dl": -3}}},
+                  {"roles": {"ui.focus": "green", "syntax.keyword": "red", "diag.ok": "orange"}},
+                  {"roles": {"ui.selection_bg": "text"}}, {"tints": {"diff": 0.4, "search": 0.4}}]
+        texts = []
+        for state in states:
+            r = "U.resolve(p.base, p.state, p.data)"
+            texts += node(f"(() => {{ const f = U.evaluate({r}, p.data); return f.map(x => x.text).concat(U.summarize(f, p.data).map(x => x.text)); }})()",
+                          {"base": BASE, "data": DATA, "state": state})
+        self.assertGreater(len(texts), 20)
+        for text in texts:
+            self.assertIsNone(re.search(r"\(E\d\)|chroma|\b(?:syntax|ui|diag|term|ansi)\.[a-z]|\{\w+\}", text), text)
+            for label, pattern in checks.WORDING_PATTERNS:
+                self.assertIsNone(pattern.search(text), label)
+        moved = " ".join(node("U.evaluate(U.resolve(p.base, p.state, p.data), p.data).map(f => f.text)",
+                              {"base": BASE, "data": DATA, "state": {"colors": {"bg": {"dl": 6}}}}))
+        self.assertNotIn("brightest base accent", moved)                 # the base band does not hold on a new background
+        refused = node("U.evaluate(U.resolve(p.base, p.state, p.data), p.data).map(f => f.text)",
+                       {"base": BASE, "data": DATA, "state": {"roles": {"syntax.keyword": "orange"}}})
+        self.assertTrue(any("palette file does not accept red or orange" in t for t in refused), refused)
+
+    def test_numbers_never_look_equal_when_they_differ(self):
+        self.assertEqual(node("p.map(([a,b]) => U.distinct(a,b))", [[4.47, 4.5], [4.2, 4.5], [4.499, 4.5], [9.71, 9.3]]),
+                         [["4.47", "4.5"], ["4.2", "4.5"], ["4.499", "4.5"], ["9.7", "9.3"]])
 
     def test_saved_changes_that_no_longer_fit_are_dropped(self):
         saved = {"colors": {"pink": {"dl": 3}, "muted": {"dl": 999}, "red": {"hex": "nope"}, "orange": {"dl": 6}},
@@ -89,9 +154,35 @@ class DataTest(unittest.TestCase):
     def test_data_mirrors_the_palette_and_the_measured_pairs(self):
         d = pageplay.data(P)
         self.assertEqual(d["roles"], P.roles)
-        self.assertEqual([tuple(p) for p in d["pairs"]], readability.PAIRS)
-        self.assertEqual(set(d["messages"]), {"floor", "too_bright", "uneven", "too_saturated", "bg_too_dark", "too_close", "red_elsewhere", "focus_shared"})
+        owned = set(P.colors.values())
+        self.assertEqual([tuple(p) for p in d["pairs"]],
+                         [p for p in readability.PAIRS if not (p[1].startswith("ansi.") and P.ansi[p[1][5:]] in owned)])
+        self.assertNotIn("ansi.red on bg", [p[0] for p in d["pairs"]])
+        self.assertIn("ansi.bright_red on bg", [p[0] for p in d["pairs"]])
+        self.assertEqual(set(d["messages"]), {"floor", "more", "too_bright", "uneven_bright", "uneven_dark", "uneven_spread",
+                                              "too_saturated", "bg_too_dark", "too_close", "red_elsewhere", "focus_shared", "refused"})
         self.assertIsNone(re.search(r"#[0-9A-Fa-f]{6}", json.dumps(d)))
+
+    def test_role_pairs_keep_their_base_colors_floor(self):
+        pairs = {p[0]: p for p in pageplay.role_pairs(P)}
+        self.assertEqual(pairs["syntax.comment on ui.bg"][3], 4.5)
+        self.assertEqual(pairs["ui.focus on ui.surface"][3], 3.0)
+        self.assertEqual(pairs["ui.selection_fg on ui.selection_bg"][1:], ["ui.selection_fg", "ui.selection_bg", 4.5])
+        self.assertIn("ui.text_dim on ui.bg", pairs)
+        self.assertNotIn("ui.text_dim on ui.surface", pairs)   # dim_text is only measured on bg
+        self.assertNotIn("ui.border on ui.bg", pairs)          # lines and icons carry no text
+        for label, fg, bg, minimum in pairs.values():
+            self.assertGreaterEqual(color.contrast(P.resolve(fg), P.resolve(bg)), minimum, label)
+
+    def test_every_background_and_role_has_plain_words(self):
+        d = pageplay.data(P)
+        for _, fg, bg, _ in d["pairs"] + d["role_pairs"]:
+            self.assertIn(bg, d["places"])
+            if "." in fg:
+                self.assertIn(fg, d["words"])
+        for contract, roles in P.roles.items():
+            for role in roles:
+                self.assertIn(f"{contract}.{role}", d["words"])
 
     def test_message_wording(self):
         text = " ".join(pageplay.MESSAGES.values())
@@ -140,6 +231,25 @@ class PanelTest(unittest.TestCase):
             for value in m[0]:
                 self.assertIn(f"{value:g}", block)
 
+    def test_every_tint_has_a_place_for_its_messages(self):
+        for name in P.tints:
+            self.assertRegex(PAGE, rf'<div class="pt" data-at="tint\.{name}">.*?<div class="pms"></div></div>')
+
+    def test_the_footer_focus_ring_is_fixed(self):
+        rule = re.search(r"body\.play \.pfoot :focus-visible\s*\{([^}]*)\}", STYLE).group(1)
+        self.assertEqual(re.findall(r"var\(--(?!fixed-)", rule), [])
+        self.assertIn("var(--fixed-text)", rule)
+
+    def test_the_role_menus_fit_their_longest_name(self):
+        columns = re.search(r"body\.play \.pr \{[^}]*grid-template-columns: ([^;]*);", STYLE).group(1)
+        self.assertGreaterEqual(int(columns.split()[-1].removesuffix("px")), 160)   # "text_bright (base)" in full
+
+    def test_the_demo_stacks_by_its_own_width(self):
+        self.assertRegex(STYLE, r"\.win \{ container: demo / inline-size;")
+        narrow = re.search(r"@container demo \(max-width: (\d+)px\) \{([^@]*)\}\n", STYLE)
+        self.assertIn(".body, .low { grid-template-columns: minmax(0, 1fr); }", narrow.group(2))
+        self.assertRegex(STYLE, r"@container demo \(max-width: \d+px\) \{\s*\.pop \{ display: none; \}")
+
     def test_the_data_block_is_the_data(self):
         block = re.search(r'<script type="application/json" id="play-data">(.*?)</script>', PAGE, re.S).group(1)
         self.assertEqual(json.loads(block), json.loads(json.dumps(pageplay.data(P))))
@@ -153,6 +263,9 @@ class WiringTest(unittest.TestCase):
         self.assertIn("UmberPlay.sanitize(", ui)
         self.assertIn("aria-invalid", ui)
         self.assertNotIn("innerHTML", ui)                # text goes in as text
+        self.assertNotIn("Rebuild", ui)                  # the self-check warning speaks to visitors
+        self.assertIn("#terminal .two", ui)              # View as covers the samples below the demo
+        self.assertIn("U.summarize(", ui)
 
     @unittest.skipUnless(shutil.which("node"), "Node is not installed")
     def test_both_scripts_parse(self):

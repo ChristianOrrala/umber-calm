@@ -10,25 +10,70 @@ import json
 from pathlib import Path
 
 from . import color, cvd, palettepage, readability
-from .palette import Palette
+from .palette import RESERVED_SYNTAX, Palette
 
-# One template per finding; placeholders are filled by the script. Mechanism only: what the eye sees, never an outcome.
+# Templates the script fills. Plain words, mechanism only: what the eye sees, never an outcome.
 MESSAGES: dict[str, str] = {
-    "floor": "{name} is {value}, the floor is {floor}",
-    "too_bright": ("{name} is {value} on the background, brighter than text_bright in the base ({high}). "
+    "floor": "Too little contrast for {name} on {place}: {value}, needs {floor}.",
+    "more": " And {count} more {what}, listed under Your changes.",
+    "too_bright": ("{name} is {value} on the main background, brighter than text_bright in the base ({high}). "
                    "Very bright text on a dark background tends to glow at its edges."),
-    "uneven": "{name} is at {value}; the other accents sit between {low} and {high}. One loud accent pulls the eye from the rest.",
-    "too_saturated": ("{name} has a chroma of {value}, above {high} (15 % past the most saturated base accent). "
+    "uneven_bright": ("{name} is {value} on the main background, above the {high} of the brightest base accent. "
+                      "One loud accent pulls the eye from the rest."),
+    "uneven_dark": ("{name} is {value} on the main background, below the {low} of the dimmest base accent. "
+                    "It recedes, so what it colors is harder to pick out."),
+    "uneven_spread": ("On this background the accents run from {low} ({lowname}) to {high} ({highname}), further apart "
+                      "than in the base. One loud accent pulls the eye from the rest."),
+    "too_saturated": ("{name} is {value} % more colorful than the most colorful base accent; the limit is {limit} %. "
                       "Strong color on a dark background looks louder than its contrast says."),
-    "bg_too_dark": ("bg has a lightness of {value}, darker than bg_dim in the base ({floor}). A larger jump between "
-                    "background and text makes the eye adapt again each time it moves between them."),
-    "too_close": "{name} and {other} are {value} apart; the closest base pair is {low}. Colors this close are hard to tell apart.",
-    "red_elsewhere": "{role} uses red. In Umber Calm red only means errors and deletions, so anything red reads as a problem.",
-    "focus_shared": ("{role} also uses {name}, the focus color. In Umber Calm the focus color only marks where you are, "
-                     "so a second use competes with it."),
+    "bg_too_dark": ("The main background is darker than bg_dim, the darkest base color (lightness {value} against {floor}). "
+                    "A larger jump between background and text makes the eye adapt again each time it moves between them."),
+    "too_close": ("{name} and {other} are hard to tell apart: their difference is {value}, less than between any two "
+                  "base accents ({low})."),
+    "red_elsewhere": "Red now colors {role}. In Umber Calm red only means errors and deletions, so anything red reads as a problem.",
+    "focus_shared": ("{name} is the focus color and now also colors {roles}. In Umber Calm the focus color only marks "
+                     "where you are, so a second use competes with it."),
+    "refused": "The palette file does not accept red or orange for code coloring, so a build stops on this change.",
 }
 
-RESERVED = {"red_roles": ["diag.error", "diag.diff_delete"], "focus_roles": ["ui.focus", "term.cursor"]}
+RESERVED = {"red_roles": ["diag.error", "diag.diff_delete"], "focus_roles": ["ui.focus", "term.cursor"],
+            "syntax": list(RESERVED_SYNTAX)}
+SATURATION_MARGIN = 0.15
+
+# What each role colors, in the words a newcomer uses; the page never shows a role key to explain a finding.
+WORDS: dict[str, str] = {
+    "syntax.keyword": "keywords", "syntax.preproc": "decorators", "syntax.function": "function names",
+    "syntax.tag": "tags", "syntax.type": "type names", "syntax.namespace": "namespaces",
+    "syntax.attribute": "attributes", "syntax.string": "strings", "syntax.escape": "escape sequences",
+    "syntax.constant": "constants and numbers", "syntax.builtin": "built-in names", "syntax.variable": "variables",
+    "syntax.operator": "operators and punctuation", "syntax.comment": "comments", "syntax.heading": "headings",
+    "syntax.link": "links", "syntax.code": "inline code",
+    "ui.bg": "the main background", "ui.surface": "panels", "ui.chrome": "tab bars and gutters",
+    "ui.selection_bg": "the selection", "ui.selection_fg": "selected text", "ui.border_strong": "strong borders",
+    "ui.border": "thin borders", "ui.text": "ordinary text", "ui.text_secondary": "secondary text",
+    "ui.line_number": "line numbers", "ui.line_number_active": "the current line number",
+    "ui.text_dim": "the least important text", "ui.focus": "the focus marks",
+    "diag.error": "errors", "diag.warning": "warnings", "diag.info": "information messages", "diag.hint": "hints",
+    "diag.ok": "success marks", "diag.diff_add": "added lines", "diag.diff_delete": "deleted lines",
+    "diag.diff_change": "changed lines", "diag.search": "the current search match",
+    "term.background": "the terminal background", "term.foreground": "terminal text", "term.cursor": "the terminal cursor",
+    "term.cursor_text": "the text under the cursor", "term.selection_bg": "the terminal selection",
+    "term.selection_fg": "selected terminal text",
+    **{f"ansi.bright_{c}": f"bright {c} in the terminal" for c in ("red", "green", "yellow", "blue", "magenta", "cyan")},
+}
+
+# Every background a pair is measured on, named the way the page names it.
+_DIFF_WORDS = {"add": ("an added word", "an added line"), "delete": ("a deleted word", "a deleted line"),
+               "change": ("a changed word", "a changed line")}
+PLACES: dict[str, str] = {
+    "bg": "the main background", "surface": "panels", "overlay": "selected text", "bg_dim": "your messages",
+    "ui.bg": "the main background", "ui.surface": "panels", "ui.selection_bg": "selected text",
+    "diag.search": "the current search match", "term.cursor": "the cursor",
+    "blend:diag.search:bg:tint.search": "a search match",
+    **{f"blend:diag.diff_{k}:bg:tint.diff": w[0] for k, w in _DIFF_WORDS.items()},
+    **{f"blend:diag.diff_{k}:bg:tint.diag": w[1] for k, w in _DIFF_WORDS.items()},
+    **{f"blend:diag.{s}:bg:tint.diag": f"{a} {s} line" for s, a in (("error", "an"), ("warning", "a"), ("info", "an"), ("hint", "a"))},
+}
 
 
 def _group(title: str) -> tuple[str, ...]:
@@ -43,7 +88,8 @@ def thresholds(pal: Palette) -> dict:
     return {
         "too_bright": color.contrast(pal.colors["text_bright"], bg),
         "band": [min(band), max(band)],
-        "max_chroma": 1.15 * max(_chroma(hx) for hx in accents),
+        "max_chroma": (1 + SATURATION_MARGIN) * max(_chroma(hx) for hx in accents),
+        "chroma_margin": SATURATION_MARGIN,
         "bg_min_l": color._oklab(pal.colors["bg_dim"])[0],
         "min_delta_e": min(color.delta_e_ok(a, b) for i, a in enumerate(accents) for b in accents[i + 1:]),
     }
@@ -54,6 +100,33 @@ def _chroma(hx: str) -> float:
     return (a * a + b * b) ** 0.5
 
 
+def pairs(pal: Palette) -> list[list]:
+    """The measured pairs, without the terminal slots that are palette colors: their color's own pairs cover them."""
+    owned = set(pal.colors.values())
+    return [list(p) for p in readability.PAIRS
+            if not (p[1].startswith("ansi.") and pal.ansi[p[1].removeprefix("ansi.")] in owned)]
+
+
+def role_pairs(pal: Palette) -> list[list]:
+    """A role that carries text, an accent or focus keeps its base color's floor when it gets another color.
+
+    The floor is the lowest its base color meets on `bg` or `surface`, measured on the `ui.bg` and `ui.surface` roles
+    where the base color is measured (on both when it has neither); `ui.selection_fg` is also measured on the selection.
+    """
+    out, carries_text = [], set(_group("Text")) | set(_group("Accents"))
+    for contract, roles in pal.roles.items():
+        for role, name in roles.items():
+            if name not in carries_text:
+                continue
+            own = {bg: m for _, fg, bg, m in readability.PAIRS if fg == name and bg in ("bg", "surface")}
+            floor = min(own.values()) if own else min(m for _, fg, _, m in readability.PAIRS if fg == name)
+            for bg in own or ("bg", "surface"):
+                out.append([f"{contract}.{role} on ui.{bg}", f"{contract}.{role}", f"ui.{bg}", floor])
+    selection = min(m for _, fg, bg, m in readability.PAIRS if fg == pal.roles["ui"]["selection_fg"] and bg == "overlay")
+    out.append(["ui.selection_fg on ui.selection_bg", "ui.selection_fg", "ui.selection_bg", selection])
+    return out
+
+
 def data(pal: Palette) -> dict:
     """What the script needs besides the colors, which it reads from the page's variables."""
     return {
@@ -61,13 +134,16 @@ def data(pal: Palette) -> dict:
         "groups": [[title, list(names)] for title, names in palettepage.GROUPS],
         "roles": pal.roles,
         "tints": pal.tints,
-        "pairs": [list(p) for p in readability.PAIRS],
+        "pairs": pairs(pal),
+        "role_pairs": role_pairs(pal),
         "blends": [[var, *spec.split(":")[1:]] for var, spec in palettepage.BLENDS],
         "states": [[s.label, s.bg, s.fg] for s in palettepage._STATE_SPECS],
         "accents": list(readability.ACCENTS),
         "thresholds": thresholds(pal),
         "reserved": RESERVED,
         "messages": MESSAGES,
+        "words": WORDS,
+        "places": PLACES,
         "families": palettepage.FAMILIES,
     }
 
@@ -123,9 +199,9 @@ def panel(pal: Palette) -> str:
     out.append('<details class="sec"><summary>Tint strength <span data-count="tints"></span></summary>\n')
     for name, label in _TINT_LABELS:
         value = round(pal.tints[name] * 100)
-        out.append(f'<div class="pt"><label for="tint-{name}">{label}</label>'
+        out.append(f'<div class="pt" data-at="tint.{name}"><label for="tint-{name}">{label}</label>'
                    f'<input type="range" id="tint-{name}" data-tint="{name}" min="0" max="40" value="{value}">'
-                   f'<span class="v">{value} %</span></div>\n')
+                   f'<span class="v">{value} %</span><div class="pms"></div></div>\n')
     out.append('</details>\n<details class="sec"><summary>Your changes</summary>\n<pre id="play-out"></pre>\n</details>\n'
                '<div class="pfoot"><p id="play-count"></p>'
                '<button type="button" id="play-undo" disabled>Undo</button>'
@@ -182,7 +258,8 @@ body.play .pc .more[open] { grid-column: 1 / -1; }
 body.play .pc .more[open] > summary { text-align: right; }
 body.play .mx { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 8px; align-items: center; padding: 2px 0 6px 24px; }
 body.play .mx label { color: var(--ui-text_secondary); }
-body.play .pr { display: grid; grid-template-columns: 16px minmax(0, 1fr) 128px; gap: 2px 8px; align-items: center; padding: 3px 14px; font-family: var(--mono); font-size: .75rem; }
+body.play .pr { display: grid; grid-template-columns: 16px minmax(0, 1fr) 168px; gap: 2px 8px; align-items: center; padding: 3px 14px; font-family: var(--mono); font-size: .75rem; }
+body.play .pr select { width: 100%; }
 body.play .pt { display: grid; grid-template-columns: 128px minmax(0, 1fr) 44px; gap: 8px; align-items: center; padding: 3px 14px; }
 body.play .pc.changed .n, body.play .pr.changed .n { color: var(--page-emphasis); }
 body.play .pc.changed .n::after, body.play .pr.changed .n::after { content: " \\2022"; }
@@ -199,6 +276,7 @@ body.play .pfoot p:last-child { margin: 8px 0 0; }
 body.play .pfoot p:empty { display: none; }
 body.play .pfoot button { margin: 0 6px 0 0; background: var(--fixed-bg); color: var(--fixed-text); border: 1px solid var(--fixed-border); border-radius: 4px; padding: 3px 10px; font: inherit; cursor: pointer; }
 body.play .pfoot button:disabled { border-style: dashed; cursor: default; }
+body.play .pfoot :focus-visible { outline: 1px solid var(--fixed-text); outline-offset: 2px; }
 body.play .was { margin-right: 6px; text-decoration: line-through; color: var(--ui-text_dim); }
 """
 

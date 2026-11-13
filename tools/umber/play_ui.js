@@ -4,7 +4,8 @@
   "use strict";
   const UmberPlay = globalThis.UmberPlay, U = UmberPlay;
   const KEY = "umber-calm-play-v1";
-  const MISMATCH = "This page's numbers do not match its build. Rebuild the page.";
+  const MISMATCH = "Editing is turned off on this copy of the page: its script and its numbers disagree. "
+    + "Everything shown is the palette as it was built.";
   const doc = document, rootEl = doc.documentElement;
   const panel = doc.getElementById("play"), status = doc.getElementById("play-status");
   const out = doc.getElementById("play-out"), count = doc.getElementById("play-count");
@@ -135,7 +136,8 @@
   }
 
   function controlRow(at) {
-    return panel.querySelector('[data-color="' + at + '"]') || panel.querySelector('[data-role="' + at + '"]');
+    return panel.querySelector('[data-color="' + at + '"]') || panel.querySelector('[data-role="' + at + '"]')
+      || panel.querySelector('[data-at="' + at + '"]');
   }
 
   // 5. Everything on the page from the state: variables, controls, table, states, findings, the text.
@@ -187,16 +189,23 @@
     });
     states.forEach((s) => showChange(s.small, s.baseText, stateText(r, s.spec)));
 
+    // One message per control and level, under the control whose change caused it; each section counts its own.
     const findings = U.evaluate(r, data);
     panel.querySelectorAll(".pms, .pm-list").forEach((el) => { el.textContent = ""; });
-    const fallback = panel.querySelector(".pm-list");
-    findings.forEach((f) => {
+    const fallback = panel.querySelector(".pm-list"), inSection = new Map();
+    U.summarize(findings, data).forEach((f) => {
       const row = controlRow(f.at);
       const box = (row && row.querySelector(".pms")) || fallback;
       const message = doc.createElement("div");
       message.className = "pm " + (f.level === "floor" ? "error" : "warning");
       message.textContent = f.text;
       box.append(message);
+      const section = box.closest(".sec");
+      inSection.set(section, (inSection.get(section) || 0) + f.count);
+    });
+    panel.querySelectorAll("[data-count]").forEach((el) => {
+      const n = inSection.get(el.closest(".sec")) || 0;
+      if (n) el.textContent += " \u00b7 " + n + (n === 1 ? " finding" : " findings");
     });
     const changes = counts.colors + counts.tints + Object.keys(st.roles).length;
     const floors = findings.filter((f) => f.level === "floor").length;
@@ -237,7 +246,8 @@
       const hex = el.value.toUpperCase();
       edit((s) => { s.colors[n] = { hex }; });
     } else if (k === "hex") {
-      const hex = U.parseHex(el.value.trim()) ? el.value.trim().toUpperCase() : null;
+      const rgb = U.parseHex(el.value);
+      const hex = rgb ? U.toHex(rgb) : null;
       el.classList.toggle("error", !hex);
       if (!hex) {
         el.setAttribute("aria-invalid", "true");
@@ -267,9 +277,10 @@
   });
   panel.addEventListener("change", (e) => {
     if (e.target.id === "play-view") {
-      // 8. View as: only the demo window is filtered.
-      const win = doc.querySelector(".win");
-      win.style.filter = e.target.value ? "url(#cvd-" + e.target.value + ")" : "";
+      // 8. View as: the demo window, the terminal colors and the tinted backgrounds; the panel and the table stay.
+      doc.querySelectorAll(".win, #terminal .two").forEach((el) => {
+        el.style.filter = e.target.value ? "url(#cvd-" + e.target.value + ")" : "";
+      });
       return;
     }
     commit();

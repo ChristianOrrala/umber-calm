@@ -153,7 +153,7 @@ footer { margin-top: 72px; color: var(--ui-text_dim); font-size: .875rem; }
 .state .sample { padding: 4px 10px; border-radius: 4px; }
 .state small { font-family: var(--sans); color: var(--ui-text_secondary); font-size: .8125rem; }
 
-.win { border: 1px solid var(--ui-border_strong); border-radius: 8px; overflow: hidden; background: var(--ui-bg); font-family: var(--mono); font-size: 12.5px; line-height: 20px; }
+.win { container: demo / inline-size; border: 1px solid var(--ui-border_strong); border-radius: 8px; overflow: hidden; background: var(--ui-bg); font-family: var(--mono); font-size: 12.5px; line-height: 20px; }
 .tabs { display: flex; background: var(--ui-chrome); border-bottom: 1px solid var(--ui-border_strong); overflow-x: auto; }
 .tab { padding: 7px 16px; color: var(--ui-text_secondary); border-right: 1px solid var(--ui-border_strong); border-top: 2px solid transparent; white-space: nowrap; }
 .tab.on { background: var(--ui-bg); color: var(--ui-text); border-top-color: var(--ui-focus); }
@@ -277,11 +277,13 @@ footer { margin-top: 72px; color: var(--ui-text_dim); font-size: .875rem; }
   .state { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }
 
-@media (max-width: 720px) {
+@container demo (max-width: 1060px) {
   .body, .low { grid-template-columns: minmax(0, 1fr); }
   .side { border-right: 0; border-bottom: 1px solid var(--ui-border_strong); }
   .notes { border-left: 0; border-top: 1px solid var(--ui-border_strong); }
   .diff { border-right: 0; border-bottom: 1px solid var(--ui-border_strong); }
+}
+@container demo (max-width: 640px) {
   .pop { display: none; }
 }
 
@@ -317,7 +319,8 @@ body.play .pc .more[open] { grid-column: 1 / -1; }
 body.play .pc .more[open] > summary { text-align: right; }
 body.play .mx { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 8px; align-items: center; padding: 2px 0 6px 24px; }
 body.play .mx label { color: var(--ui-text_secondary); }
-body.play .pr { display: grid; grid-template-columns: 16px minmax(0, 1fr) 128px; gap: 2px 8px; align-items: center; padding: 3px 14px; font-family: var(--mono); font-size: .75rem; }
+body.play .pr { display: grid; grid-template-columns: 16px minmax(0, 1fr) 168px; gap: 2px 8px; align-items: center; padding: 3px 14px; font-family: var(--mono); font-size: .75rem; }
+body.play .pr select { width: 100%; }
 body.play .pt { display: grid; grid-template-columns: 128px minmax(0, 1fr) 44px; gap: 8px; align-items: center; padding: 3px 14px; }
 body.play .pc.changed .n, body.play .pr.changed .n { color: var(--page-emphasis); }
 body.play .pc.changed .n::after, body.play .pr.changed .n::after { content: " \2022"; }
@@ -334,6 +337,7 @@ body.play .pfoot p:last-child { margin: 8px 0 0; }
 body.play .pfoot p:empty { display: none; }
 body.play .pfoot button { margin: 0 6px 0 0; background: var(--fixed-bg); color: var(--fixed-text); border: 1px solid var(--fixed-border); border-radius: 4px; padding: 3px 10px; font: inherit; cursor: pointer; }
 body.play .pfoot button:disabled { border-style: dashed; cursor: default; }
+body.play .pfoot :focus-visible { outline: 1px solid var(--fixed-text); outline-offset: 2px; }
 body.play .was { margin-right: 6px; text-decoration: line-through; color: var(--ui-text_dim); }
 </style>
 </head>
@@ -425,9 +429,9 @@ body.play .was { margin-right: 6px; text-decoration: line-through; color: var(--
 <div class="pr" data-role="term.selection_fg"><span class="dot" style="background:var(--term-selection_fg)"></span><label class="n" for="role-term-selection_fg">selection_fg</label><select id="role-term-selection_fg"><option>bg_dim</option><option>bg</option><option>surface</option><option>overlay</option><option>inactive</option><option>dim_text</option><option>muted</option><option>subtle</option><option selected>text (base)</option><option>text_bright</option><option>red</option><option>orange</option><option>yellow</option><option>green</option><option>cyan</option><option>blue</option><option>purple</option></select><div class="pms"></div></div>
 </details>
 <details class="sec"><summary>Tint strength <span data-count="tints"></span></summary>
-<div class="pt"><label for="tint-diag">Diagnostics wash</label><input type="range" id="tint-diag" data-tint="diag" min="0" max="40" value="12"><span class="v">12 %</span></div>
-<div class="pt"><label for="tint-diff">Diff</label><input type="range" id="tint-diff" data-tint="diff" min="0" max="40" value="22"><span class="v">22 %</span></div>
-<div class="pt"><label for="tint-search">Search match</label><input type="range" id="tint-search" data-tint="search" min="0" max="40" value="18"><span class="v">18 %</span></div>
+<div class="pt" data-at="tint.diag"><label for="tint-diag">Diagnostics wash</label><input type="range" id="tint-diag" data-tint="diag" min="0" max="40" value="12"><span class="v">12 %</span><div class="pms"></div></div>
+<div class="pt" data-at="tint.diff"><label for="tint-diff">Diff</label><input type="range" id="tint-diff" data-tint="diff" min="0" max="40" value="22"><span class="v">22 %</span><div class="pms"></div></div>
+<div class="pt" data-at="tint.search"><label for="tint-search">Search match</label><input type="range" id="tint-search" data-tint="search" min="0" max="40" value="18"><span class="v">18 %</span><div class="pms"></div></div>
 </details>
 <details class="sec"><summary>Your changes</summary>
 <pre id="play-out"></pre>
@@ -606,19 +610,20 @@ body.play .was { margin-right: 6px; text-decoration: line-through; color: var(--
 
 </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="cvd-grayscale" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"/></filter><filter id="cvd-protanopia" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="0.152286 1.05258 -0.204868 0 0  0.114503 0.786281 0.099216 0 0  -0.003882 -0.048116 1.052 0 0  0 0 0 1 0"/></filter><filter id="cvd-deuteranopia" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="0.367322 0.860646 -0.227968 0 0  0.280085 0.672501 0.047413 0 0  -0.01182 0.04294 0.968881 0 0  0 0 0 1 0"/></filter><filter id="cvd-tritanopia" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="1.25553 -0.076749 -0.178779 0 0  -0.078411 0.930809 0.147602 0 0  0.004733 0.691367 0.3039 0 0  0 0 0 1 0"/></filter></svg>
-<script type="application/json" id="play-data">{"accents":["yellow","blue","cyan","green","purple","subtle"],"blends":[["--search-match","diag.search","bg","tint.search"],["--diff-add","diag.diff_add","bg","tint.diff"],["--diff-delete","diag.diff_delete","bg","tint.diff"],["--diff-change","diag.diff_change","bg","tint.diff"],["--diffline-add","diag.diff_add","bg","tint.diag"],["--diffline-delete","diag.diff_delete","bg","tint.diag"],["--diffline-change","diag.diff_change","bg","tint.diag"],["--wash-error","diag.error","bg","tint.diag"],["--wash-warning","diag.warning","bg","tint.diag"],["--wash-info","diag.info","bg","tint.diag"],["--wash-hint","diag.hint","bg","tint.diag"]],"families":{"ansi":"the terminal's 16 colors","diag":"problems and changes","syntax":"code coloring","term":"the terminal","ui":"the interface"},"groups":[["Backgrounds",["bg_dim","bg","surface","overlay"]],["Lines and icons, never text",["inactive"]],["Text",["dim_text","muted","subtle","text","text_bright"]],["Accents",["red","orange","yellow","green","cyan","blue","purple"]]],"messages":{"bg_too_dark":"bg has a lightness of {value}, darker than bg_dim in the base ({floor}). A larger jump between background and text makes the eye adapt again each time it moves between them.","floor":"{name} is {value}, the floor is {floor}","focus_shared":"{role} also uses {name}, the focus color. In Umber Calm the focus color only marks where you are, so a second use competes with it.","red_elsewhere":"{role} uses red. In Umber Calm red only means errors and deletions, so anything red reads as a problem.","too_bright":"{name} is {value} on the background, brighter than text_bright in the base ({high}). Very bright text on a dark background tends to glow at its edges.","too_close":"{name} and {other} are {value} apart; the closest base pair is {low}. Colors this close are hard to tell apart.","too_saturated":"{name} has a chroma of {value}, above {high} (15 % past the most saturated base accent). Strong color on a dark background looks louder than its contrast says.","uneven":"{name} is at {value}; the other accents sit between {low} and {high}. One loud accent pulls the eye from the rest."},"pairs":[["text on bg","text","bg",4.5],["text on surface","text","surface",4.5],["yellow on bg","yellow","bg",4.5],["blue on bg","blue","bg",4.5],["cyan on bg","cyan","bg",4.5],["green on bg","green","bg",4.5],["purple on bg","purple","bg",4.5],["subtle on bg","subtle","bg",4.5],["yellow on surface","yellow","surface",4.5],["blue on surface","blue","surface",4.5],["cyan on surface","cyan","surface",4.5],["green on surface","green","surface",4.5],["purple on surface","purple","surface",4.5],["subtle on surface","subtle","surface",4.5],["red on bg","red","bg",4.5],["red on surface","red","surface",4.5],["muted on bg","muted","bg",4.5],["muted on surface","muted","surface",4.5],["dim_text on bg (E2)","dim_text","bg",3.4],["orange on bg","orange","bg",3.0],["orange on surface","orange","surface",3.0],["text on selection","text","overlay",4.5],["muted on selection (E3)","muted","overlay",3.0],["text on search match","text","blend:diag.search:bg:tint.search",4.5],["muted on search match (E3)","muted","blend:diag.search:bg:tint.search",3.0],["bg on current search match","bg","diag.search",4.5],["cursor text on cursor","term.cursor_text","term.cursor",4.5],["text on your messages","text","bg_dim",4.5],["text_bright on your messages","text_bright","bg_dim",4.5],["muted on your messages","muted","bg_dim",4.5],["text on diff add","text","blend:diag.diff_add:bg:tint.diff",4.5],["text on diff delete","text","blend:diag.diff_delete:bg:tint.diff",4.5],["text on diff change","text","blend:diag.diff_change:bg:tint.diff",4.5],["muted on diff add (E3)","muted","blend:diag.diff_add:bg:tint.diff",3.0],["muted on diff delete (E3)","muted","blend:diag.diff_delete:bg:tint.diff",3.0],["muted on diff change (E3)","muted","blend:diag.diff_change:bg:tint.diff",3.0],["text on light diff add","text","blend:diag.diff_add:bg:tint.diag",4.5],["text on light diff delete","text","blend:diag.diff_delete:bg:tint.diag",4.5],["text on light diff change","text","blend:diag.diff_change:bg:tint.diag",4.5],["muted on light diff add (E3)","muted","blend:diag.diff_add:bg:tint.diag",3.0],["muted on light diff delete (E3)","muted","blend:diag.diff_delete:bg:tint.diag",3.0],["muted on light diff change (E3)","muted","blend:diag.diff_change:bg:tint.diag",3.0],["error virtual text","diag.error","blend:diag.error:bg:tint.diag",4.5],["warning virtual text","diag.warning","blend:diag.warning:bg:tint.diag",4.5],["info virtual text","diag.info","blend:diag.info:bg:tint.diag",4.5],["hint virtual text","diag.hint","blend:diag.hint:bg:tint.diag",4.5],["muted on error wash (E3)","muted","blend:diag.error:bg:tint.diag",3.0],["muted on warning wash (E3)","muted","blend:diag.warning:bg:tint.diag",3.0],["muted on info wash (E3)","muted","blend:diag.info:bg:tint.diag",3.0],["muted on hint wash (E3)","muted","blend:diag.hint:bg:tint.diag",3.0],["ansi.bright_black on bg (E2)","ansi.bright_black","bg",3.4],["ansi.red on bg","ansi.red","bg",4.5],["ansi.green on bg","ansi.green","bg",4.5],["ansi.yellow on bg","ansi.yellow","bg",4.5],["ansi.blue on bg","ansi.blue","bg",4.5],["ansi.magenta on bg","ansi.magenta","bg",4.5],["ansi.cyan on bg","ansi.cyan","bg",4.5],["ansi.white on bg","ansi.white","bg",4.5],["ansi.bright_red on bg","ansi.bright_red","bg",4.5],["ansi.bright_green on bg","ansi.bright_green","bg",4.5],["ansi.bright_yellow on bg","ansi.bright_yellow","bg",4.5],["ansi.bright_blue on bg","ansi.bright_blue","bg",4.5],["ansi.bright_magenta on bg","ansi.bright_magenta","bg",4.5],["ansi.bright_cyan on bg","ansi.bright_cyan","bg",4.5],["ansi.bright_white on bg","ansi.bright_white","bg",4.5]],"release":"0.5.0","reserved":{"focus_roles":["ui.focus","term.cursor"],"red_roles":["diag.error","diag.diff_delete"]},"roles":{"diag":{"diff_add":"green","diff_change":"blue","diff_delete":"red","error":"red","hint":"cyan","info":"blue","ok":"green","search":"yellow","warning":"yellow"},"syntax":{"attribute":"cyan","builtin":"purple","code":"green","comment":"muted","constant":"purple","escape":"purple","function":"blue","heading":"yellow","keyword":"yellow","link":"blue","namespace":"cyan","operator":"subtle","preproc":"yellow","string":"green","tag":"blue","type":"cyan","variable":"text"},"term":{"background":"bg","cursor":"orange","cursor_text":"bg","foreground":"text","selection_bg":"overlay","selection_fg":"text"},"ui":{"bg":"bg","border":"inactive","border_strong":"overlay","chrome":"bg_dim","focus":"orange","line_number":"muted","line_number_active":"text","selection_bg":"overlay","selection_fg":"text","surface":"surface","text":"text","text_dim":"dim_text","text_secondary":"muted"}},"states":[["Selection","overlay","text"],["Search match","blend:diag.search:bg:tint.search","text"],["Current search match","diag.search","bg"],["Added","blend:diag.diff_add:bg:tint.diff","text"],["Deleted","blend:diag.diff_delete:bg:tint.diff","text"],["Changed","blend:diag.diff_change:bg:tint.diff","text"],["Added line","blend:diag.diff_add:bg:tint.diag","text"],["Deleted line","blend:diag.diff_delete:bg:tint.diag","text"],["Changed line","blend:diag.diff_change:bg:tint.diag","text"],["Error wash","blend:diag.error:bg:tint.diag","diag.error"],["Warning wash","blend:diag.warning:bg:tint.diag","diag.warning"],["Info wash","blend:diag.info:bg:tint.diag","diag.info"],["Hint wash","blend:diag.hint:bg:tint.diag","diag.hint"],["Cursor","term.cursor","term.cursor_text"],["Your messages","bg_dim","text_bright"]],"thresholds":{"band":[6.992141023303032,9.315847679630018],"bg_min_l":0.2137659114491679,"max_chroma":0.13521230082364108,"min_delta_e":4.901862333102515,"too_bright":12.954670521013522},"tints":{"diag":0.12,"diff":0.22,"search":0.18}}</script>
+<script type="application/json" id="play-data">{"accents":["yellow","blue","cyan","green","purple","subtle"],"blends":[["--search-match","diag.search","bg","tint.search"],["--diff-add","diag.diff_add","bg","tint.diff"],["--diff-delete","diag.diff_delete","bg","tint.diff"],["--diff-change","diag.diff_change","bg","tint.diff"],["--diffline-add","diag.diff_add","bg","tint.diag"],["--diffline-delete","diag.diff_delete","bg","tint.diag"],["--diffline-change","diag.diff_change","bg","tint.diag"],["--wash-error","diag.error","bg","tint.diag"],["--wash-warning","diag.warning","bg","tint.diag"],["--wash-info","diag.info","bg","tint.diag"],["--wash-hint","diag.hint","bg","tint.diag"]],"families":{"ansi":"the terminal's 16 colors","diag":"problems and changes","syntax":"code coloring","term":"the terminal","ui":"the interface"},"groups":[["Backgrounds",["bg_dim","bg","surface","overlay"]],["Lines and icons, never text",["inactive"]],["Text",["dim_text","muted","subtle","text","text_bright"]],["Accents",["red","orange","yellow","green","cyan","blue","purple"]]],"messages":{"bg_too_dark":"The main background is darker than bg_dim, the darkest base color (lightness {value} against {floor}). A larger jump between background and text makes the eye adapt again each time it moves between them.","floor":"Too little contrast for {name} on {place}: {value}, needs {floor}.","focus_shared":"{name} is the focus color and now also colors {roles}. In Umber Calm the focus color only marks where you are, so a second use competes with it.","more":" And {count} more {what}, listed under Your changes.","red_elsewhere":"Red now colors {role}. In Umber Calm red only means errors and deletions, so anything red reads as a problem.","refused":"The palette file does not accept red or orange for code coloring, so a build stops on this change.","too_bright":"{name} is {value} on the main background, brighter than text_bright in the base ({high}). Very bright text on a dark background tends to glow at its edges.","too_close":"{name} and {other} are hard to tell apart: their difference is {value}, less than between any two base accents ({low}).","too_saturated":"{name} is {value} % more colorful than the most colorful base accent; the limit is {limit} %. Strong color on a dark background looks louder than its contrast says.","uneven_bright":"{name} is {value} on the main background, above the {high} of the brightest base accent. One loud accent pulls the eye from the rest.","uneven_dark":"{name} is {value} on the main background, below the {low} of the dimmest base accent. It recedes, so what it colors is harder to pick out.","uneven_spread":"On this background the accents run from {low} ({lowname}) to {high} ({highname}), further apart than in the base. One loud accent pulls the eye from the rest."},"pairs":[["text on bg","text","bg",4.5],["text on surface","text","surface",4.5],["yellow on bg","yellow","bg",4.5],["blue on bg","blue","bg",4.5],["cyan on bg","cyan","bg",4.5],["green on bg","green","bg",4.5],["purple on bg","purple","bg",4.5],["subtle on bg","subtle","bg",4.5],["yellow on surface","yellow","surface",4.5],["blue on surface","blue","surface",4.5],["cyan on surface","cyan","surface",4.5],["green on surface","green","surface",4.5],["purple on surface","purple","surface",4.5],["subtle on surface","subtle","surface",4.5],["red on bg","red","bg",4.5],["red on surface","red","surface",4.5],["muted on bg","muted","bg",4.5],["muted on surface","muted","surface",4.5],["dim_text on bg (E2)","dim_text","bg",3.4],["orange on bg","orange","bg",3.0],["orange on surface","orange","surface",3.0],["text on selection","text","overlay",4.5],["muted on selection (E3)","muted","overlay",3.0],["text on search match","text","blend:diag.search:bg:tint.search",4.5],["muted on search match (E3)","muted","blend:diag.search:bg:tint.search",3.0],["bg on current search match","bg","diag.search",4.5],["cursor text on cursor","term.cursor_text","term.cursor",4.5],["text on your messages","text","bg_dim",4.5],["text_bright on your messages","text_bright","bg_dim",4.5],["muted on your messages","muted","bg_dim",4.5],["text on diff add","text","blend:diag.diff_add:bg:tint.diff",4.5],["text on diff delete","text","blend:diag.diff_delete:bg:tint.diff",4.5],["text on diff change","text","blend:diag.diff_change:bg:tint.diff",4.5],["muted on diff add (E3)","muted","blend:diag.diff_add:bg:tint.diff",3.0],["muted on diff delete (E3)","muted","blend:diag.diff_delete:bg:tint.diff",3.0],["muted on diff change (E3)","muted","blend:diag.diff_change:bg:tint.diff",3.0],["text on light diff add","text","blend:diag.diff_add:bg:tint.diag",4.5],["text on light diff delete","text","blend:diag.diff_delete:bg:tint.diag",4.5],["text on light diff change","text","blend:diag.diff_change:bg:tint.diag",4.5],["muted on light diff add (E3)","muted","blend:diag.diff_add:bg:tint.diag",3.0],["muted on light diff delete (E3)","muted","blend:diag.diff_delete:bg:tint.diag",3.0],["muted on light diff change (E3)","muted","blend:diag.diff_change:bg:tint.diag",3.0],["error virtual text","diag.error","blend:diag.error:bg:tint.diag",4.5],["warning virtual text","diag.warning","blend:diag.warning:bg:tint.diag",4.5],["info virtual text","diag.info","blend:diag.info:bg:tint.diag",4.5],["hint virtual text","diag.hint","blend:diag.hint:bg:tint.diag",4.5],["muted on error wash (E3)","muted","blend:diag.error:bg:tint.diag",3.0],["muted on warning wash (E3)","muted","blend:diag.warning:bg:tint.diag",3.0],["muted on info wash (E3)","muted","blend:diag.info:bg:tint.diag",3.0],["muted on hint wash (E3)","muted","blend:diag.hint:bg:tint.diag",3.0],["ansi.bright_red on bg","ansi.bright_red","bg",4.5],["ansi.bright_green on bg","ansi.bright_green","bg",4.5],["ansi.bright_yellow on bg","ansi.bright_yellow","bg",4.5],["ansi.bright_blue on bg","ansi.bright_blue","bg",4.5],["ansi.bright_magenta on bg","ansi.bright_magenta","bg",4.5],["ansi.bright_cyan on bg","ansi.bright_cyan","bg",4.5]],"places":{"bg":"the main background","bg_dim":"your messages","blend:diag.diff_add:bg:tint.diag":"an added line","blend:diag.diff_add:bg:tint.diff":"an added word","blend:diag.diff_change:bg:tint.diag":"a changed line","blend:diag.diff_change:bg:tint.diff":"a changed word","blend:diag.diff_delete:bg:tint.diag":"a deleted line","blend:diag.diff_delete:bg:tint.diff":"a deleted word","blend:diag.error:bg:tint.diag":"an error line","blend:diag.hint:bg:tint.diag":"a hint line","blend:diag.info:bg:tint.diag":"an info line","blend:diag.search:bg:tint.search":"a search match","blend:diag.warning:bg:tint.diag":"a warning line","diag.search":"the current search match","overlay":"selected text","surface":"panels","term.cursor":"the cursor","ui.bg":"the main background","ui.selection_bg":"selected text","ui.surface":"panels"},"release":"0.5.0","reserved":{"focus_roles":["ui.focus","term.cursor"],"red_roles":["diag.error","diag.diff_delete"],"syntax":["red","orange"]},"role_pairs":[["syntax.keyword on ui.bg","syntax.keyword","ui.bg",4.5],["syntax.keyword on ui.surface","syntax.keyword","ui.surface",4.5],["syntax.preproc on ui.bg","syntax.preproc","ui.bg",4.5],["syntax.preproc on ui.surface","syntax.preproc","ui.surface",4.5],["syntax.function on ui.bg","syntax.function","ui.bg",4.5],["syntax.function on ui.surface","syntax.function","ui.surface",4.5],["syntax.tag on ui.bg","syntax.tag","ui.bg",4.5],["syntax.tag on ui.surface","syntax.tag","ui.surface",4.5],["syntax.type on ui.bg","syntax.type","ui.bg",4.5],["syntax.type on ui.surface","syntax.type","ui.surface",4.5],["syntax.namespace on ui.bg","syntax.namespace","ui.bg",4.5],["syntax.namespace on ui.surface","syntax.namespace","ui.surface",4.5],["syntax.attribute on ui.bg","syntax.attribute","ui.bg",4.5],["syntax.attribute on ui.surface","syntax.attribute","ui.surface",4.5],["syntax.string on ui.bg","syntax.string","ui.bg",4.5],["syntax.string on ui.surface","syntax.string","ui.surface",4.5],["syntax.escape on ui.bg","syntax.escape","ui.bg",4.5],["syntax.escape on ui.surface","syntax.escape","ui.surface",4.5],["syntax.constant on ui.bg","syntax.constant","ui.bg",4.5],["syntax.constant on ui.surface","syntax.constant","ui.surface",4.5],["syntax.builtin on ui.bg","syntax.builtin","ui.bg",4.5],["syntax.builtin on ui.surface","syntax.builtin","ui.surface",4.5],["syntax.variable on ui.bg","syntax.variable","ui.bg",4.5],["syntax.variable on ui.surface","syntax.variable","ui.surface",4.5],["syntax.operator on ui.bg","syntax.operator","ui.bg",4.5],["syntax.operator on ui.surface","syntax.operator","ui.surface",4.5],["syntax.comment on ui.bg","syntax.comment","ui.bg",4.5],["syntax.comment on ui.surface","syntax.comment","ui.surface",4.5],["syntax.heading on ui.bg","syntax.heading","ui.bg",4.5],["syntax.heading on ui.surface","syntax.heading","ui.surface",4.5],["syntax.link on ui.bg","syntax.link","ui.bg",4.5],["syntax.link on ui.surface","syntax.link","ui.surface",4.5],["syntax.code on ui.bg","syntax.code","ui.bg",4.5],["syntax.code on ui.surface","syntax.code","ui.surface",4.5],["ui.selection_fg on ui.bg","ui.selection_fg","ui.bg",4.5],["ui.selection_fg on ui.surface","ui.selection_fg","ui.surface",4.5],["ui.text on ui.bg","ui.text","ui.bg",4.5],["ui.text on ui.surface","ui.text","ui.surface",4.5],["ui.text_secondary on ui.bg","ui.text_secondary","ui.bg",4.5],["ui.text_secondary on ui.surface","ui.text_secondary","ui.surface",4.5],["ui.line_number on ui.bg","ui.line_number","ui.bg",4.5],["ui.line_number on ui.surface","ui.line_number","ui.surface",4.5],["ui.line_number_active on ui.bg","ui.line_number_active","ui.bg",4.5],["ui.line_number_active on ui.surface","ui.line_number_active","ui.surface",4.5],["ui.text_dim on ui.bg","ui.text_dim","ui.bg",3.4],["ui.focus on ui.bg","ui.focus","ui.bg",3.0],["ui.focus on ui.surface","ui.focus","ui.surface",3.0],["diag.error on ui.bg","diag.error","ui.bg",4.5],["diag.error on ui.surface","diag.error","ui.surface",4.5],["diag.warning on ui.bg","diag.warning","ui.bg",4.5],["diag.warning on ui.surface","diag.warning","ui.surface",4.5],["diag.info on ui.bg","diag.info","ui.bg",4.5],["diag.info on ui.surface","diag.info","ui.surface",4.5],["diag.hint on ui.bg","diag.hint","ui.bg",4.5],["diag.hint on ui.surface","diag.hint","ui.surface",4.5],["diag.ok on ui.bg","diag.ok","ui.bg",4.5],["diag.ok on ui.surface","diag.ok","ui.surface",4.5],["diag.diff_add on ui.bg","diag.diff_add","ui.bg",4.5],["diag.diff_add on ui.surface","diag.diff_add","ui.surface",4.5],["diag.diff_delete on ui.bg","diag.diff_delete","ui.bg",4.5],["diag.diff_delete on ui.surface","diag.diff_delete","ui.surface",4.5],["diag.diff_change on ui.bg","diag.diff_change","ui.bg",4.5],["diag.diff_change on ui.surface","diag.diff_change","ui.surface",4.5],["diag.search on ui.bg","diag.search","ui.bg",4.5],["diag.search on ui.surface","diag.search","ui.surface",4.5],["term.foreground on ui.bg","term.foreground","ui.bg",4.5],["term.foreground on ui.surface","term.foreground","ui.surface",4.5],["term.cursor on ui.bg","term.cursor","ui.bg",3.0],["term.cursor on ui.surface","term.cursor","ui.surface",3.0],["term.selection_fg on ui.bg","term.selection_fg","ui.bg",4.5],["term.selection_fg on ui.surface","term.selection_fg","ui.surface",4.5],["ui.selection_fg on ui.selection_bg","ui.selection_fg","ui.selection_bg",4.5]],"roles":{"diag":{"diff_add":"green","diff_change":"blue","diff_delete":"red","error":"red","hint":"cyan","info":"blue","ok":"green","search":"yellow","warning":"yellow"},"syntax":{"attribute":"cyan","builtin":"purple","code":"green","comment":"muted","constant":"purple","escape":"purple","function":"blue","heading":"yellow","keyword":"yellow","link":"blue","namespace":"cyan","operator":"subtle","preproc":"yellow","string":"green","tag":"blue","type":"cyan","variable":"text"},"term":{"background":"bg","cursor":"orange","cursor_text":"bg","foreground":"text","selection_bg":"overlay","selection_fg":"text"},"ui":{"bg":"bg","border":"inactive","border_strong":"overlay","chrome":"bg_dim","focus":"orange","line_number":"muted","line_number_active":"text","selection_bg":"overlay","selection_fg":"text","surface":"surface","text":"text","text_dim":"dim_text","text_secondary":"muted"}},"states":[["Selection","overlay","text"],["Search match","blend:diag.search:bg:tint.search","text"],["Current search match","diag.search","bg"],["Added","blend:diag.diff_add:bg:tint.diff","text"],["Deleted","blend:diag.diff_delete:bg:tint.diff","text"],["Changed","blend:diag.diff_change:bg:tint.diff","text"],["Added line","blend:diag.diff_add:bg:tint.diag","text"],["Deleted line","blend:diag.diff_delete:bg:tint.diag","text"],["Changed line","blend:diag.diff_change:bg:tint.diag","text"],["Error wash","blend:diag.error:bg:tint.diag","diag.error"],["Warning wash","blend:diag.warning:bg:tint.diag","diag.warning"],["Info wash","blend:diag.info:bg:tint.diag","diag.info"],["Hint wash","blend:diag.hint:bg:tint.diag","diag.hint"],["Cursor","term.cursor","term.cursor_text"],["Your messages","bg_dim","text_bright"]],"thresholds":{"band":[6.992141023303032,9.315847679630018],"bg_min_l":0.2137659114491679,"chroma_margin":0.15,"max_chroma":0.13521230082364108,"min_delta_e":4.901862333102515,"too_bright":12.954670521013522},"tints":{"diag":0.12,"diff":0.22,"search":0.18},"words":{"ansi.bright_blue":"bright blue in the terminal","ansi.bright_cyan":"bright cyan in the terminal","ansi.bright_green":"bright green in the terminal","ansi.bright_magenta":"bright magenta in the terminal","ansi.bright_red":"bright red in the terminal","ansi.bright_yellow":"bright yellow in the terminal","diag.diff_add":"added lines","diag.diff_change":"changed lines","diag.diff_delete":"deleted lines","diag.error":"errors","diag.hint":"hints","diag.info":"information messages","diag.ok":"success marks","diag.search":"the current search match","diag.warning":"warnings","syntax.attribute":"attributes","syntax.builtin":"built-in names","syntax.code":"inline code","syntax.comment":"comments","syntax.constant":"constants and numbers","syntax.escape":"escape sequences","syntax.function":"function names","syntax.heading":"headings","syntax.keyword":"keywords","syntax.link":"links","syntax.namespace":"namespaces","syntax.operator":"operators and punctuation","syntax.preproc":"decorators","syntax.string":"strings","syntax.tag":"tags","syntax.type":"type names","syntax.variable":"variables","term.background":"the terminal background","term.cursor":"the terminal cursor","term.cursor_text":"the text under the cursor","term.foreground":"terminal text","term.selection_bg":"the terminal selection","term.selection_fg":"selected terminal text","ui.bg":"the main background","ui.border":"thin borders","ui.border_strong":"strong borders","ui.chrome":"tab bars and gutters","ui.focus":"the focus marks","ui.line_number":"line numbers","ui.line_number_active":"the current line number","ui.selection_bg":"the selection","ui.selection_fg":"selected text","ui.surface":"panels","ui.text":"ordinary text","ui.text_dim":"the least important text","ui.text_secondary":"secondary text"}}</script>
 <script>
 // The palette page's color math and rules: pure functions, no page and no storage.
 // Contrast, blending and OKLab follow tools/umber/color.py step by step, so the page's numbers equal the build's.
 (function (root) {
   "use strict";
 
-  const HEX = /^#[0-9A-Fa-f]{6}$/;
+  const HEX = /^#?([0-9A-Fa-f]{6})$/;
   const EPS = 1e-9;  // the base palette sits exactly on its own thresholds; float noise must not flag it
 
+  // `#RRGGBB` in any case; the `#` may be left out, as people often type a hex without it.
   function parseHex(text) {
-    if (typeof text !== "string" || !HEX.test(text)) return null;
-    return [1, 3, 5].map((i) => parseInt(text.slice(i, i + 2), 16));
+    const m = typeof text === "string" ? HEX.exec(text.trim()) : null;
+    return m ? [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16)) : null;
   }
 
   function toHex(rgb) {
@@ -747,7 +752,7 @@ body.play .was { margin-right: 6px; text-decoration: line-through; color: var(--
         const c = saved.colors[name];
         if (!isObject(c)) continue;
         const kept = {};
-        if (parseHex(c.hex)) kept.hex = c.hex.toUpperCase();
+        if (parseHex(c.hex)) kept.hex = toHex(parseHex(c.hex));
         if (intIn(c.dl, -20, 20) && c.dl !== 0) kept.dl = c.dl;
         if (intIn(c.dc, -50, 50) && c.dc !== 0) kept.dc = c.dc;
         if (Object.keys(kept).length) out.colors[name] = kept;
@@ -794,7 +799,13 @@ body.play .was { margin-right: 6px; text-decoration: line-through; color: var(--
       const owner = colorNames(data).find((n) => base.colors[n].toUpperCase() === hex.toUpperCase());
       ansi[slot] = owner ? colors[owner] : hex.toUpperCase();
     }
-    const resolved = { colors, roles, tints, ansi, blends: {} };
+    // What differs from the base, so each finding can be shown under the control that caused it.
+    const changed = {
+      colors: colorNames(data).filter((n) => colors[n] !== base.colors[n].toUpperCase()),
+      roles: Object.keys(roles).filter((k) => roles[k] !== data.roles[k.split(".")[0]][k.split(".")[1]]),
+      tints: Object.keys(tints).filter((k) => tints[k] !== data.tints[k]),
+    };
+    const resolved = { colors, roles, tints, ansi, changed, blends: {} };
     for (const [variable, fg, over, tint] of data.blends) {
       resolved.blends[variable] = blend(ref(resolved, fg), ref(resolved, over), tintOf(resolved, tint));
     }
@@ -826,63 +837,188 @@ body.play .was { margin-right: 6px; text-decoration: line-through; color: var(--
   }
 
   function fill(template, values) {
-    return template.replace(/\{(\w+)\}/g, (all, key) => (key in values ? String(values[key]) : all));
+    const text = template.replace(/\{(\w+)\}/g, (all, key) => (key in values ? String(values[key]) : all));
+    return text.charAt(0).toUpperCase() + text.slice(1);
   }
 
-  function one(x) { return x.toFixed(1); }
+  // Two numbers with as few decimals as keeps them apart (one, else two, else three): 4.47 against 4.5, never 4.5
+  // against 4.5. At three decimals a value just below is cut rather than rounded, so it never reads as reaching it.
+  function distinct(a, b) {
+    let d = 1;
+    while (d < 3 && a.toFixed(d) === b.toFixed(d)) d++;
+    const shown = a.toFixed(d) === b.toFixed(d) && a < b ? Math.floor(a * 1000) / 1000 : a;
+    return [shown.toFixed(d), b.toFixed(Math.min(d, Math.max(1, decimals(b))))];
+  }
 
-  // A ratio below its floor, never rounded up to the floor: 4.497 is "4.49".
-  function below(x) { return (Math.floor(x * 100) / 100).toFixed(2); }
+  function decimals(x) {
+    const m = /\.(\d+)/.exec(String(x));
+    return m ? m[1].length : 0;
+  }
+
+  function listWords(items) {
+    return items.length < 2 ? items.join("") : items.slice(0, -1).join(", ") + " and " + items[items.length - 1];
+  }
 
   function groupOf(data, title) {
     const g = (data.groups || []).find((entry) => entry[0] === title);
     return g ? g[1] : [];
   }
 
-  // Each finding names the control it belongs to (`at`: a color name or a `contract.role`).
-  function evaluate(resolved, data) {
-    const out = [], t = data.thresholds, m = data.messages, colors = resolved.colors;
-    const push = (level, key, at, values) => out.push({ level, key, at, text: fill(m[level === "floor" ? "floor" : key], values) });
-    for (const [label, fg, bg, minimum] of data.pairs) {
-      const ratio = contrast(ref(resolved, fg), background(resolved, bg));
-      if (ratio < minimum) {
-        // Every ANSI pair is on `bg`, and the slots that are palette colors also have their color's own pair.
-        push("floor", label, fg.startsWith("ansi.") ? "bg" : fg, { name: label, value: below(ratio), floor: one(minimum) });
-      }
+  function isChanged(r, id) {
+    if (id.startsWith("tint.")) return r.changed.tints.includes(id.slice(5));
+    return id in r.roles ? r.changed.roles.includes(id) : r.changed.colors.includes(id);
+  }
+
+  // The controls a reference depends on, nearest first: a role, then its color; a blend's base, color, then tint.
+  function controlsOf(r, spec) {
+    if (spec.startsWith("blend:")) {
+      const [, fg, over, tint] = spec.split(":");
+      return controlsOf(r, over).concat(controlsOf(r, fg), [tint]);
     }
+    if (spec in r.roles) return [spec, r.roles[spec]];
+    return spec in r.colors ? [spec] : [];
+  }
+
+  // The control whose change caused a finding: the first changed one, text side before background side.
+  function causeOf(r, specs) {
+    for (const spec of specs) {
+      const hit = controlsOf(r, spec).find((id) => isChanged(r, id));
+      if (hit) return hit;
+    }
+    return null;
+  }
+
+  function fgWords(data, spec) {
+    return data.words[spec] || spec;
+  }
+
+  // Every finding, one per measured pair or rule: `{level, key, at, text}`, `at` being the control that caused it
+  // (a color name, a `contract.role` or `tint.<name>`). `summarize` turns them into one message per control.
+  function evaluate(resolved, data) {
+    const out = [], t = data.thresholds, m = data.messages, r = resolved, colors = r.colors;
+    const push = (level, key, at, template, values, score) =>
+      out.push({ level, key, at, text: fill(m[template], values), score: score || 0 });
+
+    const floor = (label, fg, bg, minimum) => {
+      const ratio = contrast(ref(r, fg), background(r, bg));
+      if (ratio >= minimum) return;
+      const [value, need] = distinct(ratio, minimum);
+      push("floor", label, causeOf(r, [fg, bg]), "floor",
+        { name: fgWords(data, fg), place: data.places[bg], value, floor: need }, ratio / minimum);
+    };
+    data.pairs.forEach(([label, fg, bg, minimum]) => floor(label, fg, bg, minimum));
+    // A role measured on its own only when it, or the background role under it, does another color's job.
+    data.role_pairs.forEach(([label, fg, bg, minimum]) => {
+      if (isChanged(r, fg) || isChanged(r, bg)) floor(label, fg, bg, minimum);
+    });
+
     const shown = groupOf(data, "Text").concat(groupOf(data, "Accents"));
     const accents = groupOf(data, "Accents");
-    const bgHex = colors.bg;
-    for (const name of shown) {
-      const ratio = contrast(colors[name], bgHex);
-      if (ratio > t.too_bright + 0.05) push("away", "too_bright", name, { name, value: one(ratio), high: one(t.too_bright) });
-    }
-    for (const name of data.accents) {
-      const ratio = contrast(colors[name], bgHex);
-      if (ratio < t.band[0] - EPS || ratio > t.band[1] + EPS) {
-        push("away", "uneven", name, { name, value: one(ratio), low: one(t.band[0]), high: one(t.band[1]) });
+    const bgHex = colors.bg, bgMoved = isChanged(r, "bg");
+    const onBg = (name) => contrast(colors[name], bgHex);
+    const own = (name) => (isChanged(r, name) ? name : bgMoved ? "bg" : name);
+
+    shown.forEach((name) => {
+      const ratio = onBg(name);
+      if (ratio > t.too_bright + 0.05) {
+        const [value, high] = distinct(ratio, t.too_bright);
+        push("away", "too_bright", own(name), "too_bright", { name, value, high });
       }
+    });
+
+    // Accents stay inside the band the base accents share. Red and orange sit lower on purpose, so only their upper
+    // edge counts. Once the background moves the base band no longer applies: the accents' spread is compared instead.
+    const ratios = data.accents.map((name) => [name, onBg(name)]).sort((x, y) => x[1] - y[1]);
+    const [lowest, highest] = [ratios[0], ratios[ratios.length - 1]];
+    const reserved = accents.filter((name) => !data.accents.includes(name));
+    if (!bgMoved) {
+      ratios.forEach(([name, ratio]) => {
+        if (ratio > t.band[1] + EPS) {
+          const [value, high] = distinct(ratio, t.band[1]);
+          push("away", "uneven", name, "uneven_bright", { name, value, high });
+        } else if (ratio < t.band[0] - EPS) {
+          const [value, low] = distinct(ratio, t.band[0]);
+          push("away", "uneven", name, "uneven_dark", { name, value, low });
+        }
+      });
+      reserved.forEach((name) => {
+        const ratio = onBg(name);
+        if (ratio > t.band[1] + EPS) {
+          const [value, high] = distinct(ratio, t.band[1]);
+          push("away", "uneven", name, "uneven_bright", { name, value, high });
+        }
+      });
+    } else {
+      if (highest[1] / lowest[1] > t.band[1] / t.band[0] + EPS) {
+        const [low, high] = distinct(lowest[1], highest[1]);
+        push("away", "uneven", "bg", "uneven_spread", { low, high, lowname: lowest[0], highname: highest[0] });
+      }
+      reserved.forEach((name) => {
+        const ratio = onBg(name);
+        if (ratio > highest[1] + EPS) {
+          const [value, high] = distinct(ratio, highest[1]);
+          push("away", "uneven", own(name), "uneven_bright", { name, value, high });
+        }
+      });
     }
-    for (const name of shown) {
+
+    const baseChroma = t.max_chroma / (1 + t.chroma_margin);
+    shown.forEach((name) => {
       const c = toOklch(colors[name]).c;
-      if (c > t.max_chroma + EPS) push("away", "too_saturated", name, { name, value: one(c * 100), high: one(t.max_chroma * 100) });
-    }
+      if (c > t.max_chroma + EPS) {
+        const [value] = distinct((c / baseChroma - 1) * 100, t.chroma_margin * 100);
+        push("away", "too_saturated", name, "too_saturated", { name, value, limit: Math.round(t.chroma_margin * 100) });
+      }
+    });
+
     const bgL = toOklch(bgHex).l;
-    if (bgL < t.bg_min_l - EPS) push("away", "bg_too_dark", "bg", { name: "bg", value: one(bgL * 100), floor: one(t.bg_min_l * 100) });
+    if (bgL < t.bg_min_l - EPS) {
+      const [value, need] = distinct(bgL * 100, t.bg_min_l * 100);
+      push("away", "bg_too_dark", "bg", "bg_too_dark", { value, floor: need });
+    }
+
     for (let i = 0; i < accents.length; i++) {
       for (let j = i + 1; j < accents.length; j++) {
-        const d = deltaE(colors[accents[i]], colors[accents[j]]);
+        const [a, b] = [accents[i], accents[j]], d = deltaE(colors[a], colors[b]);
         if (d < t.min_delta_e - EPS) {
-          push("away", "too_close", accents[i], { name: accents[i], other: accents[j], value: one(d), low: one(t.min_delta_e) });
+          const [value, low] = distinct(d, t.min_delta_e);
+          push("away", "too_close", isChanged(r, a) ? a : b, "too_close", { name: a, other: b, value, low });
         }
       }
     }
-    const focus = resolved.roles["ui.focus"];
-    for (const [role, name] of Object.entries(resolved.roles)) {
-      if (name === "red" && !data.reserved.red_roles.includes(role)) push("away", "red_elsewhere", role, { role, name });
-      if (name === focus && !data.reserved.focus_roles.includes(role)) push("away", "focus_shared", role, { role, name });
-    }
+
+    const focus = r.roles["ui.focus"], sharing = [];
+    Object.keys(r.roles).forEach((role) => {
+      const name = r.roles[role];
+      if (name === "red" && !data.reserved.red_roles.includes(role)) {
+        push("away", "red_elsewhere", role, "red_elsewhere", { role: fgWords(data, role) });
+      }
+      if (name === focus && !data.reserved.focus_roles.includes(role)) {
+        if (isChanged(r, role)) push("away", "focus_shared", role, "focus_shared", { name, roles: fgWords(data, role) });
+        else sharing.push(fgWords(data, role));
+      }
+      if (role.startsWith("syntax.") && data.reserved.syntax.includes(name)) push("away", "refused", role, "refused", {});
+    });
+    if (sharing.length) push("away", "focus_shared", "ui.focus", "focus_shared", { name: focus, roles: listWords(sharing) });
     return out;
+  }
+
+  // One message per control and level: the worst floor (or the first note) and how many more there are.
+  function summarize(findings, data) {
+    const groups = new Map();
+    findings.forEach((f) => {
+      const key = f.level + " " + f.at;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(f);
+    });
+    return Array.from(groups.values()).map((group) => {
+      const level = group[0].level;
+      const first = level === "floor" ? group.slice().sort((a, b) => a.score - b.score)[0] : group[0];
+      const more = group.length - 1;
+      const what = level === "floor" ? (more === 1 ? "place" : "places") : (more === 1 ? "note" : "notes");
+      const text = first.text + (more ? data.messages.more.replace("{count}", more).replace("{what}", what) : "");
+      return { level, at: first.at, text, count: group.length };
+    });
   }
 
   function signed(n) { return (n > 0 ? "+" : "-") + Math.abs(n); }
@@ -943,7 +1079,7 @@ body.play .was { margin-right: 6px; text-decoration: line-through; color: var(--
 
   const UmberPlay = {
     parseHex, toHex, contrast, blend, deltaE, toOklch, fromOklch, adjust,
-    sanitize, resolve, evaluate, toText, ref, background, nameOf,
+    sanitize, resolve, evaluate, summarize, toText, distinct, ref, background, nameOf,
   };
   root.UmberPlay = UmberPlay;
   if (typeof module !== "undefined" && module.exports) module.exports = UmberPlay;
@@ -955,7 +1091,8 @@ body.play .was { margin-right: 6px; text-decoration: line-through; color: var(--
   "use strict";
   const UmberPlay = globalThis.UmberPlay, U = UmberPlay;
   const KEY = "umber-calm-play-v1";
-  const MISMATCH = "This page's numbers do not match its build. Rebuild the page.";
+  const MISMATCH = "Editing is turned off on this copy of the page: its script and its numbers disagree. "
+    + "Everything shown is the palette as it was built.";
   const doc = document, rootEl = doc.documentElement;
   const panel = doc.getElementById("play"), status = doc.getElementById("play-status");
   const out = doc.getElementById("play-out"), count = doc.getElementById("play-count");
@@ -1086,7 +1223,8 @@ body.play .was { margin-right: 6px; text-decoration: line-through; color: var(--
   }
 
   function controlRow(at) {
-    return panel.querySelector('[data-color="' + at + '"]') || panel.querySelector('[data-role="' + at + '"]');
+    return panel.querySelector('[data-color="' + at + '"]') || panel.querySelector('[data-role="' + at + '"]')
+      || panel.querySelector('[data-at="' + at + '"]');
   }
 
   // 5. Everything on the page from the state: variables, controls, table, states, findings, the text.
@@ -1138,16 +1276,23 @@ body.play .was { margin-right: 6px; text-decoration: line-through; color: var(--
     });
     states.forEach((s) => showChange(s.small, s.baseText, stateText(r, s.spec)));
 
+    // One message per control and level, under the control whose change caused it; each section counts its own.
     const findings = U.evaluate(r, data);
     panel.querySelectorAll(".pms, .pm-list").forEach((el) => { el.textContent = ""; });
-    const fallback = panel.querySelector(".pm-list");
-    findings.forEach((f) => {
+    const fallback = panel.querySelector(".pm-list"), inSection = new Map();
+    U.summarize(findings, data).forEach((f) => {
       const row = controlRow(f.at);
       const box = (row && row.querySelector(".pms")) || fallback;
       const message = doc.createElement("div");
       message.className = "pm " + (f.level === "floor" ? "error" : "warning");
       message.textContent = f.text;
       box.append(message);
+      const section = box.closest(".sec");
+      inSection.set(section, (inSection.get(section) || 0) + f.count);
+    });
+    panel.querySelectorAll("[data-count]").forEach((el) => {
+      const n = inSection.get(el.closest(".sec")) || 0;
+      if (n) el.textContent += " \u00b7 " + n + (n === 1 ? " finding" : " findings");
     });
     const changes = counts.colors + counts.tints + Object.keys(st.roles).length;
     const floors = findings.filter((f) => f.level === "floor").length;
@@ -1188,7 +1333,8 @@ body.play .was { margin-right: 6px; text-decoration: line-through; color: var(--
       const hex = el.value.toUpperCase();
       edit((s) => { s.colors[n] = { hex }; });
     } else if (k === "hex") {
-      const hex = U.parseHex(el.value.trim()) ? el.value.trim().toUpperCase() : null;
+      const rgb = U.parseHex(el.value);
+      const hex = rgb ? U.toHex(rgb) : null;
       el.classList.toggle("error", !hex);
       if (!hex) {
         el.setAttribute("aria-invalid", "true");
@@ -1218,9 +1364,10 @@ body.play .was { margin-right: 6px; text-decoration: line-through; color: var(--
   });
   panel.addEventListener("change", (e) => {
     if (e.target.id === "play-view") {
-      // 8. View as: only the demo window is filtered.
-      const win = doc.querySelector(".win");
-      win.style.filter = e.target.value ? "url(#cvd-" + e.target.value + ")" : "";
+      // 8. View as: the demo window, the terminal colors and the tinted backgrounds; the panel and the table stay.
+      doc.querySelectorAll(".win, #terminal .two").forEach((el) => {
+        el.style.filter = e.target.value ? "url(#cvd-" + e.target.value + ")" : "";
+      });
       return;
     }
     commit();

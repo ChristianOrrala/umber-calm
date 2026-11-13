@@ -3,12 +3,13 @@
 (function (root) {
   "use strict";
 
-  const HEX = /^#[0-9A-Fa-f]{6}$/;
+  const HEX = /^#?([0-9A-Fa-f]{6})$/;
   const EPS = 1e-9;  // the base palette sits exactly on its own thresholds; float noise must not flag it
 
+  // `#RRGGBB` in any case; the `#` may be left out, as people often type a hex without it.
   function parseHex(text) {
-    if (typeof text !== "string" || !HEX.test(text)) return null;
-    return [1, 3, 5].map((i) => parseInt(text.slice(i, i + 2), 16));
+    const m = typeof text === "string" ? HEX.exec(text.trim()) : null;
+    return m ? [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16)) : null;
   }
 
   function toHex(rgb) {
@@ -137,7 +138,7 @@
         const c = saved.colors[name];
         if (!isObject(c)) continue;
         const kept = {};
-        if (parseHex(c.hex)) kept.hex = c.hex.toUpperCase();
+        if (parseHex(c.hex)) kept.hex = toHex(parseHex(c.hex));
         if (intIn(c.dl, -20, 20) && c.dl !== 0) kept.dl = c.dl;
         if (intIn(c.dc, -50, 50) && c.dc !== 0) kept.dc = c.dc;
         if (Object.keys(kept).length) out.colors[name] = kept;
@@ -184,7 +185,13 @@
       const owner = colorNames(data).find((n) => base.colors[n].toUpperCase() === hex.toUpperCase());
       ansi[slot] = owner ? colors[owner] : hex.toUpperCase();
     }
-    const resolved = { colors, roles, tints, ansi, blends: {} };
+    // What differs from the base, so each finding can be shown under the control that caused it.
+    const changed = {
+      colors: colorNames(data).filter((n) => colors[n] !== base.colors[n].toUpperCase()),
+      roles: Object.keys(roles).filter((k) => roles[k] !== data.roles[k.split(".")[0]][k.split(".")[1]]),
+      tints: Object.keys(tints).filter((k) => tints[k] !== data.tints[k]),
+    };
+    const resolved = { colors, roles, tints, ansi, changed, blends: {} };
     for (const [variable, fg, over, tint] of data.blends) {
       resolved.blends[variable] = blend(ref(resolved, fg), ref(resolved, over), tintOf(resolved, tint));
     }
@@ -216,63 +223,188 @@
   }
 
   function fill(template, values) {
-    return template.replace(/\{(\w+)\}/g, (all, key) => (key in values ? String(values[key]) : all));
+    const text = template.replace(/\{(\w+)\}/g, (all, key) => (key in values ? String(values[key]) : all));
+    return text.charAt(0).toUpperCase() + text.slice(1);
   }
 
-  function one(x) { return x.toFixed(1); }
+  // Two numbers with as few decimals as keeps them apart (one, else two, else three): 4.47 against 4.5, never 4.5
+  // against 4.5. At three decimals a value just below is cut rather than rounded, so it never reads as reaching it.
+  function distinct(a, b) {
+    let d = 1;
+    while (d < 3 && a.toFixed(d) === b.toFixed(d)) d++;
+    const shown = a.toFixed(d) === b.toFixed(d) && a < b ? Math.floor(a * 1000) / 1000 : a;
+    return [shown.toFixed(d), b.toFixed(Math.min(d, Math.max(1, decimals(b))))];
+  }
 
-  // A ratio below its floor, never rounded up to the floor: 4.497 is "4.49".
-  function below(x) { return (Math.floor(x * 100) / 100).toFixed(2); }
+  function decimals(x) {
+    const m = /\.(\d+)/.exec(String(x));
+    return m ? m[1].length : 0;
+  }
+
+  function listWords(items) {
+    return items.length < 2 ? items.join("") : items.slice(0, -1).join(", ") + " and " + items[items.length - 1];
+  }
 
   function groupOf(data, title) {
     const g = (data.groups || []).find((entry) => entry[0] === title);
     return g ? g[1] : [];
   }
 
-  // Each finding names the control it belongs to (`at`: a color name or a `contract.role`).
-  function evaluate(resolved, data) {
-    const out = [], t = data.thresholds, m = data.messages, colors = resolved.colors;
-    const push = (level, key, at, values) => out.push({ level, key, at, text: fill(m[level === "floor" ? "floor" : key], values) });
-    for (const [label, fg, bg, minimum] of data.pairs) {
-      const ratio = contrast(ref(resolved, fg), background(resolved, bg));
-      if (ratio < minimum) {
-        // Every ANSI pair is on `bg`, and the slots that are palette colors also have their color's own pair.
-        push("floor", label, fg.startsWith("ansi.") ? "bg" : fg, { name: label, value: below(ratio), floor: one(minimum) });
-      }
+  function isChanged(r, id) {
+    if (id.startsWith("tint.")) return r.changed.tints.includes(id.slice(5));
+    return id in r.roles ? r.changed.roles.includes(id) : r.changed.colors.includes(id);
+  }
+
+  // The controls a reference depends on, nearest first: a role, then its color; a blend's base, color, then tint.
+  function controlsOf(r, spec) {
+    if (spec.startsWith("blend:")) {
+      const [, fg, over, tint] = spec.split(":");
+      return controlsOf(r, over).concat(controlsOf(r, fg), [tint]);
     }
+    if (spec in r.roles) return [spec, r.roles[spec]];
+    return spec in r.colors ? [spec] : [];
+  }
+
+  // The control whose change caused a finding: the first changed one, text side before background side.
+  function causeOf(r, specs) {
+    for (const spec of specs) {
+      const hit = controlsOf(r, spec).find((id) => isChanged(r, id));
+      if (hit) return hit;
+    }
+    return null;
+  }
+
+  function fgWords(data, spec) {
+    return data.words[spec] || spec;
+  }
+
+  // Every finding, one per measured pair or rule: `{level, key, at, text}`, `at` being the control that caused it
+  // (a color name, a `contract.role` or `tint.<name>`). `summarize` turns them into one message per control.
+  function evaluate(resolved, data) {
+    const out = [], t = data.thresholds, m = data.messages, r = resolved, colors = r.colors;
+    const push = (level, key, at, template, values, score) =>
+      out.push({ level, key, at, text: fill(m[template], values), score: score || 0 });
+
+    const floor = (label, fg, bg, minimum) => {
+      const ratio = contrast(ref(r, fg), background(r, bg));
+      if (ratio >= minimum) return;
+      const [value, need] = distinct(ratio, minimum);
+      push("floor", label, causeOf(r, [fg, bg]), "floor",
+        { name: fgWords(data, fg), place: data.places[bg], value, floor: need }, ratio / minimum);
+    };
+    data.pairs.forEach(([label, fg, bg, minimum]) => floor(label, fg, bg, minimum));
+    // A role measured on its own only when it, or the background role under it, does another color's job.
+    data.role_pairs.forEach(([label, fg, bg, minimum]) => {
+      if (isChanged(r, fg) || isChanged(r, bg)) floor(label, fg, bg, minimum);
+    });
+
     const shown = groupOf(data, "Text").concat(groupOf(data, "Accents"));
     const accents = groupOf(data, "Accents");
-    const bgHex = colors.bg;
-    for (const name of shown) {
-      const ratio = contrast(colors[name], bgHex);
-      if (ratio > t.too_bright + 0.05) push("away", "too_bright", name, { name, value: one(ratio), high: one(t.too_bright) });
-    }
-    for (const name of data.accents) {
-      const ratio = contrast(colors[name], bgHex);
-      if (ratio < t.band[0] - EPS || ratio > t.band[1] + EPS) {
-        push("away", "uneven", name, { name, value: one(ratio), low: one(t.band[0]), high: one(t.band[1]) });
+    const bgHex = colors.bg, bgMoved = isChanged(r, "bg");
+    const onBg = (name) => contrast(colors[name], bgHex);
+    const own = (name) => (isChanged(r, name) ? name : bgMoved ? "bg" : name);
+
+    shown.forEach((name) => {
+      const ratio = onBg(name);
+      if (ratio > t.too_bright + 0.05) {
+        const [value, high] = distinct(ratio, t.too_bright);
+        push("away", "too_bright", own(name), "too_bright", { name, value, high });
       }
+    });
+
+    // Accents stay inside the band the base accents share. Red and orange sit lower on purpose, so only their upper
+    // edge counts. Once the background moves the base band no longer applies: the accents' spread is compared instead.
+    const ratios = data.accents.map((name) => [name, onBg(name)]).sort((x, y) => x[1] - y[1]);
+    const [lowest, highest] = [ratios[0], ratios[ratios.length - 1]];
+    const reserved = accents.filter((name) => !data.accents.includes(name));
+    if (!bgMoved) {
+      ratios.forEach(([name, ratio]) => {
+        if (ratio > t.band[1] + EPS) {
+          const [value, high] = distinct(ratio, t.band[1]);
+          push("away", "uneven", name, "uneven_bright", { name, value, high });
+        } else if (ratio < t.band[0] - EPS) {
+          const [value, low] = distinct(ratio, t.band[0]);
+          push("away", "uneven", name, "uneven_dark", { name, value, low });
+        }
+      });
+      reserved.forEach((name) => {
+        const ratio = onBg(name);
+        if (ratio > t.band[1] + EPS) {
+          const [value, high] = distinct(ratio, t.band[1]);
+          push("away", "uneven", name, "uneven_bright", { name, value, high });
+        }
+      });
+    } else {
+      if (highest[1] / lowest[1] > t.band[1] / t.band[0] + EPS) {
+        const [low, high] = distinct(lowest[1], highest[1]);
+        push("away", "uneven", "bg", "uneven_spread", { low, high, lowname: lowest[0], highname: highest[0] });
+      }
+      reserved.forEach((name) => {
+        const ratio = onBg(name);
+        if (ratio > highest[1] + EPS) {
+          const [value, high] = distinct(ratio, highest[1]);
+          push("away", "uneven", own(name), "uneven_bright", { name, value, high });
+        }
+      });
     }
-    for (const name of shown) {
+
+    const baseChroma = t.max_chroma / (1 + t.chroma_margin);
+    shown.forEach((name) => {
       const c = toOklch(colors[name]).c;
-      if (c > t.max_chroma + EPS) push("away", "too_saturated", name, { name, value: one(c * 100), high: one(t.max_chroma * 100) });
-    }
+      if (c > t.max_chroma + EPS) {
+        const [value] = distinct((c / baseChroma - 1) * 100, t.chroma_margin * 100);
+        push("away", "too_saturated", name, "too_saturated", { name, value, limit: Math.round(t.chroma_margin * 100) });
+      }
+    });
+
     const bgL = toOklch(bgHex).l;
-    if (bgL < t.bg_min_l - EPS) push("away", "bg_too_dark", "bg", { name: "bg", value: one(bgL * 100), floor: one(t.bg_min_l * 100) });
+    if (bgL < t.bg_min_l - EPS) {
+      const [value, need] = distinct(bgL * 100, t.bg_min_l * 100);
+      push("away", "bg_too_dark", "bg", "bg_too_dark", { value, floor: need });
+    }
+
     for (let i = 0; i < accents.length; i++) {
       for (let j = i + 1; j < accents.length; j++) {
-        const d = deltaE(colors[accents[i]], colors[accents[j]]);
+        const [a, b] = [accents[i], accents[j]], d = deltaE(colors[a], colors[b]);
         if (d < t.min_delta_e - EPS) {
-          push("away", "too_close", accents[i], { name: accents[i], other: accents[j], value: one(d), low: one(t.min_delta_e) });
+          const [value, low] = distinct(d, t.min_delta_e);
+          push("away", "too_close", isChanged(r, a) ? a : b, "too_close", { name: a, other: b, value, low });
         }
       }
     }
-    const focus = resolved.roles["ui.focus"];
-    for (const [role, name] of Object.entries(resolved.roles)) {
-      if (name === "red" && !data.reserved.red_roles.includes(role)) push("away", "red_elsewhere", role, { role, name });
-      if (name === focus && !data.reserved.focus_roles.includes(role)) push("away", "focus_shared", role, { role, name });
-    }
+
+    const focus = r.roles["ui.focus"], sharing = [];
+    Object.keys(r.roles).forEach((role) => {
+      const name = r.roles[role];
+      if (name === "red" && !data.reserved.red_roles.includes(role)) {
+        push("away", "red_elsewhere", role, "red_elsewhere", { role: fgWords(data, role) });
+      }
+      if (name === focus && !data.reserved.focus_roles.includes(role)) {
+        if (isChanged(r, role)) push("away", "focus_shared", role, "focus_shared", { name, roles: fgWords(data, role) });
+        else sharing.push(fgWords(data, role));
+      }
+      if (role.startsWith("syntax.") && data.reserved.syntax.includes(name)) push("away", "refused", role, "refused", {});
+    });
+    if (sharing.length) push("away", "focus_shared", "ui.focus", "focus_shared", { name: focus, roles: listWords(sharing) });
     return out;
+  }
+
+  // One message per control and level: the worst floor (or the first note) and how many more there are.
+  function summarize(findings, data) {
+    const groups = new Map();
+    findings.forEach((f) => {
+      const key = f.level + " " + f.at;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(f);
+    });
+    return Array.from(groups.values()).map((group) => {
+      const level = group[0].level;
+      const first = level === "floor" ? group.slice().sort((a, b) => a.score - b.score)[0] : group[0];
+      const more = group.length - 1;
+      const what = level === "floor" ? (more === 1 ? "place" : "places") : (more === 1 ? "note" : "notes");
+      const text = first.text + (more ? data.messages.more.replace("{count}", more).replace("{what}", what) : "");
+      return { level, at: first.at, text, count: group.length };
+    });
   }
 
   function signed(n) { return (n > 0 ? "+" : "-") + Math.abs(n); }
@@ -333,7 +465,7 @@
 
   const UmberPlay = {
     parseHex, toHex, contrast, blend, deltaE, toOklch, fromOklch, adjust,
-    sanitize, resolve, evaluate, toText, ref, background, nameOf,
+    sanitize, resolve, evaluate, summarize, toText, distinct, ref, background, nameOf,
   };
   root.UmberPlay = UmberPlay;
   if (typeof module !== "undefined" && module.exports) module.exports = UmberPlay;

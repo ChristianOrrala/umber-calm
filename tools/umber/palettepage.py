@@ -258,7 +258,7 @@ _PHONE_CSS = """
 """
 
 _DEMO_CSS = """
-.win { border: 1px solid var(--ui-border_strong); border-radius: 8px; overflow: hidden; background: var(--ui-bg); font-family: var(--mono); font-size: 12.5px; line-height: 20px; }
+.win { container: demo / inline-size; border: 1px solid var(--ui-border_strong); border-radius: 8px; overflow: hidden; background: var(--ui-bg); font-family: var(--mono); font-size: 12.5px; line-height: 20px; }
 .tabs { display: flex; background: var(--ui-chrome); border-bottom: 1px solid var(--ui-border_strong); overflow-x: auto; }
 .tab { padding: 7px 16px; color: var(--ui-text_secondary); border-right: 1px solid var(--ui-border_strong); border-top: 2px solid transparent; white-space: nowrap; }
 .tab.on { background: var(--ui-bg); color: var(--ui-text); border-top-color: var(--ui-focus); }
@@ -349,12 +349,16 @@ _DEMO_CSS = """
 .status .sp { margin-left: auto; }
 """
 
+# The demo switches to its stacked layout by its own width, not the window's: beside the edit panel it is narrower
+# than the window suggests, and below this width the editor column would cut off its diagnostics.
 _DEMO_PHONE_CSS = """
-@media (max-width: 720px) {
+@container demo (max-width: 1060px) {
   .body, .low { grid-template-columns: minmax(0, 1fr); }
   .side { border-right: 0; border-bottom: 1px solid var(--ui-border_strong); }
   .notes { border-left: 0; border-top: 1px solid var(--ui-border_strong); }
   .diff { border-right: 0; border-bottom: 1px solid var(--ui-border_strong); }
+}
+@container demo (max-width: 640px) {
   .pop { display: none; }
 }
 """
