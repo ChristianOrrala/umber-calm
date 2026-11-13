@@ -145,5 +145,21 @@ class PanelTest(unittest.TestCase):
         self.assertEqual(json.loads(block), json.loads(json.dumps(pageplay.data(P))))
 
 
+class WiringTest(unittest.TestCase):
+    def test_the_script_uses_storage_and_clipboard_defensively(self):
+        ui = (REPO / "tools/umber/play_ui.js").read_text(encoding="utf-8")
+        self.assertIn('"umber-calm-play-v1"', ui)
+        self.assertGreaterEqual(ui.count("try {"), 3)   # reading storage, writing storage, the clipboard
+        self.assertIn("UmberPlay.sanitize(", ui)
+        self.assertIn("aria-invalid", ui)
+        self.assertNotIn("innerHTML", ui)                # text goes in as text
+
+    @unittest.skipUnless(shutil.which("node"), "Node is not installed")
+    def test_both_scripts_parse(self):
+        for name in ("play_core.js", "play_ui.js"):
+            done = subprocess.run(["node", "--check", str(REPO / "tools/umber" / name)], capture_output=True, text=True)
+            self.assertEqual(done.returncode, 0, done.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()

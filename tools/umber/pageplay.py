@@ -155,7 +155,7 @@ body.play .panel { display: block; margin-top: 32px; max-height: 80vh; overflow-
 @media (min-width: 1100px) {
   body.play .page { display: grid; grid-template-columns: minmax(0, 1fr) 372px; column-gap: 40px; align-items: start; }
   body.play .page > header, body.play .page > section, body.play .page > footer { grid-column: 1; }
-  body.play .panel { grid-column: 2; grid-row: 1 / span 5; position: sticky; top: 16px; margin-top: 0; max-height: calc(100vh - 32px); }
+  body.play .panel { grid-column: 2; grid-row: 1 / span 5; position: sticky; top: 16px; margin-top: 0; max-height: calc(100vh - 80px); }
 }
 body.play .panel h2 { font-size: .9375rem; margin: 0; padding: 12px 14px 0; }
 body.play .panel .lead { margin: 2px 14px 10px; color: var(--ui-text_secondary); }
