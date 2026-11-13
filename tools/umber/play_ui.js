@@ -306,7 +306,7 @@
     } else if (el.id === "play-base") {
       // 7. Show base: the base while pressed; the changes stay saved and the controls wait.
       showingBase = !showingBase;
-      el.setAttribute("aria-pressed", String(showingBase));
+      el.classList.toggle("on", showingBase);
       el.textContent = showingBase ? "Show my changes" : "Show base";
       status.textContent = showingBase ? BASE_NOTE : "Showing your changes.";
       panel.querySelectorAll(".sec input, .sec select, .sec button, #play-reset, #play-copy").forEach((c) => { c.disabled = showingBase; });

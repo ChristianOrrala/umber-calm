@@ -321,7 +321,7 @@ body.play .panel button, body.play .panel select, body.play .panel input[type=te
 body.play .panel button { cursor: pointer; }
 body.play .panel button:hover:not(:disabled), body.play .panel select:hover, body.play .panel input[type=text]:hover { border-color: var(--ui-text_secondary); }
 body.play .panel summary:hover { color: var(--ui-text); }
-body.play .panel button[aria-pressed=true] { border-color: var(--ui-text_secondary); color: var(--page-emphasis); }
+body.play .panel button.on { border-color: var(--ui-text_secondary); color: var(--page-emphasis); }
 body.play .panel input[type=range] { width: 100%; height: 24px; margin: 0; accent-color: var(--ui-text_secondary); }
 body.play .panel input[type=color] { width: 32px; height: 24px; padding: 0; border: 1px solid var(--ui-border); border-radius: 4px; background: none; }
 body.play .panel input.error { border-color: var(--diag-error); }
@@ -379,7 +379,7 @@ body.play .was { margin-right: 6px; text-decoration: line-through; color: var(--
 <aside class="panel" id="play" aria-labelledby="play-title" hidden>
 <h2 id="play-title">Edit</h2>
 <p class="lead">Try changes here. The base palette stays as it is. <a class="jump" href="#demo">See them in the demo</a></p>
-<div class="pv"><button type="button" id="play-base" aria-pressed="false">Show base</button><label for="play-view">View as</label><select id="play-view"><option value="">Normal</option><option value="grayscale">Grayscale</option><option value="deuteranopia">Deuteranopia</option><option value="protanopia">Protanopia</option><option value="tritanopia">Tritanopia</option></select></div>
+<div class="pv"><button type="button" id="play-base">Show base</button><label for="play-view">View as</label><select id="play-view"><option value="">Normal</option><option value="grayscale">Grayscale</option><option value="deuteranopia">Deuteranopia</option><option value="protanopia">Protanopia</option><option value="tritanopia">Tritanopia</option></select></div>
 <details class="sec" open><summary>Colors <span data-count="colors"></span></summary>
 <div class="pch" aria-hidden="true"><span></span><span>color</span><span></span><span>lightness</span><span></span><span></span></div>
 <div class="pc" data-color="bg_dim"><span class="dot" style="background:var(--bg_dim)"></span><span class="n">bg_dim</span><input type="color" aria-label="bg_dim: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="bg_dim: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More options for bg_dim">More</summary><div class="mx"><label for="hex-bg_dim">hex</label><input type="text" id="hex-bg_dim" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset color</button><label for="dc-bg_dim">more or less color</label><input type="range" id="dc-bg_dim" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
@@ -1421,7 +1421,7 @@ body.play .was { margin-right: 6px; text-decoration: line-through; color: var(--
     } else if (el.id === "play-base") {
       // 7. Show base: the base while pressed; the changes stay saved and the controls wait.
       showingBase = !showingBase;
-      el.setAttribute("aria-pressed", String(showingBase));
+      el.classList.toggle("on", showingBase);
       el.textContent = showingBase ? "Show my changes" : "Show base";
       status.textContent = showingBase ? BASE_NOTE : "Showing your changes.";
       panel.querySelectorAll(".sec input, .sec select, .sec button, #play-reset, #play-copy").forEach((c) => { c.disabled = showingBase; });

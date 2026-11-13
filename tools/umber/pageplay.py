@@ -186,7 +186,7 @@ def panel(pal: Palette) -> str:
     out = ['<aside class="panel" id="play" aria-labelledby="play-title" hidden>\n<h2 id="play-title">Edit</h2>\n'
            '<p class="lead">Try changes here. The base palette stays as it is. '
            '<a class="jump" href="#demo">See them in the demo</a></p>\n'
-           '<div class="pv"><button type="button" id="play-base" aria-pressed="false">Show base</button>'
+           '<div class="pv"><button type="button" id="play-base">Show base</button>'
            f'<label for="play-view">View as</label><select id="play-view">{views}</select></div>\n'
            '<details class="sec" open><summary>Colors <span data-count="colors"></span></summary>\n']
     out.append('<div class="pch" aria-hidden="true"><span></span><span>color</span><span></span><span>lightness</span><span></span><span></span></div>\n')
@@ -245,7 +245,7 @@ body.play .panel button, body.play .panel select, body.play .panel input[type=te
 body.play .panel button { cursor: pointer; }
 body.play .panel button:hover:not(:disabled), body.play .panel select:hover, body.play .panel input[type=text]:hover { border-color: var(--ui-text_secondary); }
 body.play .panel summary:hover { color: var(--ui-text); }
-body.play .panel button[aria-pressed=true] { border-color: var(--ui-text_secondary); color: var(--page-emphasis); }
+body.play .panel button.on { border-color: var(--ui-text_secondary); color: var(--page-emphasis); }
 body.play .panel input[type=range] { width: 100%; height: 24px; margin: 0; accent-color: var(--ui-text_secondary); }
 body.play .panel input[type=color] { width: 32px; height: 24px; padding: 0; border: 1px solid var(--ui-border); border-radius: 4px; background: none; }
 body.play .panel input.error { border-color: var(--diag-error); }

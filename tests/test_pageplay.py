@@ -219,6 +219,13 @@ class PanelTest(unittest.TestCase):
         self.assertIn("Show my changes", PAGE)                                    # the button names the way back
         self.assertIn('<button type="button" data-k="reset">Reset color</button>', PAGE)
 
+    def test_show_base_has_no_pressed_state(self):
+        # The label already says which way it will switch; aria-pressed on top would read two opposite things.
+        self.assertIn('<button type="button" id="play-base">Show base</button>', PAGE)
+        self.assertNotIn("aria-pressed", PAGE)
+        self.assertIn("body.play .panel button.on {", STYLE)
+        self.assertIn('el.classList.toggle("on", showingBase)', PAGE)
+
     def test_the_color_rows_have_a_header(self):
         self.assertIn('<div class="pch" aria-hidden="true">', PAGE)
         self.assertIn("lightness", PAGE.split('class="pch"', 1)[1].split("</div>", 1)[0])
