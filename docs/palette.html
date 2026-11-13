@@ -85,17 +85,19 @@
   --term-cursor_text: var(--bg);
   --term-selection_bg: var(--overlay);
   --term-selection_fg: var(--text);
-  --wash-error: #372B27;
-  --wash-warning: #373229;
-  --wash-info: #2C302F;
-  --wash-hint: #2C322E;
+  --search-match: #423C2E;
   --diff-add: #3E402F;
   --diff-delete: #4A3530;
   --diff-change: #373F3E;
   --diffline-add: #303127;
   --diffline-delete: #372B27;
   --diffline-change: #2C302F;
-  --search-match: #423C2E;
+  --wash-error: #372B27;
+  --wash-warning: #373229;
+  --wash-info: #2C302F;
+  --wash-hint: #2C322E;
+  --page-emphasis: var(--text_bright);
+  --chat-yours: var(--bg_dim);
   --mono: "Atkinson Hyperlegible Mono", "Source Code Pro", "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
@@ -110,14 +112,14 @@ code { font-family: var(--mono); font-size: .875em; }
 .hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .page { max-width: 1180px; margin: 0 auto; padding: 56px 24px 96px; }
-header h1 { font-size: 2rem; line-height: 1.15; letter-spacing: -.02em; margin: 0; color: var(--text_bright); font-weight: 600; }
+header h1 { font-size: 2rem; line-height: 1.15; letter-spacing: -.02em; margin: 0; color: var(--page-emphasis); font-weight: 600; }
 header p { margin: 8px 0 0; color: var(--ui-text_secondary); max-width: 62ch; }
 header .meta { margin-top: 12px; font-family: var(--mono); font-size: .8125rem; color: var(--ui-text_dim); }
 nav { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: .9375rem; }
 nav a { color: var(--ui-text_secondary); text-decoration: none; }
 nav a:hover { color: var(--ui-text); text-decoration: underline; }
 section { margin-top: 72px; }
-h2 { font-size: 1.25rem; margin: 0 0 4px; color: var(--text_bright); font-weight: 600; }
+h2 { font-size: 1.25rem; margin: 0 0 4px; color: var(--page-emphasis); font-weight: 600; }
 h2 + p { margin: 0 0 24px; color: var(--ui-text_secondary); max-width: 68ch; }
 h3 { font-size: .8125rem; font-weight: 600; color: var(--ui-text_secondary); margin: 28px 0 8px; }
 footer { margin-top: 72px; color: var(--ui-text_dim); font-size: .875rem; }
@@ -129,7 +131,7 @@ footer { margin-top: 72px; color: var(--ui-text_dim); font-size: .875rem; }
 .colors .grp + tr td { border-top: 0; }
 .swc { width: 60px; }
 .sw { display: block; width: 44px; height: 28px; border-radius: 4px; border: 1px solid var(--ui-border_strong); }
-.name { font-family: var(--mono); font-size: .875rem; color: var(--text_bright); white-space: nowrap; }
+.name { font-family: var(--mono); font-size: .875rem; color: var(--page-emphasis); white-space: nowrap; }
 .hex { font-family: var(--mono); font-size: .8125rem; color: var(--ui-text_secondary); }
 .seen-main { display: block; }
 .roles { display: block; font-family: var(--mono); font-size: .75rem; color: var(--ui-text_secondary); line-height: 1.45; margin-top: 2px; }
@@ -200,7 +202,7 @@ footer { margin-top: 72px; color: var(--ui-text_dim); font-size: .875rem; }
 .notes li::marker { color: var(--syntax-operator); }
 .notes blockquote { margin: 0 0 10px; padding-left: 10px; border-left: 1px solid var(--ui-border); color: var(--ui-text_secondary); }
 .chat { border-top: 1px solid var(--ui-border_strong); }
-.chat .you { background: var(--bg_dim); color: var(--text_bright); padding: 8px 16px; }
+.chat .you { background: var(--chat-yours); color: var(--page-emphasis); padding: 8px 16px; }
 .chat .ans { padding: 8px 16px 12px; }
 .chat .who { display: block; color: var(--ui-text_dim); font-size: 11px; font-family: var(--mono); }
 
@@ -292,7 +294,7 @@ footer { margin-top: 72px; color: var(--ui-text_dim); font-size: .875rem; }
 
 <section id="colors">
   <h2>Colors</h2>
-  <p>Under each description, the small names are roles, grouped by family: <code>syntax</code> is code coloring, <code>ui</code> is the interface, <code>diag</code> is problems and changes, <code>term</code> is the terminal, <code>ansi</code> is the terminal&#x27;s 16 colors. Contrast is the WCAG ratio of the color against the background (<code>bg</code>); 4.5 is the floor for text.</p>
+  <p>Under each description, the small names are roles, grouped by family: <code>syntax</code> is code coloring, <code>ui</code> is the interface, <code>diag</code> is problems and changes, <code>term</code> is the terminal, <code>ansi</code> is the terminal&#x27;s 16 colors. Contrast is the WCAG ratio of the color against the background (<code>bg</code>); 4.5 is the floor for text; lower floors are shown where the style guide sets them.</p>
   <table class="colors">
   <thead><tr><th><span class="hide">Color</span></th><th>Name</th><th>Hex</th><th>What it is for</th><th>Where you see it</th><th>Contrast</th></tr></thead>
   <tbody>
@@ -400,7 +402,7 @@ footer { margin-top: 72px; color: var(--ui-text_dim); font-size: .875rem; }
 </div>
 </div>
 </div>
-<div class="status"><span class="mode">EDIT</span><span>main</span><span class="error">1 error</span><span class="warning">1 warning</span><span class="ok">2 passed</span><span class="sp">Ln 9, Col 51</span><span>TypeScript</span></div>
+<div class="status"><span class="mode">EDIT</span><span>main</span><span class="error">1 error</span><span class="warning">1 warning</span><span class="ok">2 passed</span><span class="sp">Ln 9, Col 44</span><span>TypeScript</span></div>
   </div>
 </section>
 
@@ -437,7 +439,7 @@ footer { margin-top: 72px; color: var(--ui-text_dim); font-size: .875rem; }
       <div class="states">
         <div class="state"><span class="sample" style="background:var(--ui-selection_bg);color:var(--ui-selection_fg)">Selection</span><small>overlay · text 7.0</small></div>
         <div class="state"><span class="sample" style="background:var(--search-match);color:var(--ui-text)">Search match</span><small>yellow 18 % · text 6.7</small></div>
-        <div class="state"><span class="sample" style="background:var(--diag-search);color:var(--ui-bg)">Current search match</span><small>yellow, text on bg 9.3</small></div>
+        <div class="state"><span class="sample" style="background:var(--diag-search);color:var(--ui-bg)">Current search match</span><small>yellow · bg 9.3</small></div>
         <div class="state"><span class="sample" style="background:var(--diff-add);color:var(--ui-text)">Added</span><small>green 22 % · text 6.5</small></div>
         <div class="state"><span class="sample" style="background:var(--diff-delete);color:var(--ui-text)">Deleted</span><small>red 22 % · text 7.0</small></div>
         <div class="state"><span class="sample" style="background:var(--diff-change);color:var(--ui-text)">Changed</span><small>blue 22 % · text 6.6</small></div>
@@ -448,8 +450,8 @@ footer { margin-top: 72px; color: var(--ui-text_dim); font-size: .875rem; }
         <div class="state"><span class="sample" style="background:var(--wash-warning);color:var(--diag-warning)">Warning wash</span><small>yellow 12 % · yellow 7.2</small></div>
         <div class="state"><span class="sample" style="background:var(--wash-info);color:var(--diag-info)">Info wash</span><small>blue 12 % · blue 5.7</small></div>
         <div class="state"><span class="sample" style="background:var(--wash-hint);color:var(--diag-hint)">Hint wash</span><small>cyan 12 % · cyan 6.4</small></div>
-        <div class="state"><span class="sample" style="background:var(--term-cursor);color:var(--term-cursor_text)">Cursor</span><small>orange, text on bg 8.3</small></div>
-        <div class="state"><span class="sample" style="background:var(--bg_dim);color:var(--text_bright)">Your messages</span><small>bg_dim · bright text 13.8</small></div>
+        <div class="state"><span class="sample" style="background:var(--term-cursor);color:var(--term-cursor_text)">Cursor</span><small>orange · bg 8.3</small></div>
+        <div class="state"><span class="sample" style="background:var(--chat-yours);color:var(--page-emphasis)">Your messages</span><small>bg_dim · text_bright 13.8</small></div>
       </div>
     </div>
   </div>

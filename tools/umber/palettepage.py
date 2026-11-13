@@ -6,14 +6,16 @@ Colors are CSS variables in three layers (color, role, blends); the page's rules
 from __future__ import annotations
 
 import html
+import re
 from dataclasses import dataclass
 from string import Template
 
 from . import color, readability
 from .palette import ANSI_SLOTS, Palette, PaletteError
 
+BACKGROUNDS = ("bg_dim", "bg", "surface", "overlay")
 GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
-    ("Backgrounds", ("bg_dim", "bg", "surface", "overlay")),
+    ("Backgrounds", BACKGROUNDS),
     ("Lines and icons, never text", ("inactive",)),
     ("Text", ("dim_text", "muted", "subtle", "text", "text_bright")),
     ("Accents", ("red", "orange", "yellow", "green", "cyan", "blue", "purple")),
@@ -78,12 +80,12 @@ def roles_using(pal: Palette, name: str) -> list[str]:
 
 def contrast_on_bg(pal: Palette, name: str) -> tuple[str, str]:
     """(ratio, floor) of a color on `bg` as text; backgrounds give two empty strings."""
-    if name in GROUPS[0][1]:
+    if name in BACKGROUNDS:
         return "", ""
     floors = [minimum for label, _, _, minimum in readability.PAIRS if label.startswith(f"{name} on bg")]
     floor = min(floors) if floors else None
     ratio = color.contrast(pal.colors[name], pal.colors["bg"])
-    digits = 2 if floor == 3.4 else 1
+    digits = 2 if floor is not None and ratio - floor < 0.1 else 1  # a second decimal where one would hide the margin
     return f"{ratio:.{digits}f}", "" if floor is None else f"{floor:.1f}"
 
 
@@ -102,7 +104,6 @@ class _StateSpec:
     label: str
     bg: str
     fg: str
-    note: str
     bg_var: str
     fg_var: str
 
@@ -112,22 +113,37 @@ def _wash(kind: str, tint: str) -> str:
 
 
 _STATE_SPECS: tuple[_StateSpec, ...] = (
-    _StateSpec("Selection", "overlay", "text", "overlay · text", "--ui-selection_bg", "--ui-selection_fg"),
-    _StateSpec("Search match", _wash("search", "search"), "text", "yellow 18 % · text", "--search-match", "--ui-text"),
-    _StateSpec("Current search match", "diag.search", "bg", "yellow, text on bg", "--diag-search", "--ui-bg"),
-    _StateSpec("Added", _wash("diff_add", "diff"), "text", "green 22 % · text", "--diff-add", "--ui-text"),
-    _StateSpec("Deleted", _wash("diff_delete", "diff"), "text", "red 22 % · text", "--diff-delete", "--ui-text"),
-    _StateSpec("Changed", _wash("diff_change", "diff"), "text", "blue 22 % · text", "--diff-change", "--ui-text"),
-    _StateSpec("Added line", _wash("diff_add", "diag"), "text", "green 12 % · text", "--diffline-add", "--ui-text"),
-    _StateSpec("Deleted line", _wash("diff_delete", "diag"), "text", "red 12 % · text", "--diffline-delete", "--ui-text"),
-    _StateSpec("Changed line", _wash("diff_change", "diag"), "text", "blue 12 % · text", "--diffline-change", "--ui-text"),
-    _StateSpec("Error wash", _wash("error", "diag"), "diag.error", "red 12 % · red", "--wash-error", "--diag-error"),
-    _StateSpec("Warning wash", _wash("warning", "diag"), "diag.warning", "yellow 12 % · yellow", "--wash-warning", "--diag-warning"),
-    _StateSpec("Info wash", _wash("info", "diag"), "diag.info", "blue 12 % · blue", "--wash-info", "--diag-info"),
-    _StateSpec("Hint wash", _wash("hint", "diag"), "diag.hint", "cyan 12 % · cyan", "--wash-hint", "--diag-hint"),
-    _StateSpec("Cursor", "term.cursor", "term.cursor_text", "orange, text on bg", "--term-cursor", "--term-cursor_text"),
-    _StateSpec("Your messages", "bg_dim", "text_bright", "bg_dim · bright text", "--bg_dim", "--text_bright"),
+    _StateSpec("Selection", "overlay", "text", "--ui-selection_bg", "--ui-selection_fg"),
+    _StateSpec("Search match", _wash("search", "search"), "text", "--search-match", "--ui-text"),
+    _StateSpec("Current search match", "diag.search", "bg", "--diag-search", "--ui-bg"),
+    _StateSpec("Added", _wash("diff_add", "diff"), "text", "--diff-add", "--ui-text"),
+    _StateSpec("Deleted", _wash("diff_delete", "diff"), "text", "--diff-delete", "--ui-text"),
+    _StateSpec("Changed", _wash("diff_change", "diff"), "text", "--diff-change", "--ui-text"),
+    _StateSpec("Added line", _wash("diff_add", "diag"), "text", "--diffline-add", "--ui-text"),
+    _StateSpec("Deleted line", _wash("diff_delete", "diag"), "text", "--diffline-delete", "--ui-text"),
+    _StateSpec("Changed line", _wash("diff_change", "diag"), "text", "--diffline-change", "--ui-text"),
+    _StateSpec("Error wash", _wash("error", "diag"), "diag.error", "--wash-error", "--diag-error"),
+    _StateSpec("Warning wash", _wash("warning", "diag"), "diag.warning", "--wash-warning", "--diag-warning"),
+    _StateSpec("Info wash", _wash("info", "diag"), "diag.info", "--wash-info", "--diag-info"),
+    _StateSpec("Hint wash", _wash("hint", "diag"), "diag.hint", "--wash-hint", "--diag-hint"),
+    _StateSpec("Cursor", "term.cursor", "term.cursor_text", "--term-cursor", "--term-cursor_text"),
+    _StateSpec("Your messages", "bg_dim", "text_bright", "--chat-yours", "--page-emphasis"),
 )
+
+
+def _color_name(pal: Palette, ref: str) -> str:
+    """The palette color a reference stands for: `diag.diff_add` is `green`."""
+    namespace, _, role = ref.partition(".")
+    return pal.roles[namespace][role] if role else ref
+
+
+def _state_note(pal: Palette, spec: _StateSpec) -> str:
+    """What the swatch is, written from the same references that paint and measure it."""
+    fg = _color_name(pal, spec.fg)
+    if not spec.bg.startswith("blend:"):
+        return f"{_color_name(pal, spec.bg)} \u00b7 {fg}"
+    _, ref, _, tint = spec.bg.split(":")
+    return f"{_color_name(pal, ref)} {round(pal.tint(tint) * 100)} % \u00b7 {fg}"
 
 
 def states(pal: Palette) -> list[State]:
@@ -135,7 +151,7 @@ def states(pal: Palette) -> list[State]:
     out = []
     for spec in _STATE_SPECS:
         bg, fg = readability.background(pal, spec.bg), pal.resolve(spec.fg)
-        out.append(State(spec.label, bg, fg, spec.note, color.contrast(fg, bg)))
+        out.append(State(spec.label, bg, fg, _state_note(pal, spec), color.contrast(fg, bg)))
     return out
 
 
@@ -156,13 +172,8 @@ def check_coverage(pal: Palette) -> None:
 
 MONO = '"Atkinson Hyperlegible Mono", "Source Code Pro", "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace'
 SANS = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'
-# The blended backgrounds the page paints with, as (variable, spec) in `readability.background` notation.
-BLENDS: tuple[tuple[str, str], ...] = (
-    *((f"--wash-{s}", _wash(s, "diag")) for s in ("error", "warning", "info", "hint")),
-    *((f"--diff-{k}", _wash(f"diff_{k}", "diff")) for k in ("add", "delete", "change")),
-    *((f"--diffline-{k}", _wash(f"diff_{k}", "diag")) for k in ("add", "delete", "change")),
-    ("--search-match", _wash("search", "search")),
-)
+# The blended backgrounds the page paints with, as (variable, spec): the states' own, so each is written once.
+BLENDS: tuple[tuple[str, str], ...] = tuple((s.bg_var, s.bg) for s in _STATE_SPECS if s.bg.startswith("blend:"))
 
 
 def css_variables(pal: Palette) -> str:
@@ -173,6 +184,7 @@ def css_variables(pal: Palette) -> str:
         lines.append(f"--ansi-{slot}: {f'var(--{owner})' if owner else pal.ansi[slot]};")
     lines += [f"--{contract}-{role}: var(--{name});" for contract, roles in pal.roles.items() for role, name in roles.items()]
     lines += [f"{var}: {readability.background(pal, spec)};" for var, spec in BLENDS]
+    lines += ["--page-emphasis: var(--text_bright);", "--chat-yours: var(--bg_dim);"]
     return "\n".join(f"  {line}" for line in lines) + "\n"
 
 
@@ -187,14 +199,14 @@ code { font-family: var(--mono); font-size: .875em; }
 .hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .page { max-width: 1180px; margin: 0 auto; padding: 56px 24px 96px; }
-header h1 { font-size: 2rem; line-height: 1.15; letter-spacing: -.02em; margin: 0; color: var(--text_bright); font-weight: 600; }
+header h1 { font-size: 2rem; line-height: 1.15; letter-spacing: -.02em; margin: 0; color: var(--page-emphasis); font-weight: 600; }
 header p { margin: 8px 0 0; color: var(--ui-text_secondary); max-width: 62ch; }
 header .meta { margin-top: 12px; font-family: var(--mono); font-size: .8125rem; color: var(--ui-text_dim); }
 nav { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: .9375rem; }
 nav a { color: var(--ui-text_secondary); text-decoration: none; }
 nav a:hover { color: var(--ui-text); text-decoration: underline; }
 section { margin-top: 72px; }
-h2 { font-size: 1.25rem; margin: 0 0 4px; color: var(--text_bright); font-weight: 600; }
+h2 { font-size: 1.25rem; margin: 0 0 4px; color: var(--page-emphasis); font-weight: 600; }
 h2 + p { margin: 0 0 24px; color: var(--ui-text_secondary); max-width: 68ch; }
 h3 { font-size: .8125rem; font-weight: 600; color: var(--ui-text_secondary); margin: 28px 0 8px; }
 footer { margin-top: 72px; color: var(--ui-text_dim); font-size: .875rem; }
@@ -206,7 +218,7 @@ footer { margin-top: 72px; color: var(--ui-text_dim); font-size: .875rem; }
 .colors .grp + tr td { border-top: 0; }
 .swc { width: 60px; }
 .sw { display: block; width: 44px; height: 28px; border-radius: 4px; border: 1px solid var(--ui-border_strong); }
-.name { font-family: var(--mono); font-size: .875rem; color: var(--text_bright); white-space: nowrap; }
+.name { font-family: var(--mono); font-size: .875rem; color: var(--page-emphasis); white-space: nowrap; }
 .hex { font-family: var(--mono); font-size: .8125rem; color: var(--ui-text_secondary); }
 .seen-main { display: block; }
 .roles { display: block; font-family: var(--mono); font-size: .75rem; color: var(--ui-text_secondary); line-height: 1.45; margin-top: 2px; }
@@ -297,7 +309,7 @@ _DEMO_CSS = """
 .notes li::marker { color: var(--syntax-operator); }
 .notes blockquote { margin: 0 0 10px; padding-left: 10px; border-left: 1px solid var(--ui-border); color: var(--ui-text_secondary); }
 .chat { border-top: 1px solid var(--ui-border_strong); }
-.chat .you { background: var(--bg_dim); color: var(--text_bright); padding: 8px 16px; }
+.chat .you { background: var(--chat-yours); color: var(--page-emphasis); padding: 8px 16px; }
 .chat .ans { padding: 8px 16px 12px; }
 .chat .who { display: block; color: var(--ui-text_dim); font-size: 11px; font-family: var(--mono); }
 
@@ -532,8 +544,18 @@ def _terminal() -> str:
     return f'<div class="pane">\n<div class="pane-h">terminal</div>\n<div class="term">{body}\n</div>\n</div>'
 
 
+def _cursor_position() -> tuple[int, int]:
+    """(line, column) of the caret in the editor sample, counted from the text before it."""
+    for n, (cls, body) in enumerate(_editor_lines(), 1):
+        if cls == "cur":
+            before = body.split('<span class="caret">')[0]
+            return n, len(html.unescape(re.sub(r"<[^>]+>", "", before))) + 1
+    raise ValueError("the editor sample has no cursor line")
+
+
 def demo(pal: Palette) -> str:
     """The inner HTML of the demo section: one neutral window that uses every role."""
+    line, col = _cursor_position()
     return (f"  <h2>Demo</h2>\n  <p>{_esc(_DEMO_INTRO)}</p>\n\n"
             '  <div class="win">\n'
             '<div class="tabs"><div class="tab on">invoice.tsx<span class="dot">\u25cf</span></div>'
@@ -542,7 +564,7 @@ def demo(pal: Palette) -> str:
             f'<div class="low">\n{_diff()}\n{_terminal()}\n</div>\n'
             '<div class="status"><span class="mode">EDIT</span><span>main</span><span class="error">1 error</span>'
             '<span class="warning">1 warning</span><span class="ok">2 passed</span>'
-            '<span class="sp">Ln 9, Col 51</span><span>TypeScript</span></div>\n'
+            f'<span class="sp">Ln {line}, Col {col}</span><span>TypeScript</span></div>\n'
             '  </div>\n')
 
 
@@ -554,7 +576,7 @@ def _note() -> str:
     families = ", ".join(f"<code>{_esc(k)}</code> is {_esc(v)}" for k, v in FAMILIES.items())
     return ("Under each description, the small names are roles, grouped by family: "
             f"{families}. Contrast is the WCAG ratio of the color against the background (<code>bg</code>); "
-            "4.5 is the floor for text.")
+            "4.5 is the floor for text; lower floors are shown where the style guide sets them.")
 
 
 def _contrast_cell(pal: Palette, name: str) -> str:

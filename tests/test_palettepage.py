@@ -35,6 +35,7 @@ class DataTest(unittest.TestCase):
         self.assertEqual(palettepage.contrast_on_bg(P, "dim_text"), ("3.45", "3.4"))
         self.assertEqual(palettepage.contrast_on_bg(P, "inactive"), ("2.2", ""))
         self.assertEqual(palettepage.contrast_on_bg(P, "surface"), ("", ""))
+        self.assertEqual(palettepage.contrast_on_bg(P, "text_bright"), ("13.0", ""))
 
     def test_states_are_measured(self):
         states = palettepage.states(P)
@@ -91,8 +92,8 @@ class PageTest(unittest.TestCase):
         for fn in ("rgb(", "hsl(", "color-mix(", "box-shadow"):
             self.assertNotIn(fn, PAGE)
 
-    def test_accents_are_reached_through_roles(self):
-        for name in ACCENTS:
+    def test_no_palette_color_is_read_outside_the_variables(self):
+        for name in P.colors:
             self.assertNotIn(f"var(--{name})", REST)
 
     def test_nothing_is_loaded(self):
@@ -126,9 +127,31 @@ class PageTest(unittest.TestCase):
         self.assertNotIn("only place amber", PAGE)
 
     def test_states_show_their_measured_numbers(self):
-        for s in palettepage.states(P):
-            self.assertIn(html.escape(s.label), PAGE)
-            self.assertIn(f"{s.ratio:.1f}", PAGE)
+        rows = re.findall(r'<div class="state">(.*?)</div>', PAGE, re.S)
+        self.assertEqual(len(rows), len(palettepage.states(P)))
+        for s, row in zip(palettepage.states(P), rows):
+            self.assertIn(html.escape(s.label), row)
+            self.assertTrue(row.endswith(f"{html.escape(s.note)} {s.ratio:.1f}</small>"), (s.label, row))
+
+    def test_state_notes_follow_the_palette(self):
+        notes = {s.label: s.note for s in palettepage.states(P)}
+        self.assertEqual(notes["Added"], "green 22 % \u00b7 text")
+        self.assertEqual(notes["Error wash"], "red 12 % \u00b7 red")
+        with tempdir() as tmp:
+            path = write_temp_palette(tmp, {"diff   = 0.22": "diff   = 0.20", 'diff_add    = "green"': 'diff_add    = "cyan"'})
+            changed = {s.label: s.note for s in palettepage.states(palette.load(path))}
+        self.assertEqual(changed["Added"], "cyan 20 % \u00b7 text")
+        self.assertEqual(changed["Added line"], "cyan 12 % \u00b7 text")
+        self.assertEqual(changed["Deleted"], "red 20 % \u00b7 text")
+
+    def test_the_status_bar_says_where_the_cursor_is(self):
+        line = re.search(r'<div class="ln cur"><i>(\d+)</i><span>(.*?)</span></div>', DEMO)
+        before = DEMO[line.start():].split('<span class="caret">')[0].split("<span>", 1)[1]
+        col = len(html.unescape(re.sub(r"<[^>]+>", "", before))) + 1
+        self.assertIn(f"Ln {line.group(1)}, Col {col}", DEMO)
+
+    def test_the_floor_note_mentions_the_lower_floors(self):
+        self.assertIn("lower floors are shown where the style guide sets them", PAGE)
 
     def test_a_role_change_reaches_the_page(self):
         with tempdir() as tmp:
