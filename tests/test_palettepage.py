@@ -218,6 +218,12 @@ class DemoTest(unittest.TestCase):
     def test_the_stacked_demo_keeps_the_file_list_short(self):
         self.assertRegex(REST, r"\.side \{[^}]*columns: 2")
 
+    def test_type_wraps_for_reading_and_sizes_stay_readable(self):
+        self.assertIn("h1, h2, h3 { text-wrap: balance; }", REST)
+        self.assertIn("p, blockquote { text-wrap: pretty; }", REST)
+        self.assertNotIn("11px", REST)   # the demo's smallest text is 12px
+        self.assertRegex(REST, r"\.colors \.purpose \{ width: 26%; \}")
+
     def test_phone_layout_exists(self):
         self.assertIn("@media (max-width: 720px)", REST)
         self.assertRegex(REST, r"\.editor\b[^}]*overflow-x: auto")
