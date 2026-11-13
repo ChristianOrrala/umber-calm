@@ -183,5 +183,13 @@ class BuildTest(unittest.TestCase):
     def test_the_committed_page_is_current(self):
         self.assertEqual((REPO / "docs/palette.html").read_bytes(), palettepage.render(P).encode("utf-8"))
 
+class PagesTest(unittest.TestCase):
+    def test_the_workflow_publishes_only_the_page(self):
+        text = (REPO / ".github/workflows/pages.yml").read_text(encoding="utf-8")
+        self.assertIn("docs/palette.html", text)
+        self.assertIn("_site/index.html", text)
+        self.assertIn("workflow_dispatch", text)
+        self.assertEqual(checks._workflow_problems(REPO), [])
+
 if __name__ == "__main__":
     unittest.main()
