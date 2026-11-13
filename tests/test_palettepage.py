@@ -1,6 +1,7 @@
-import re, unittest
+import html, re, unittest
+from html.parser import HTMLParser
 from tests.helpers import REPO, load_real_palette, tempdir, write_temp_palette
-from umber import color, palette, palettepage, readability
+from umber import checks, color, hygiene, palette, palettepage, readability
 from umber.palette import PaletteError
 
 P = load_real_palette()
@@ -49,6 +50,91 @@ class DataTest(unittest.TestCase):
             path = write_temp_palette(tmp, {'purple      = "#C9A0C0"': 'purple      = "#C9A0C0"\npink        = "#D0A0B0"'})
             with self.assertRaisesRegex(PaletteError, "pink"):
                 palettepage.check_coverage(palette.load(path))
+
+VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+
+def open_tags_left(page):
+    """Tags still open at the end of the page, or a mismatch: html.parser and a stack of non-void tags."""
+    stack, problems = [], []
+    class Parser(HTMLParser):
+        def handle_starttag(self, tag, attrs):
+            if tag not in VOID:
+                stack.append(tag)
+        def handle_endtag(self, tag):
+            if not stack or stack[-1] != tag:
+                problems.append(f"unexpected </{tag}> after {stack[-3:]}")
+            else:
+                stack.pop()
+    Parser().feed(page)
+    return problems + stack
+
+PAGE = palettepage.render(P)
+STYLE = re.search(r"<style>(.*?)</style>", PAGE, re.S).group(1)
+ROOT = re.search(r":root \{(.*?)\}", STYLE, re.S).group(1)
+REST = STYLE.replace(ROOT, "")
+ACCENTS = ("red", "orange", "yellow", "green", "cyan", "blue", "purple")
+
+class PageTest(unittest.TestCase):
+    def test_every_color_and_role_is_a_variable(self):
+        for name, hx in P.colors.items():
+            self.assertIn(f"--{name}: {hx};", ROOT)
+        for contract, roles in P.roles.items():
+            for role, name in roles.items():
+                self.assertIn(f"--{contract}-{role}: var(--{name});", ROOT)
+        self.assertIn("--ansi-black: var(--surface);", ROOT)
+        self.assertIn("--ansi-bright_red: #EC9A8C;", ROOT)
+        self.assertIn("--search-match: #423C2E;", ROOT)
+
+    def test_hex_only_in_the_variable_block(self):
+        self.assertIsNone(re.search(r"#[0-9A-Fa-f]{3,8}\b", REST))
+        self.assertEqual(re.findall(r'style="[^"]*#[0-9A-Fa-f]{6}', PAGE), [])
+        for fn in ("rgb(", "hsl(", "color-mix(", "box-shadow"):
+            self.assertNotIn(fn, PAGE)
+
+    def test_accents_are_reached_through_roles(self):
+        for name in ACCENTS:
+            self.assertNotIn(f"var(--{name})", REST)
+
+    def test_nothing_is_loaded(self):
+        for token in ("<script", "<link", "<iframe", "src=", "url(", "@import"):
+            self.assertNotIn(token, PAGE)
+        self.assertIn('<meta name="color-scheme" content="dark">', PAGE)
+
+    def test_colors_table(self):
+        for name, hx in P.colors.items():
+            self.assertIn(f'style="background:var(--{name})"', PAGE)
+            self.assertIn(hx, PAGE)
+            self.assertIn(html.escape(palettepage.PURPOSE[name]), PAGE)
+            self.assertIn(html.escape(palettepage.SEEN[name]), PAGE)
+        self.assertIn("Where you see it", PAGE)
+        self.assertIn(">3.45<", PAGE)
+
+    def test_states_show_their_measured_numbers(self):
+        for s in palettepage.states(P):
+            self.assertIn(html.escape(s.label), PAGE)
+            self.assertIn(f"{s.ratio:.1f}", PAGE)
+
+    def test_a_role_change_reaches_the_page(self):
+        with tempdir() as tmp:
+            page = palettepage.render(palette.load(write_temp_palette(tmp, {'keyword   = "yellow"': 'keyword   = "purple"'})))
+        self.assertIn("--syntax-keyword: var(--purple);", page)
+
+    def test_a_color_change_reaches_the_page(self):
+        with tempdir() as tmp:
+            page = palettepage.render(palette.load(write_temp_palette(tmp, {'red         = "#E08374"': 'red         = "#E08475"'})))
+        self.assertIn("--red: #E08475;", page)
+        self.assertNotIn("#E08374", page)
+
+    def test_well_formed_and_deterministic(self):
+        self.assertNotIn("\r", PAGE)
+        self.assertEqual(PAGE, palettepage.render(P))
+        self.assertEqual(open_tags_left(PAGE), [])
+
+    def test_public_text_rules(self):
+        self.assertEqual(hygiene.scan_text(PAGE, "docs/palette.html"), [])
+        for label, pattern in checks.WORDING_PATTERNS:
+            self.assertIsNone(pattern.search(PAGE), label)
+        self.assertNotIn("§", PAGE)
 
 if __name__ == "__main__":
     unittest.main()
