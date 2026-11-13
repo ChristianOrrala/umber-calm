@@ -207,6 +207,13 @@ class PanelTest(unittest.TestCase):
         self.assertIn("body.play .panel button:hover:not(:disabled)", STYLE)
         self.assertRegex(STYLE, r"body\.play \.pfoot button:hover:not\(:disabled\) \{ border-color: var\(--fixed-text\); \}")   # the footer reads only fixed colors
 
+    def test_the_open_more_control_joins_its_controls(self):
+        # Open, "More" sits at the right end of the first control row instead of alone on a row of its own.
+        self.assertRegex(STYLE, r"body\.play \.pc \.more\[open\] \{[^}]*position: relative")
+        self.assertRegex(STYLE, r"body\.play \.pc \.more\[open\] > summary \{[^}]*position: absolute[^}]*top: 0[^}]*right: 0")
+        self.assertRegex(STYLE, r"body\.play \.mx \{[^}]*padding: [^;}]*52px")
+        self.assertRegex(STYLE, r"body\.play \.mx \{[^}]*grid-template-columns: 6\.5em")   # labels wrap, so the hex field keeps its width
+
     def test_controls_are_at_least_24_px_tall(self):
         for rule in ("input[type=range] { width: 100%; height: 24px", "input[type=color] { width: 32px; height: 24px"):
             self.assertIn(rule, STYLE)
