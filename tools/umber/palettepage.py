@@ -243,6 +243,115 @@ _PHONE_CSS = """
 }
 """
 
+_DEMO_CSS = """
+.win { border: 1px solid var(--ui-border_strong); border-radius: 8px; overflow: hidden; background: var(--ui-bg); font-family: var(--mono); font-size: 12.5px; line-height: 20px; }
+.tabs { display: flex; background: var(--ui-chrome); border-bottom: 1px solid var(--ui-border_strong); overflow-x: auto; }
+.tab { padding: 7px 16px; color: var(--ui-text_secondary); border-right: 1px solid var(--ui-border_strong); border-top: 2px solid transparent; white-space: nowrap; }
+.tab.on { background: var(--ui-bg); color: var(--ui-text); border-top-color: var(--ui-focus); }
+.tab .dot { color: var(--diag-info); margin-left: 8px; }
+.body { display: grid; grid-template-columns: 170px minmax(0, 2.1fr) minmax(0, 1fr); }
+.side { background: var(--ui-surface); border-right: 1px solid var(--ui-border_strong); padding: 10px 0; }
+.side .ttl { padding: 0 12px 6px; color: var(--ui-text_dim); font-size: 11px; }
+.row { padding: 1px 12px; display: flex; justify-content: space-between; color: var(--ui-text); white-space: nowrap; }
+.row.ind { margin-left: 17px; padding-left: 9px; border-left: 1px solid var(--ui-border); }
+.row.sel { background: var(--ui-selection_bg); color: var(--ui-selection_fg); }
+.row.ign { color: var(--ui-text_dim); }
+.st-mod { color: var(--diag-info); }
+.st-add { color: var(--diag-ok); }
+.st-del { color: var(--diag-error); }
+
+.pane { min-width: 0; position: relative; display: flex; flex-direction: column; }
+.pane-h { background: var(--ui-chrome); color: var(--ui-text_secondary); padding: 3px 12px; font-size: 11px; border-bottom: 1px solid var(--ui-border_strong); }
+.editor { border: 1px solid var(--ui-focus); margin: -1px 0 0 -1px; padding: 8px 0; overflow-x: auto; flex: 1; }
+.lines { min-width: max-content; }
+.ln { display: grid; grid-template-columns: 44px 1fr; white-space: pre; }
+.ln > i { font-style: normal; text-align: right; padding-right: 14px; color: var(--ui-line_number); background: var(--ui-chrome); }
+.ln.cur > i { color: var(--ui-line_number_active); }
+.ln.cur > span { background: var(--ui-surface); }
+.ln > span { padding: 0 12px 0 10px; }
+.ln.error > span { background: var(--wash-error); }
+.ln.warning > span { background: var(--wash-warning); }
+.ln.info > span { background: var(--wash-info); }
+.ln.hint > span { background: var(--wash-hint); }
+.vt { margin-left: 2ch; font-style: normal; }
+.vt.error { color: var(--diag-error); }
+.vt.warning { color: var(--diag-warning); }
+.vt.info { color: var(--diag-info); }
+.vt.hint { color: var(--diag-hint); }
+.sq-error { text-decoration: underline wavy var(--diag-error); text-underline-offset: 3px; }
+.sq-warning { text-decoration: underline wavy var(--diag-warning); text-underline-offset: 3px; }
+.sel { background: var(--ui-selection_bg); color: var(--ui-selection_fg); }
+.hit { background: var(--search-match); }
+.hit.now { background: var(--diag-search); color: var(--ui-bg); }
+.caret { background: var(--term-cursor); color: var(--term-cursor_text); }
+.pop { position: absolute; right: 14px; top: 12px; width: 190px; background: var(--ui-surface); border: 1px solid var(--ui-border_strong); border-radius: 6px; padding: 4px 0; z-index: 2; }
+.pop div { padding: 0 10px; display: flex; justify-content: space-between; }
+.pop .on { background: var(--ui-selection_bg); }
+.pop small { color: var(--ui-text_secondary); font-size: 11px; }
+
+.notes { border-left: 1px solid var(--ui-border_strong); font-family: var(--sans); font-size: 13.5px; line-height: 1.55; }
+.notes .in { padding: 12px 16px 14px; }
+.notes h4 { margin: 0 0 6px; font-size: 15px; }
+.notes p { margin: 0 0 8px; }
+.notes ul { margin: 0 0 8px; padding-left: 18px; }
+.notes li::marker { color: var(--syntax-operator); }
+.notes blockquote { margin: 0 0 10px; padding-left: 10px; border-left: 1px solid var(--ui-border); color: var(--ui-text_secondary); }
+.chat { border-top: 1px solid var(--ui-border_strong); }
+.chat .you { background: var(--bg_dim); color: var(--text_bright); padding: 8px 16px; }
+.chat .ans { padding: 8px 16px 12px; }
+.chat .who { display: block; color: var(--ui-text_dim); font-size: 11px; font-family: var(--mono); }
+
+.low { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-top: 1px solid var(--ui-border_strong); }
+.diff { border-right: 1px solid var(--ui-border_strong); overflow-x: auto; }
+.dl { display: grid; grid-template-columns: 26px 1fr; white-space: pre; }
+.dl > i { font-style: normal; text-align: center; color: var(--ui-text_dim); }
+.dl b { font-weight: inherit; }
+.dl.add { background: var(--diffline-add); }
+.dl.add > i { color: var(--diag-diff_add); }
+.dl.add b { background: var(--diff-add); }
+.dl.del { background: var(--diffline-delete); }
+.dl.del > i { color: var(--diag-diff_delete); }
+.dl.del b { background: var(--diff-delete); }
+.dl.chg { background: var(--diffline-change); }
+.dl.chg > i { color: var(--diag-diff_change); }
+.dl.chg b { background: var(--diff-change); }
+.dl.hunk { color: var(--ui-text_secondary); }
+.term { padding: 6px 12px 10px; white-space: pre; overflow-x: auto; background: var(--term-background); color: var(--term-foreground); flex: 1; }
+.tsel { background: var(--term-selection_bg); color: var(--term-selection_fg); }
+.a-green { color: var(--ansi-green); }
+.a-yellow { color: var(--ansi-yellow); }
+.a-fail { color: var(--ansi-red); }
+.a-blue { color: var(--ansi-blue); }
+.a-magenta { color: var(--ansi-magenta); }
+.a-cyan { color: var(--ansi-cyan); }
+.a-dim { color: var(--ansi-bright_black); }
+.a-bw { color: var(--ansi-bright_white); }
+.status { display: flex; flex-wrap: wrap; background: var(--ui-surface); border-top: 1px solid var(--ui-border_strong); font-size: 12px; }
+.status span { padding: 2px 12px; color: var(--ui-text_secondary); }
+.status .mode { background: var(--ui-focus); color: var(--term-cursor_text); }
+.status .error { color: var(--diag-error); }
+.status .warning { color: var(--diag-warning); }
+.status .ok { color: var(--diag-ok); }
+.status .sp { margin-left: auto; }
+"""
+
+_DEMO_PHONE_CSS = """
+@media (max-width: 720px) {
+  .body, .low { grid-template-columns: minmax(0, 1fr); }
+  .side { border-right: 0; border-bottom: 1px solid var(--ui-border_strong); }
+  .notes { border-left: 0; border-top: 1px solid var(--ui-border_strong); }
+  .diff { border-right: 0; border-bottom: 1px solid var(--ui-border_strong); }
+  .pop { display: none; }
+}
+"""
+
+
+def _syntax_css(pal: Palette) -> str:
+    """One rule per syntax role, so a role added to the palette is styled the moment it is used."""
+    rules = [f".syn-{role} {{ color: var(--syntax-{role}); }}\n" for role in pal.roles["syntax"]]
+    return "".join(rules) + ".syn-comment { font-style: italic; }\n"
+
+
 _PAGE = Template("""<!doctype html>
 <html lang="en">
 <head>
@@ -302,6 +411,139 @@ ${states}      </div>
 </body>
 </html>
 """)
+
+
+_DEMO_INTRO = ("No real app, only the roles: an editor with a selection, search matches and four kinds of diagnostics, "
+               "a file list, notes, a conversation, a diff and a terminal. The editor has the focus, so it is the only "
+               "place amber appears.")
+
+# Short names for the classes the samples use; a (class, text) pair in a line becomes a span, a plain string stays text.
+KW, OP, TY, FN, ST, CO, VA = (f"syn-{r}" for r in ("keyword", "operator", "type", "function", "string", "constant", "variable"))
+NS, CM, BI, PP, ES, TAG, ATTR = (f"syn-{r}" for r in ("namespace", "comment", "builtin", "preproc", "escape", "tag", "attribute"))
+
+
+def _code(*parts) -> str:
+    """One line of sample text: plain strings are escaped, (class, text) pairs become spans."""
+    return "".join(_esc(p) if isinstance(p, str) else f'<span class="{p[0]}">{_esc(p[1])}</span>' for p in parts)
+
+
+def _editor_lines() -> list[tuple[str, str]]:
+    """(line class, inner html) per line of the editor sample."""
+    fs = (NS, "fs")
+    return [
+        ("", _code((CM, "// Sum the open invoices for one customer."))),
+        ("", _code((KW, "import"), " ", (OP, "*"), " ", (KW, "as"), " ", fs, " ", (KW, "from"), " ", (ST, '"node:fs"'), (OP, ";"))),
+        ("", ""),
+        ("", _code((KW, "interface"), " ", (TY, "Invoice"), " ", (OP, "{"), " ", (VA, "id"), (OP, ":"), " ", (TY, "string"), (OP, ";"), " ",
+                   ("hit", "total"), (OP, ":"), " ", (TY, "number"), (OP, ";"), " ", (VA, "paid"), (OP, ":"), " ", (TY, "boolean"), " ", (OP, "}"))),
+        ("info", _code((KW, "const"), " ", (CO, "TAX_RATE"), " ", (OP, "="), " ", (CO, "0.16"), (OP, ";"), ("vt info", "inferred type: 0.16"))),
+        ("", ""),
+        ("", _code((PP, "@memoize"))),
+        ("", _code((KW, "export async function"), " ", (FN, "openTotal"), (OP, "("), (VA, "path"), (OP, ":"), " ", (TY, "string"), (OP, "):"), " ",
+                   (TY, "Promise"), (OP, "<"), (TY, "number"), (OP, "> {"))),
+        ("cur", _code("  ", (KW, "const"), " ", (VA, "raw"), " ", (OP, "="), " ", fs, (OP, "."), (FN, "readFileSync"), (OP, "("), (VA, "path"), (OP, ","), " ",
+                      (ST, '"utf8"'), (OP, ")"), ("caret", ";"))),
+        ("hint", _code("  ", (KW, "const"), " ", (VA, "invoices"), " ", (OP, "="), " ", (BI, "JSON"), (OP, "."), (FN, "parse"), (OP, "("), (VA, "raw"), (OP, ")"), " ",
+                       (KW, "as"), " ", (TY, "Invoice"), (OP, "[];"), ("vt hint", "check the shape first"))),
+        ("", _code("  ", (KW, "const"), " ", (VA, "open"), " ", (OP, "="), " ", ("sel", "invoices.filter((inv) => !inv.paid)"), (OP, ";"))),
+        ("", _code("  ", (KW, "return"), " ", (VA, "open"), (OP, "."), (FN, "reduce"), (OP, "(("), (VA, "sum"), (OP, ","), " ", (VA, "inv"), (OP, ") =>"), " ",
+                   (VA, "sum"), " ", (OP, "+"), " ", (VA, "inv"), (OP, "."), ("hit now", "total"), (OP, ","), " ", (CO, "0"), (OP, ") * ("), (CO, "1"), " ",
+                   (OP, "+"), " ", (CO, "TAX_RATE"), (OP, ");"))),
+        ("", _code((OP, "}"))),
+        ("", ""),
+        ("error", _code((KW, "const"), " ", (VA, "label"), " ", (OP, "="), " ", (ST, "`Total:"), (ES, "\\t"), (OP, "${"), (FN, "openTotal"), (OP, "("),
+                        ("sq-error", "file"), (OP, ")}"), (ST, "`"), (OP, ";"), ("vt error", "cannot find name 'file'"))),
+        ("warning", _code((KW, "let"), " ", ("sq-warning", "unused"), " ", (OP, "="), " ", (BI, "this"), (OP, "."), (VA, "cache"), (OP, ";"),
+                          ("vt warning", "'unused' is never read"))),
+        ("", _code((KW, "const"), " ", (VA, "cell"), " ", (OP, "= <"), (TAG, "td"), " ", (ATTR, "class"), (OP, "="), (ST, '"total"'), (OP, ">{"),
+                   (VA, "label"), (OP, "}</"), (TAG, "td"), (OP, ">;"))),
+    ]
+
+
+def _editor() -> str:
+    rows = "".join(f'<div class="ln {cls}"><i>{n}</i><span>{body or " "}</span></div>\n'
+                   for n, (cls, body) in enumerate(_editor_lines(), 1))
+    popup = ('<div class="pop">'
+             f'<div class="on">{_code((FN, "readFileSync"))}<small>function</small></div>'
+             f'<div>{_code((FN, "readdirSync"))}<small>function</small></div>'
+             f'<div>{_code((TY, "ReadStream"))}<small>class</small></div></div>')
+    return f'<div class="editor"><div class="lines">\n{rows}</div></div>\n{popup}'
+
+
+_FILES = (
+    ("row", "src", ""), ("row sel", "invoice.tsx", "mod"), ("row", "customer.ts", ""), ("row", "report.ts", "add"),
+    ("row", "legacy.ts", "del"), ("row", "tests", ""), ("row", "invoice.test.ts", ""), ("row", "notes.md", ""),
+    ("row ign", "node_modules", ""), ("row ign", ".cache", ""),
+)
+_INDENTED = {"invoice.tsx", "customer.ts", "report.ts", "legacy.ts", "invoice.test.ts"}
+
+
+def _side() -> str:
+    rows = []
+    for cls, name, flag in _FILES:
+        letter = {"mod": "M", "add": "A", "del": "D"}.get(flag, "")
+        mark = f'<span class="st-{flag}">{letter}</span>' if flag else ""
+        indent = " ind" if name in _INDENTED else ""
+        rows.append(f'<div class="{cls}{indent}">{_esc(name)}{mark}</div>')
+    return '<div class="side">\n<div class="ttl">FILES</div>\n' + "\n".join(rows) + "\n</div>"
+
+
+def _notes() -> str:
+    return (
+        '<div class="notes pane">\n<div class="pane-h">notes.md \u00b7 preview</div>\n<div class="in">\n'
+        '<h4 class="syn-heading">Open invoices</h4>\n'
+        '<p>The total includes tax. See the <a class="syn-link" href="#demo">rate table</a> before changing '
+        '<code class="syn-code">TAX_RATE</code>.</p>\n'
+        '<ul><li>Paid invoices are skipped</li><li>Totals are in cents</li></ul>\n'
+        '<blockquote>Secondary text sits one step back from the main text.</blockquote>\n</div>\n'
+        '<div class="chat">\n<div class="you"><span class="who">you</span>Why does line 15 fail?</div>\n'
+        '<div class="ans"><span class="who">assistant</span><code>file</code> is never declared. '
+        'Pass the path you read in line 9.</div>\n</div>\n</div>')
+
+
+_DIFF = (
+    ("hunk", " ", "@@ -5,3 +5,3 @@"), ("del", "-", "const TAX_RATE = <0.15>;"), ("add", "+", "const TAX_RATE = <0.16>;"),
+    ("", " ", ""), ("chg", "~", "  return open.reduce(<(sum, inv)> => sum + inv.total, 0)"), ("add", "+", "    * (1 + TAX_RATE);"),
+)
+
+
+def _diff() -> str:
+    rows = []
+    for cls, sign, text in _DIFF:
+        before, _, rest = text.partition("<")
+        word, _, after = rest.partition(">")
+        body = _esc(before) + (f"<b>{_esc(word)}</b>" + _esc(after) if rest else "") or " "
+        rows.append(f'<div class="dl {cls}"><i>{sign}</i><span>{body}</span></div>')
+    return ('<div class="diff pane">\n<div class="pane-h">changes \u00b7 invoice.tsx</div>\n<div class="lines">\n'
+            + "\n".join(rows) + "\n</div>\n</div>")
+
+
+def _terminal() -> str:
+    c = _code
+    body = "\n".join([
+        c(("a-green", "~/work/billing"), " ", ("a-magenta", "main"), " ", ("a-dim", "$"), " ", ("tsel", "npm test")),
+        c(("a-green", "ok"), "    sums open invoices           ", ("a-dim", "12 ms")),
+        c(("a-green", "ok"), "    skips paid invoices          ", ("a-dim", " 3 ms")),
+        c(("a-yellow", "warn"), "  rounding is not checked"),
+        c(("a-fail", "FAIL"), "  formats the label            ", ("a-dim", " 8 ms")),
+        c("      ", ("a-cyan", "expected"), " ", ("a-bw", '"Total: 116"'), "  ", ("a-blue", "received"), " undefined"),
+        c(("a-green", "~/work/billing"), " ", ("a-magenta", "main"), " ", ("a-dim", "$"), " ", ("caret", " ")),
+    ])
+    return f'<div class="pane">\n<div class="pane-h">terminal</div>\n<div class="term">\n{body}</div>\n</div>'
+
+
+def demo(pal: Palette) -> str:
+    """The inner HTML of the demo section: one neutral window that uses every role."""
+    return (f"  <h2>Demo</h2>\n  <p>{_esc(_DEMO_INTRO)}</p>\n\n"
+            '  <div class="win">\n'
+            '<div class="tabs"><div class="tab on">invoice.tsx<span class="dot">\u25cf</span></div>'
+            '<div class="tab">notes.md</div><div class="tab">palette.toml</div></div>\n'
+            f'<div class="body">\n{_side()}\n<div class="pane">\n{_editor()}</div>\n{_notes()}\n</div>\n'
+            f'<div class="low">\n{_diff()}\n{_terminal()}\n</div>\n'
+            '<div class="status"><span class="mode">EDIT</span><span>main</span><span class="error">1 error</span>'
+            '<span class="warning">1 warning</span><span class="ok">2 passed</span>'
+            '<span class="sp">Ln 9, Col 51</span><span>TypeScript</span></div>\n'
+            '  </div>\n')
 
 
 def _esc(text: str) -> str:
@@ -366,5 +608,5 @@ def render(pal: Palette) -> str:
     return _PAGE.substitute(
         title=_esc(pal.meta["name"]), release=_esc(pal.meta["release"]), count=len(pal.colors),
         license=_esc(pal.meta["license"]), homepage=_esc(pal.meta["homepage"]),
-        variables=css_variables(pal), mono=MONO, sans=SANS, css=_PAGE_CSS + _PHONE_CSS,
-        note=_note(), rows=_color_rows(pal), demo="", ansi=_ansi(pal), states=_states(pal))
+        variables=css_variables(pal), mono=MONO, sans=SANS, css=_PAGE_CSS + _DEMO_CSS + _syntax_css(pal) + _PHONE_CSS + _DEMO_PHONE_CSS,
+        note=_note(), rows=_color_rows(pal), demo=demo(pal), ansi=_ansi(pal), states=_states(pal))

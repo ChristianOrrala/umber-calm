@@ -136,5 +136,37 @@ class PageTest(unittest.TestCase):
             self.assertIsNone(pattern.search(PAGE), label)
         self.assertNotIn("§", PAGE)
 
+DEMO = PAGE[PAGE.index('<section id="demo">'):PAGE.index('<section id="terminal">')]
+
+class DemoTest(unittest.TestCase):
+    def test_every_syntax_role_appears(self):
+        for role in P.roles["syntax"]:
+            self.assertIn(f'class="syn-{role}"', DEMO, role)
+            self.assertRegex(REST, rf"\.syn-{role}\b[^}}]*var\(--syntax-{role}\)")
+
+    def test_every_role_variable_is_used(self):
+        for contract, roles in P.roles.items():
+            for role in roles:
+                self.assertIn(f"var(--{contract}-{role})", REST, f"{contract}.{role}")
+
+    def test_focus_is_only_where_you_are(self):
+        rules = re.findall(r"([^{}]+)\{([^}]*var\(--(?:ui-focus|term-cursor)\)[^}]*)\}", REST)
+        self.assertEqual(sorted(sel.strip() for sel, _ in rules),
+                         [".caret", ".editor", ".status .mode", ".tab.on", ":focus-visible"])
+
+    def test_red_is_only_errors_and_deletions(self):
+        for sel, _ in re.findall(r"([^{}]+)\{([^}]*var\(--(?:diag-error|diag-diff_delete|ansi-red|ansi-bright_red)\)[^}]*)\}", REST):
+            self.assertRegex(sel, r"error|del|fail|chip", sel.strip())
+
+    def test_the_demo_has_every_part(self):
+        for cls in ("tabs", "side", "editor", "notes", "chat", "diff", "term", "status"):
+            self.assertIn(f'class="{cls}', DEMO)
+        for wash in ("error", "warning", "info", "hint"):
+            self.assertIn(f"var(--wash-{wash})", REST)
+
+    def test_phone_layout_exists(self):
+        self.assertIn("@media (max-width: 720px)", REST)
+        self.assertRegex(REST, r"\.editor\b[^}]*overflow-x: auto")
+
 if __name__ == "__main__":
     unittest.main()
