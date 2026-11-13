@@ -77,5 +77,25 @@ class CoreParityTest(unittest.TestCase):
         self.assertNotIn("# Below a floor", text)
 
 
+class DataTest(unittest.TestCase):
+    def test_thresholds_come_from_the_base_palette(self):
+        t = pageplay.thresholds(P)
+        self.assertAlmostEqual(t["too_bright"], color.contrast(P.colors["text_bright"], P.colors["bg"]))
+        self.assertEqual([round(v, 1) for v in t["band"]], [7.0, 9.3])
+        self.assertAlmostEqual(t["min_delta_e"], color.delta_e_ok(P.colors["cyan"], P.colors["blue"]))
+
+    def test_data_mirrors_the_palette_and_the_measured_pairs(self):
+        d = pageplay.data(P)
+        self.assertEqual(d["roles"], P.roles)
+        self.assertEqual([tuple(p) for p in d["pairs"]], readability.PAIRS)
+        self.assertEqual(set(d["messages"]), {"floor", "too_bright", "uneven", "too_saturated", "bg_too_dark", "too_close", "red_elsewhere", "focus_shared"})
+        self.assertIsNone(re.search(r"#[0-9A-Fa-f]{6}", json.dumps(d)))
+
+    def test_message_wording(self):
+        text = " ".join(pageplay.MESSAGES.values())
+        for label, pattern in checks.WORDING_PATTERNS:
+            self.assertIsNone(pattern.search(text), label)
+
+
 if __name__ == "__main__":
     unittest.main()
