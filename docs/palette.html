@@ -312,6 +312,8 @@ body.play .jump { display: inline-block; padding: 4px 0; }
 body.play .panel summary { cursor: pointer; }
 body.play .panel button, body.play .panel select, body.play .panel input[type=text] { background: var(--ui-chrome); color: var(--ui-text); border: 1px solid var(--ui-border_strong); border-radius: 4px; padding: 2px 8px; font: inherit; }
 body.play .panel button { cursor: pointer; }
+body.play .panel button:hover:not(:disabled), body.play .panel select:hover, body.play .panel input[type=text]:hover { border-color: var(--ui-text_secondary); }
+body.play .panel summary:hover { color: var(--ui-text); }
 body.play .panel button[aria-pressed=true] { border-color: var(--ui-text_secondary); color: var(--page-emphasis); }
 body.play .panel input[type=range] { width: 100%; height: 24px; margin: 0; accent-color: var(--ui-text_secondary); }
 body.play .panel input[type=color] { width: 32px; height: 24px; padding: 0; border: 1px solid var(--ui-border); border-radius: 4px; background: none; }
@@ -349,6 +351,7 @@ body.play .pfoot p { margin: 0 0 8px; font-family: var(--mono); font-size: .75re
 body.play .pfoot p:last-child { margin: 8px 0 0; }
 body.play .pfoot p:empty { display: none; }
 body.play .pfoot button { margin: 0 6px 0 0; background: var(--fixed-bg); color: var(--fixed-text); border: 1px solid var(--fixed-border); border-radius: 4px; padding: 3px 10px; font: inherit; cursor: pointer; }
+body.play .pfoot button:hover:not(:disabled) { border-color: var(--fixed-text); }
 body.play .pfoot button:disabled { border-style: dashed; cursor: default; }
 body.play .pfoot :focus-visible { outline: 1px solid var(--fixed-text); outline-offset: 2px; }
 body.play .was { margin-right: 6px; text-decoration: line-through; color: var(--ui-text_secondary); }

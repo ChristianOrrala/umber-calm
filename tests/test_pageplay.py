@@ -203,6 +203,10 @@ class PanelTest(unittest.TestCase):
         self.assertIn("matchMedia(\"(max-width: 1099px)\")", PAGE)                      # colors folded on a narrow screen
         self.assertIn(">More</summary>", PAGE)
 
+    def test_controls_answer_the_pointer(self):
+        self.assertIn("body.play .panel button:hover:not(:disabled)", STYLE)
+        self.assertRegex(STYLE, r"body\.play \.pfoot button:hover:not\(:disabled\) \{ border-color: var\(--fixed-text\); \}")   # the footer reads only fixed colors
+
     def test_controls_are_at_least_24_px_tall(self):
         for rule in ("input[type=range] { width: 100%; height: 24px", "input[type=color] { width: 32px; height: 24px"):
             self.assertIn(rule, STYLE)
