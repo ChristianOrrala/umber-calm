@@ -16,6 +16,7 @@ import shutil
 import subprocess
 import tomllib
 import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Callable
 
@@ -122,6 +123,28 @@ def _count(pattern: str, n: int) -> Validator:
         found = sum(1 for _, line in _body(text, "#") if rx.fullmatch(line))
         return [] if found == n else [f"{found} lines match {pattern!r}, not {n}"]
     return check
+
+
+HTML_VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+
+
+def _html_page(root: Path, text: str) -> list[str]:
+    """One HTML page: it starts with a doctype and every tag that is not void closes in order."""
+    stack, found = [], [] if text.lower().startswith("<!doctype html>") else ["does not start with <!doctype html>"]
+
+    class Parser(HTMLParser):
+        def handle_starttag(self, tag, attrs):
+            if tag not in HTML_VOID:
+                stack.append(tag)
+
+        def handle_endtag(self, tag):
+            if stack and stack[-1] == tag:
+                stack.pop()
+            else:
+                found.append(f"unexpected </{tag}> at line {self.getpos()[0]}")
+
+    Parser().feed(text)
+    return found + [f"<{tag}> is never closed" for tag in stack]
 
 
 def _css(root: Path, text: str) -> list[str]:
@@ -928,6 +951,7 @@ RULES: list[tuple[str, tuple[Validator, ...]]] = [
                            else ["expected one line of eight comma-separated #RRGGBB colors"],)),
     ("ports/xresources/*.Xresources", (lines(rf"(?:\*\.|XTerm\*)[A-Za-z0-9]+: (?:{HEX}|true|false)", "!"),)),
     ("ports/zathura/*.zathurarc", (lines(rf'set [a-z-]+ (?:"{HEX}"|true|false)'),)),
+    ("docs/palette.html", (_html_page,)),
     ("colors/umber-calm.vim", (_vim,)),
     ("lua/umber-calm/palette.lua", (_lua_table,)),
     ("ports/gnome-terminal/install.sh", (_bash,)),

@@ -1,5 +1,5 @@
-"""Generated documentation (spec §11.3): the color-vision table, SVG renderings of the sample fixture, and the
-README's swatches and badges."""
+"""Generated documentation (spec §11.3): the color-vision table, SVG renderings of the sample fixture, the
+README's swatches and badges, and the palette page."""
 from __future__ import annotations
 
 import json
@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-from . import color, cvd, marketplace, render_svg, safepath, sessions
+from . import color, cvd, marketplace, palettepage, render_svg, safepath, sessions
 from .palette import Palette
 
 OWNER = "docs"
@@ -100,5 +100,6 @@ def plan(root: Path, pal: Palette, ports=()) -> dict[str, tuple[str, bytes]]:
         out[f"docs/swatches/{name}.svg"] = (OWNER, swatch(hx, outline).encode("utf-8"))
     for name, (label, value) in badge_values(pal, ports).items():
         out[f"docs/badges/{name}.svg"] = (OWNER, badge(label, value, pal).encode("utf-8"))
+    out["docs/palette.html"] = (OWNER, palettepage.render(pal).encode("utf-8"))
     out.update(marketplace.plan(pal, ports))
     return out

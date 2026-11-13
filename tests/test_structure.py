@@ -5,6 +5,7 @@ from tests.helpers import REPO, tempdir
 from umber import checks, outputs, structure
 
 BAD = {
+    "docs/palette.html": "<!doctype html>\n<html><body><div></body></html>\n",
     "ports/orca/orca-plugin.json": '{"manifestVersion": 1, "publisher": "x", "execution": "trusted-worker", '
                                    '"contributes": {"panels": []}}',
     "ports/orca/themes/umber-calm.json": '{"base": "light", "tokens": {"--background": "#201F1D80", "--bogus": "#000000"}, '

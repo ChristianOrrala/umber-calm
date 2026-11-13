@@ -1,7 +1,7 @@
 import html, re, unittest
 from html.parser import HTMLParser
 from tests.helpers import REPO, load_real_palette, tempdir, write_temp_palette
-from umber import checks, color, hygiene, palette, palettepage, readability
+from umber import checks, color, docsgen, hygiene, outputs, palette, palettepage, readability
 from umber.palette import PaletteError
 
 P = load_real_palette()
@@ -167,6 +167,21 @@ class DemoTest(unittest.TestCase):
     def test_phone_layout_exists(self):
         self.assertIn("@media (max-width: 720px)", REST)
         self.assertRegex(REST, r"\.editor\b[^}]*overflow-x: auto")
+
+class BuildTest(unittest.TestCase):
+    def test_the_build_plans_the_page(self):
+        planned = docsgen.plan(REPO, P)
+        self.assertEqual(planned["docs/palette.html"], ("docs", palettepage.render(P).encode("utf-8")))
+        self.assertTrue(outputs.is_allowed("docs/palette.html"))
+
+    def test_the_page_has_a_structure_check(self):
+        from umber import structure
+        self.assertEqual(structure.problems(REPO, "docs/palette.html", PAGE), [])
+        broken = structure.problems(REPO, "docs/palette.html", PAGE.replace("</footer>", "", 1))
+        self.assertTrue(any("footer" in p for p in broken), broken)
+
+    def test_the_committed_page_is_current(self):
+        self.assertEqual((REPO / "docs/palette.html").read_bytes(), palettepage.render(P).encode("utf-8"))
 
 if __name__ == "__main__":
     unittest.main()

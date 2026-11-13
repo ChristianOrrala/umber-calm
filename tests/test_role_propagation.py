@@ -3,8 +3,9 @@ syntax_check, and the old keyword color is left in none of them."""
 import json, plistlib, re, shutil, tomllib, unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from unittest import mock
 from tests.helpers import REPO, load_real_palette, tempdir
-from umber import buildcmd, registry, syntaxcheck
+from umber import buildcmd, palettepage, registry, syntaxcheck
 
 PROBE = "#123456"
 
@@ -96,7 +97,8 @@ class RolePropagationTest(unittest.TestCase):
             text, n = re.subn(r'^keyword(\s*)= "yellow"$', r'keyword\1= "probe"', text, count=1, flags=re.M)
             self.assertEqual(n, 1, "[roles.syntax] keyword line not found")
             path.write_text(text, encoding="utf-8", newline="\n")
-            buildcmd.build(root)
+            with mock.patch.object(palettepage, "check_coverage"):  # the probe color is not on the palette page
+                buildcmd.build(root)
             checked = []
             for port in registry.load_ports(root / "ports.toml"):
                 if port.syntax_check is None:

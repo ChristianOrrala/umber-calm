@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Umber Calm palette</title>
+<style>
+:root {
+  --bg: #201F1D;
+  --bg_dim: #1A1917;
+  --surface: #2A2826;
+  --overlay: #3C3A36;
+  --inactive: #5A554E;
+  --dim_text: #77726A;
+  --muted: #988F7F;
+  --subtle: #C2A98C;
+  --text: #D6C9B6;
+  --text_bright: #EDE3D2;
+  --red: #E08374;
+  --orange: #EDA97C;
+  --yellow: #DCC07D;
+  --green: #A7B56E;
+  --cyan: #88C0AE;
+  --blue: #88B0B4;
+  --purple: #C9A0C0;
+  --ansi-black: var(--surface);
+  --ansi-red: var(--red);
+  --ansi-green: var(--green);
+  --ansi-yellow: var(--yellow);
+  --ansi-blue: var(--blue);
+  --ansi-magenta: var(--purple);
+  --ansi-cyan: var(--cyan);
+  --ansi-white: var(--text);
+  --ansi-bright_black: var(--dim_text);
+  --ansi-bright_red: #EC9A8C;
+  --ansi-bright_green: #B9C684;
+  --ansi-bright_yellow: #E8CE92;
+  --ansi-bright_blue: #9DC2C5;
+  --ansi-bright_magenta: #D7B4CF;
+  --ansi-bright_cyan: #9CCEBC;
+  --ansi-bright_white: var(--text_bright);
+  --syntax-keyword: var(--yellow);
+  --syntax-preproc: var(--yellow);
+  --syntax-function: var(--blue);
+  --syntax-tag: var(--blue);
+  --syntax-type: var(--cyan);
+  --syntax-namespace: var(--cyan);
+  --syntax-attribute: var(--cyan);
+  --syntax-string: var(--green);
+  --syntax-escape: var(--purple);
+  --syntax-constant: var(--purple);
+  --syntax-builtin: var(--purple);
+  --syntax-variable: var(--text);
+  --syntax-operator: var(--subtle);
+  --syntax-comment: var(--muted);
+  --syntax-heading: var(--yellow);
+  --syntax-link: var(--blue);
+  --syntax-code: var(--green);
+  --ui-bg: var(--bg);
+  --ui-surface: var(--surface);
+  --ui-chrome: var(--bg_dim);
+  --ui-selection_bg: var(--overlay);
+  --ui-selection_fg: var(--text);
+  --ui-border_strong: var(--overlay);
+  --ui-border: var(--inactive);
+  --ui-text: var(--text);
+  --ui-text_secondary: var(--muted);
+  --ui-line_number: var(--muted);
+  --ui-line_number_active: var(--text);
+  --ui-text_dim: var(--dim_text);
+  --ui-focus: var(--orange);
+  --diag-error: var(--red);
+  --diag-warning: var(--yellow);
+  --diag-info: var(--blue);
+  --diag-hint: var(--cyan);
+  --diag-ok: var(--green);
+  --diag-diff_add: var(--green);
+  --diag-diff_delete: var(--red);
+  --diag-diff_change: var(--blue);
+  --diag-search: var(--yellow);
+  --term-background: var(--bg);
+  --term-foreground: var(--text);
+  --term-cursor: var(--orange);
+  --term-cursor_text: var(--bg);
+  --term-selection_bg: var(--overlay);
+  --term-selection_fg: var(--text);
+  --wash-error: #372B27;
+  --wash-warning: #373229;
+  --wash-info: #2C302F;
+  --wash-hint: #2C322E;
+  --diff-add: #3E402F;
+  --diff-delete: #4A3530;
+  --diff-change: #373F3E;
+  --diffline-add: #303127;
+  --diffline-delete: #372B27;
+  --diffline-change: #2C302F;
+  --search-match: #423C2E;
+  --mono: "Atkinson Hyperlegible Mono", "Source Code Pro", "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--ui-bg); color: var(--ui-text); scrollbar-color: var(--ui-border_strong) var(--ui-chrome); }
+body { margin: 0; font: 16px/1.5 var(--sans); }
+::selection { background: var(--ui-selection_bg); color: var(--ui-selection_fg); }
+:focus-visible { outline: 1px solid var(--ui-focus); outline-offset: 2px; }
+a { color: var(--syntax-link); text-underline-offset: 3px; }
+code { font-family: var(--mono); font-size: .875em; }
+.hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.page { max-width: 1180px; margin: 0 auto; padding: 56px 24px 96px; }
+header h1 { font-size: 2rem; line-height: 1.15; letter-spacing: -.02em; margin: 0; color: var(--text_bright); font-weight: 600; }
+header p { margin: 8px 0 0; color: var(--ui-text_secondary); max-width: 62ch; }
+header .meta { margin-top: 12px; font-family: var(--mono); font-size: .8125rem; color: var(--ui-text_dim); }
+nav { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: .9375rem; }
+nav a { color: var(--ui-text_secondary); text-decoration: none; }
+nav a:hover { color: var(--ui-text); text-decoration: underline; }
+section { margin-top: 72px; }
+h2 { font-size: 1.25rem; margin: 0 0 4px; color: var(--text_bright); font-weight: 600; }
+h2 + p { margin: 0 0 24px; color: var(--ui-text_secondary); max-width: 68ch; }
+h3 { font-size: .8125rem; font-weight: 600; color: var(--ui-text_secondary); margin: 28px 0 8px; }
+footer { margin-top: 72px; color: var(--ui-text_dim); font-size: .875rem; }
+
+.colors { width: 100%; border-collapse: collapse; }
+.colors th { text-align: left; font-weight: 400; font-size: .75rem; color: var(--ui-text_dim); padding: 0 16px 6px 0; }
+.colors td { padding: 9px 16px 9px 0; border-bottom: 1px solid var(--ui-border_strong); vertical-align: middle; }
+.colors .grp th { padding: 26px 0 2px; font-size: .8125rem; font-weight: 600; color: var(--ui-text_secondary); }
+.colors .grp + tr td { border-top: 0; }
+.swc { width: 60px; }
+.sw { display: block; width: 44px; height: 28px; border-radius: 4px; border: 1px solid var(--ui-border_strong); }
+.name { font-family: var(--mono); font-size: .875rem; color: var(--text_bright); white-space: nowrap; }
+.hex { font-family: var(--mono); font-size: .8125rem; color: var(--ui-text_secondary); }
+.seen-main { display: block; }
+.roles { display: block; font-family: var(--mono); font-size: .75rem; color: var(--ui-text_secondary); line-height: 1.45; margin-top: 2px; }
+.cr { font-family: var(--mono); font-size: .8125rem; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.cr .floor { display: block; font-size: .75rem; color: var(--ui-text_dim); }
+.cr.none { color: var(--ui-text_dim); }
+
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; }
+.two h3:first-child { margin-top: 0; }
+.ansi-row { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; font-family: var(--mono); font-size: .75rem; }
+.ansi-row .cell { display: grid; gap: 4px; text-align: center; color: var(--ui-text_secondary); }
+.chip { display: block; height: 34px; border-radius: 4px; border: 1px solid var(--ui-border_strong); }
+.states { font-family: var(--mono); font-size: .8125rem; display: grid; gap: 6px; }
+.state { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 16px; }
+.state .sample { padding: 4px 10px; border-radius: 4px; }
+.state small { font-family: var(--sans); color: var(--ui-text_secondary); font-size: .8125rem; }
+
+.win { border: 1px solid var(--ui-border_strong); border-radius: 8px; overflow: hidden; background: var(--ui-bg); font-family: var(--mono); font-size: 12.5px; line-height: 20px; }
+.tabs { display: flex; background: var(--ui-chrome); border-bottom: 1px solid var(--ui-border_strong); overflow-x: auto; }
+.tab { padding: 7px 16px; color: var(--ui-text_secondary); border-right: 1px solid var(--ui-border_strong); border-top: 2px solid transparent; white-space: nowrap; }
+.tab.on { background: var(--ui-bg); color: var(--ui-text); border-top-color: var(--ui-focus); }
+.tab .dot { color: var(--diag-info); margin-left: 8px; }
+.body { display: grid; grid-template-columns: 170px minmax(0, 2.1fr) minmax(0, 1fr); }
+.side { background: var(--ui-surface); border-right: 1px solid var(--ui-border_strong); padding: 10px 0; }
+.side .ttl { padding: 0 12px 6px; color: var(--ui-text_dim); font-size: 11px; }
+.row { padding: 1px 12px; display: flex; justify-content: space-between; color: var(--ui-text); white-space: nowrap; }
+.row.ind { margin-left: 17px; padding-left: 9px; border-left: 1px solid var(--ui-border); }
+.row.sel { background: var(--ui-selection_bg); color: var(--ui-selection_fg); }
+.row.ign { color: var(--ui-text_dim); }
+.st-mod { color: var(--diag-info); }
+.st-add { color: var(--diag-ok); }
+.st-del { color: var(--diag-error); }
+
+.pane { min-width: 0; position: relative; display: flex; flex-direction: column; }
+.pane-h { background: var(--ui-chrome); color: var(--ui-text_secondary); padding: 3px 12px; font-size: 11px; border-bottom: 1px solid var(--ui-border_strong); }
+.editor { border: 1px solid var(--ui-focus); margin: -1px 0 0 -1px; padding: 8px 0; overflow-x: auto; flex: 1; }
+.lines { min-width: max-content; }
+.ln { display: grid; grid-template-columns: 44px 1fr; white-space: pre; }
+.ln > i { font-style: normal; text-align: right; padding-right: 14px; color: var(--ui-line_number); background: var(--ui-chrome); }
+.ln.cur > i { color: var(--ui-line_number_active); }
+.ln.cur > span { background: var(--ui-surface); }
+.ln > span { padding: 0 12px 0 10px; }
+.ln.error > span { background: var(--wash-error); }
+.ln.warning > span { background: var(--wash-warning); }
+.ln.info > span { background: var(--wash-info); }
+.ln.hint > span { background: var(--wash-hint); }
+.vt { margin-left: 2ch; font-style: normal; }
+.vt.error { color: var(--diag-error); }
+.vt.warning { color: var(--diag-warning); }
+.vt.info { color: var(--diag-info); }
+.vt.hint { color: var(--diag-hint); }
+.sq-error { text-decoration: underline wavy var(--diag-error); text-underline-offset: 3px; }
+.sq-warning { text-decoration: underline wavy var(--diag-warning); text-underline-offset: 3px; }
+.sel { background: var(--ui-selection_bg); color: var(--ui-selection_fg); }
+.hit { background: var(--search-match); }
+.hit.now { background: var(--diag-search); color: var(--ui-bg); }
+.caret { background: var(--term-cursor); color: var(--term-cursor_text); }
+.pop { position: absolute; right: 14px; top: 12px; width: 190px; background: var(--ui-surface); border: 1px solid var(--ui-border_strong); border-radius: 6px; padding: 4px 0; z-index: 2; }
+.pop div { padding: 0 10px; display: flex; justify-content: space-between; }
+.pop .on { background: var(--ui-selection_bg); }
+.pop small { color: var(--ui-text_secondary); font-size: 11px; }
+
+.notes { border-left: 1px solid var(--ui-border_strong); font-family: var(--sans); font-size: 13.5px; line-height: 1.55; }
+.notes .in { padding: 12px 16px 14px; }
+.notes h4 { margin: 0 0 6px; font-size: 15px; }
+.notes p { margin: 0 0 8px; }
+.notes ul { margin: 0 0 8px; padding-left: 18px; }
+.notes li::marker { color: var(--syntax-operator); }
+.notes blockquote { margin: 0 0 10px; padding-left: 10px; border-left: 1px solid var(--ui-border); color: var(--ui-text_secondary); }
+.chat { border-top: 1px solid var(--ui-border_strong); }
+.chat .you { background: var(--bg_dim); color: var(--text_bright); padding: 8px 16px; }
+.chat .ans { padding: 8px 16px 12px; }
+.chat .who { display: block; color: var(--ui-text_dim); font-size: 11px; font-family: var(--mono); }
+
+.low { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-top: 1px solid var(--ui-border_strong); }
+.diff { border-right: 1px solid var(--ui-border_strong); overflow-x: auto; }
+.dl { display: grid; grid-template-columns: 26px 1fr; white-space: pre; }
+.dl > i { font-style: normal; text-align: center; color: var(--ui-text_dim); }
+.dl b { font-weight: inherit; }
+.dl.add { background: var(--diffline-add); }
+.dl.add > i { color: var(--diag-diff_add); }
+.dl.add b { background: var(--diff-add); }
+.dl.del { background: var(--diffline-delete); }
+.dl.del > i { color: var(--diag-diff_delete); }
+.dl.del b { background: var(--diff-delete); }
+.dl.chg { background: var(--diffline-change); }
+.dl.chg > i { color: var(--diag-diff_change); }
+.dl.chg b { background: var(--diff-change); }
+.dl.hunk { color: var(--ui-text_secondary); }
+.term { padding: 6px 12px 10px; white-space: pre; overflow-x: auto; background: var(--term-background); color: var(--term-foreground); flex: 1; }
+.tsel { background: var(--term-selection_bg); color: var(--term-selection_fg); }
+.a-green { color: var(--ansi-green); }
+.a-yellow { color: var(--ansi-yellow); }
+.a-fail { color: var(--ansi-red); }
+.a-blue { color: var(--ansi-blue); }
+.a-magenta { color: var(--ansi-magenta); }
+.a-cyan { color: var(--ansi-cyan); }
+.a-dim { color: var(--ansi-bright_black); }
+.a-bw { color: var(--ansi-bright_white); }
+.status { display: flex; flex-wrap: wrap; background: var(--ui-surface); border-top: 1px solid var(--ui-border_strong); font-size: 12px; }
+.status span { padding: 2px 12px; color: var(--ui-text_secondary); }
+.status .mode { background: var(--ui-focus); color: var(--term-cursor_text); }
+.status .error { color: var(--diag-error); }
+.status .warning { color: var(--diag-warning); }
+.status .ok { color: var(--diag-ok); }
+.status .sp { margin-left: auto; }
+.syn-keyword { color: var(--syntax-keyword); }
+.syn-preproc { color: var(--syntax-preproc); }
+.syn-function { color: var(--syntax-function); }
+.syn-tag { color: var(--syntax-tag); }
+.syn-type { color: var(--syntax-type); }
+.syn-namespace { color: var(--syntax-namespace); }
+.syn-attribute { color: var(--syntax-attribute); }
+.syn-string { color: var(--syntax-string); }
+.syn-escape { color: var(--syntax-escape); }
+.syn-constant { color: var(--syntax-constant); }
+.syn-builtin { color: var(--syntax-builtin); }
+.syn-variable { color: var(--syntax-variable); }
+.syn-operator { color: var(--syntax-operator); }
+.syn-comment { color: var(--syntax-comment); }
+.syn-heading { color: var(--syntax-heading); }
+.syn-link { color: var(--syntax-link); }
+.syn-code { color: var(--syntax-code); }
+.syn-comment { font-style: italic; }
+
+@media (max-width: 720px) {
+  .page { padding: 32px 16px 64px; }
+  .colors thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .colors, .colors tbody, .colors .grp { display: block; }
+  .colors tr { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--ui-border_strong); }
+  .colors .grp { border: 0; padding: 0; }
+  .colors .grp th { display: block; padding: 22px 0 0; }
+  .colors td { display: block; padding: 0; border: 0; }
+  .colors .purpose, .colors .seen, .colors .cr { grid-column: 1 / -1; text-align: left; }
+  .colors .cr .floor { display: inline; margin-left: 8px; }
+  .swc { width: auto; }
+  .two { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .ansi-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .state { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+
+@media (max-width: 720px) {
+  .body, .low { grid-template-columns: minmax(0, 1fr); }
+  .side { border-right: 0; border-bottom: 1px solid var(--ui-border_strong); }
+  .notes { border-left: 0; border-top: 1px solid var(--ui-border_strong); }
+  .diff { border-right: 0; border-bottom: 1px solid var(--ui-border_strong); }
+  .pop { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <h1>Umber Calm</h1>
+  <p>Every color in the palette, what each one is for, and all of them at work in one neutral workspace.</p>
+  <div class="meta">release 0.5.0 · 17 colors</div>
+  <nav><a href="#colors">Colors</a><a href="#demo">Demo</a><a href="#terminal">Terminal and states</a></nav>
+</header>
+
+<section id="colors">
+  <h2>Colors</h2>
+  <p>Under each description, the small names are roles, grouped by family: <code>syntax</code> is code coloring, <code>ui</code> is the interface, <code>diag</code> is problems and changes, <code>term</code> is the terminal, <code>ansi</code> is the terminal&#x27;s 16 colors. Contrast is the WCAG ratio of the color against the background (<code>bg</code>); 4.5 is the floor for text.</p>
+  <table class="colors">
+  <thead><tr><th><span class="hide">Color</span></th><th>Name</th><th>Hex</th><th>What it is for</th><th>Where you see it</th><th>Contrast</th></tr></thead>
+  <tbody>
+    <tr class="grp"><th colspan="6" scope="colgroup">Backgrounds</th></tr>
+    <tr><td class="swc"><span class="sw" style="background:var(--bg_dim)"></span></td><td class="name">bg_dim</td><td class="hex">#1A1917</td><td class="purpose">Inactive chrome: tab bars, gutters</td><td class="seen"><span class="seen-main">Tab bars, the gutter beside line numbers, and your own messages in a conversation</span><span class="roles">ui.chrome</span></td><td class="cr none">–</td></tr>
+    <tr><td class="swc"><span class="sw" style="background:var(--bg)"></span></td><td class="name">bg</td><td class="hex">#201F1D</td><td class="purpose">Primary background</td><td class="seen"><span class="seen-main">The main background of the editor and the terminal</span><span class="roles">ui.bg · term.background · term.cursor_text</span></td><td class="cr none">–</td></tr>
+    <tr><td class="swc"><span class="sw" style="background:var(--surface)"></span></td><td class="name">surface</td><td class="hex">#2A2826</td><td class="purpose">Panels, status bars, floating windows, sidebars</td><td class="seen"><span class="seen-main">Sidebars, status bars, floating lists and the line the cursor is on</span><span class="roles">ui.surface · ansi.black</span></td><td class="cr none">–</td></tr>
+    <tr><td class="swc"><span class="sw" style="background:var(--overlay)"></span></td><td class="name">overlay</td><td class="hex">#3C3A36</td><td class="purpose">Selection background, strong borders</td><td class="seen"><span class="seen-main">Selected text, the selected row in a list, and strong borders</span><span class="roles">ui.selection_bg · ui.border_strong · term.selection_bg</span></td><td class="cr none">–</td></tr>
+    <tr class="grp"><th colspan="6" scope="colgroup">Lines and icons, never text</th></tr>
+    <tr><td class="swc"><span class="sw" style="background:var(--inactive)"></span></td><td class="name">inactive</td><td class="hex">#5A554E</td><td class="purpose">Non-text UI only: borders, indent guides, inactive icons</td><td class="seen"><span class="seen-main">Thin borders, indent guides and icons that are switched off</span><span class="roles">ui.border</span></td><td class="cr"><span class="ratio">2.2</span><span class="floor">not text</span></td></tr>
+    <tr class="grp"><th colspan="6" scope="colgroup">Text</th></tr>
+    <tr><td class="swc"><span class="sw" style="background:var(--dim_text)"></span></td><td class="name">dim_text</td><td class="hex">#77726A</td><td class="purpose">Least important readable text; also ANSI bright black</td><td class="seen"><span class="seen-main">Ignored files and the least important labels</span><span class="roles">ui.text_dim · ansi.bright_black</span></td><td class="cr"><span class="ratio">3.45</span><span class="floor">floor 3.4</span></td></tr>
+    <tr><td class="swc"><span class="sw" style="background:var(--muted)"></span></td><td class="name">muted</td><td class="hex">#988F7F</td><td class="purpose">Comments, secondary text</td><td class="seen"><span class="seen-main">Comments, line numbers and other secondary text</span><span class="roles">syntax.comment · ui.text_secondary · ui.line_number</span></td><td class="cr"><span class="ratio">5.2</span><span class="floor">floor 4.5</span></td></tr>
+    <tr><td class="swc"><span class="sw" style="background:var(--subtle)"></span></td><td class="name">subtle</td><td class="hex">#C2A98C</td><td class="purpose">Operators, punctuation</td><td class="seen"><span class="seen-main">Operators and punctuation in code</span><span class="roles">syntax.operator</span></td><td class="cr"><span class="ratio">7.3</span><span class="floor">floor 4.5</span></td></tr>
+    <tr><td class="swc"><span class="sw" style="background:var(--text)"></span></td><td class="name">text</td><td class="hex">#D6C9B6</td><td class="purpose">Main foreground</td><td class="seen"><span class="seen-main">Ordinary text and variable names</span><span class="roles">syntax.variable · ui.selection_fg · ui.text · ui.line_number_active · term.foreground · term.selection_fg · ansi.white</span></td><td class="cr"><span class="ratio">10.1</span><span class="floor">floor 4.5</span></td></tr>
+    <tr><td class="swc"><span class="sw" style="background:var(--text_bright)"></span></td><td class="name">text_bright</td><td class="hex">#EDE3D2</td><td class="purpose">Emphasis only</td><td class="seen"><span class="seen-main">Bold emphasis and the brightest white in the terminal</span><span class="roles">ansi.bright_white</span></td><td class="cr"><span class="ratio">13.0</span><span class="floor">not text</span></td></tr>
+    <tr class="grp"><th colspan="6" scope="colgroup">Accents</th></tr>
+    <tr><td class="swc"><span class="sw" style="background:var(--red)"></span></td><td class="name">red</td><td class="hex">#E08374</td><td class="purpose">Errors, deletions</td><td class="seen"><span class="seen-main">Error messages, deleted lines and failed tests</span><span class="roles">diag.error · diag.diff_delete · ansi.red</span></td><td class="cr"><span class="ratio">6.0</span><span class="floor">floor 4.5</span></td></tr>
+    <tr><td class="swc"><span class="sw" style="background:var(--orange)"></span></td><td class="name">orange</td><td class="hex">#EDA97C</td><td class="purpose">Focus</td><td class="seen"><span class="seen-main">Where you are: the cursor, the active tab and the focused pane</span><span class="roles">ui.focus · term.cursor</span></td><td class="cr"><span class="ratio">8.3</span><span class="floor">floor 3.0</span></td></tr>
+    <tr><td class="swc"><span class="sw" style="background:var(--yellow)"></span></td><td class="name">yellow</td><td class="hex">#DCC07D</td><td class="purpose">Keywords, warnings</td><td class="seen"><span class="seen-main">Keywords, warnings, headings and the current search match</span><span class="roles">syntax.keyword · syntax.preproc · syntax.heading · diag.warning · diag.search · ansi.yellow</span></td><td class="cr"><span class="ratio">9.3</span><span class="floor">floor 4.5</span></td></tr>
+    <tr><td class="swc"><span class="sw" style="background:var(--green)"></span></td><td class="name">green</td><td class="hex">#A7B56E</td><td class="purpose">Strings, success, additions</td><td class="seen"><span class="seen-main">Strings, added lines, passed tests and inline code</span><span class="roles">syntax.string · syntax.code · diag.ok · diag.diff_add · ansi.green</span></td><td class="cr"><span class="ratio">7.4</span><span class="floor">floor 4.5</span></td></tr>
+    <tr><td class="swc"><span class="sw" style="background:var(--cyan)"></span></td><td class="name">cyan</td><td class="hex">#88C0AE</td><td class="purpose">Types, hints</td><td class="seen"><span class="seen-main">Type names, attributes and hints</span><span class="roles">syntax.type · syntax.namespace · syntax.attribute · diag.hint · ansi.cyan</span></td><td class="cr"><span class="ratio">8.0</span><span class="floor">floor 4.5</span></td></tr>
+    <tr><td class="swc"><span class="sw" style="background:var(--blue)"></span></td><td class="name">blue</td><td class="hex">#88B0B4</td><td class="purpose">Functions, info</td><td class="seen"><span class="seen-main">Function names, links, tags and information messages</span><span class="roles">syntax.function · syntax.tag · syntax.link · diag.info · diag.diff_change · ansi.blue</span></td><td class="cr"><span class="ratio">7.0</span><span class="floor">floor 4.5</span></td></tr>
+    <tr><td class="swc"><span class="sw" style="background:var(--purple)"></span></td><td class="name">purple</td><td class="hex">#C9A0C0</td><td class="purpose">Constants, numbers</td><td class="seen"><span class="seen-main">Numbers, constants and escape sequences</span><span class="roles">syntax.escape · syntax.constant · syntax.builtin · ansi.magenta</span></td><td class="cr"><span class="ratio">7.3</span><span class="floor">floor 4.5</span></td></tr>
+  </tbody>
+  </table>
+</section>
+
+<section id="demo">
+  <h2>Demo</h2>
+  <p>No real app, only the roles: an editor with a selection, search matches and four kinds of diagnostics, a file list, notes, a conversation, a diff and a terminal. The editor has the focus, so it is the only place amber appears.</p>
+
+  <div class="win">
+<div class="tabs"><div class="tab on">invoice.tsx<span class="dot">●</span></div><div class="tab">notes.md</div><div class="tab">palette.toml</div></div>
+<div class="body">
+<div class="side">
+<div class="ttl">FILES</div>
+<div class="row">src</div>
+<div class="row sel ind">invoice.tsx<span class="st-mod">M</span></div>
+<div class="row ind">customer.ts</div>
+<div class="row ind">report.ts<span class="st-add">A</span></div>
+<div class="row ind">legacy.ts<span class="st-del">D</span></div>
+<div class="row">tests</div>
+<div class="row ind">invoice.test.ts</div>
+<div class="row">notes.md</div>
+<div class="row ign">node_modules</div>
+<div class="row ign">.cache</div>
+</div>
+<div class="pane">
+<div class="editor"><div class="lines">
+<div class="ln "><i>1</i><span><span class="syn-comment">// Sum the open invoices for one customer.</span></span></div>
+<div class="ln "><i>2</i><span><span class="syn-keyword">import</span> <span class="syn-operator">*</span> <span class="syn-keyword">as</span> <span class="syn-namespace">fs</span> <span class="syn-keyword">from</span> <span class="syn-string">&quot;node:fs&quot;</span><span class="syn-operator">;</span></span></div>
+<div class="ln "><i>3</i><span> </span></div>
+<div class="ln "><i>4</i><span><span class="syn-keyword">interface</span> <span class="syn-type">Invoice</span> <span class="syn-operator">{</span> <span class="syn-variable">id</span><span class="syn-operator">:</span> <span class="syn-type">string</span><span class="syn-operator">;</span> <span class="hit">total</span><span class="syn-operator">:</span> <span class="syn-type">number</span><span class="syn-operator">;</span> <span class="syn-operator">}</span></span></div>
+<div class="ln info"><i>5</i><span><span class="syn-keyword">const</span> <span class="syn-constant">TAX_RATE</span> <span class="syn-operator">=</span> <span class="syn-constant">0.16</span><span class="syn-operator">;</span><span class="vt info">inferred type: 0.16</span></span></div>
+<div class="ln "><i>6</i><span> </span></div>
+<div class="ln "><i>7</i><span><span class="syn-preproc">@memoize</span></span></div>
+<div class="ln "><i>8</i><span><span class="syn-keyword">export async function</span> <span class="syn-function">openTotal</span><span class="syn-operator">(</span><span class="syn-variable">path</span><span class="syn-operator">:</span> <span class="syn-type">string</span><span class="syn-operator">):</span> <span class="syn-type">Promise</span><span class="syn-operator">&lt;</span><span class="syn-type">number</span><span class="syn-operator">&gt; {</span></span></div>
+<div class="ln cur"><i>9</i><span>  <span class="syn-keyword">const</span> <span class="syn-variable">raw</span> <span class="syn-operator">=</span> <span class="syn-namespace">fs</span><span class="syn-operator">.</span><span class="syn-function">readFileSync</span><span class="syn-operator">(</span><span class="syn-variable">path</span><span class="syn-operator">,</span> <span class="syn-string">&quot;utf8&quot;</span><span class="syn-operator">)</span><span class="caret">;</span></span></div>
+<div class="ln hint"><i>10</i><span>  <span class="syn-keyword">const</span> <span class="syn-variable">invoices</span> <span class="syn-operator">=</span> <span class="syn-builtin">JSON</span><span class="syn-operator">.</span><span class="syn-function">parse</span><span class="syn-operator">(</span><span class="syn-variable">raw</span><span class="syn-operator">)</span> <span class="syn-keyword">as</span> <span class="syn-type">Invoice</span><span class="syn-operator">[];</span><span class="vt hint">check the shape first</span></span></div>
+<div class="ln "><i>11</i><span>  <span class="syn-keyword">const</span> <span class="syn-variable">open</span> <span class="syn-operator">=</span> <span class="sel">invoices.filter((inv) =&gt; !inv.paid)</span><span class="syn-operator">;</span></span></div>
+<div class="ln "><i>12</i><span>  <span class="syn-keyword">return</span> <span class="syn-variable">open</span><span class="syn-operator">.</span><span class="syn-function">reduce</span><span class="syn-operator">((</span><span class="syn-variable">sum</span><span class="syn-operator">,</span> <span class="syn-variable">inv</span><span class="syn-operator">) =&gt;</span> <span class="syn-variable">sum</span> <span class="syn-operator">+</span> <span class="syn-variable">inv</span><span class="syn-operator">.</span><span class="hit now">total</span><span class="syn-operator">,</span> <span class="syn-constant">0</span><span class="syn-operator">) * (</span><span class="syn-constant">1</span> <span class="syn-operator">+</span> <span class="syn-constant">TAX_RATE</span><span class="syn-operator">);</span></span></div>
+<div class="ln "><i>13</i><span><span class="syn-operator">}</span></span></div>
+<div class="ln "><i>14</i><span> </span></div>
+<div class="ln error"><i>15</i><span><span class="syn-keyword">const</span> <span class="syn-variable">label</span> <span class="syn-operator">=</span> <span class="syn-string">`Total:</span><span class="syn-escape">\t</span><span class="syn-operator">${</span><span class="syn-function">openTotal</span><span class="syn-operator">(</span><span class="sq-error">file</span><span class="syn-operator">)}</span><span class="syn-string">`</span><span class="syn-operator">;</span><span class="vt error">cannot find name &#x27;file&#x27;</span></span></div>
+<div class="ln warning"><i>16</i><span><span class="syn-keyword">let</span> <span class="sq-warning">unused</span> <span class="syn-operator">=</span> <span class="syn-builtin">this</span><span class="syn-operator">.</span><span class="syn-variable">cache</span><span class="syn-operator">;</span><span class="vt warning">&#x27;unused&#x27; is never read</span></span></div>
+<div class="ln "><i>17</i><span><span class="syn-keyword">const</span> <span class="syn-variable">cell</span> <span class="syn-operator">= &lt;</span><span class="syn-tag">td</span> <span class="syn-attribute">class</span><span class="syn-operator">=</span><span class="syn-string">&quot;total&quot;</span><span class="syn-operator">&gt;{</span><span class="syn-variable">label</span><span class="syn-operator">}&lt;/</span><span class="syn-tag">td</span><span class="syn-operator">&gt;;</span></span></div>
+</div></div>
+<div class="pop"><div class="on"><span class="syn-function">readFileSync</span><small>function</small></div><div><span class="syn-function">readdirSync</span><small>function</small></div><div><span class="syn-type">ReadStream</span><small>class</small></div></div></div>
+<div class="notes pane">
+<div class="pane-h">notes.md · preview</div>
+<div class="in">
+<h4 class="syn-heading">Open invoices</h4>
+<p>The total includes tax. See the <a class="syn-link" href="#demo">rate table</a> before changing <code class="syn-code">TAX_RATE</code>.</p>
+<ul><li>Paid invoices are skipped</li><li>Totals are in cents</li></ul>
+<blockquote>Secondary text sits one step back from the main text.</blockquote>
+</div>
+<div class="chat">
+<div class="you"><span class="who">you</span>Why does line 15 fail?</div>
+<div class="ans"><span class="who">assistant</span><code>file</code> is never declared. Pass the path you read in line 9.</div>
+</div>
+</div>
+</div>
+<div class="low">
+<div class="diff pane">
+<div class="pane-h">changes · invoice.tsx</div>
+<div class="lines">
+<div class="dl hunk"><i> </i><span>@@ -5,3 +5,3 @@</span></div>
+<div class="dl del"><i>-</i><span>const TAX_RATE = <b>0.15</b>;</span></div>
+<div class="dl add"><i>+</i><span>const TAX_RATE = <b>0.16</b>;</span></div>
+<div class="dl "><i> </i><span> </span></div>
+<div class="dl chg"><i>~</i><span>  return open.reduce(<b>(sum, inv)</b> =&gt; sum + inv.total, 0)</span></div>
+<div class="dl add"><i>+</i><span>    * (1 + TAX_RATE);</span></div>
+</div>
+</div>
+<div class="pane">
+<div class="pane-h">terminal</div>
+<div class="term"><span class="a-green">~/work/billing</span> <span class="a-magenta">main</span> <span class="a-dim">$</span> <span class="tsel">npm test</span>
+<span class="a-green">ok</span>    sums open invoices           <span class="a-dim">12 ms</span>
+<span class="a-green">ok</span>    skips paid invoices          <span class="a-dim"> 3 ms</span>
+<span class="a-yellow">warn</span>  rounding is not checked
+<span class="a-fail">FAIL</span>  formats the label            <span class="a-dim"> 8 ms</span>
+      <span class="a-cyan">expected</span> <span class="a-bw">&quot;Total: 116&quot;</span>  <span class="a-blue">received</span> undefined
+<span class="a-green">~/work/billing</span> <span class="a-magenta">main</span> <span class="a-dim">$</span> <span class="caret"> </span>
+</div>
+</div>
+</div>
+<div class="status"><span class="mode">EDIT</span><span>main</span><span class="error">1 error</span><span class="warning">1 warning</span><span class="ok">2 passed</span><span class="sp">Ln 9, Col 51</span><span>TypeScript</span></div>
+  </div>
+</section>
+
+<section id="terminal">
+  <h2>Terminal and states</h2>
+  <p>The sixteen terminal colors, and the only tinted backgrounds the palette allows. Each tint is measured with text on it.</p>
+  <div class="two">
+    <div>
+      <h3>Terminal colors, normal</h3>
+      <div class="ansi-row">
+        <div class="cell"><span class="chip" style="background:var(--ansi-black)" title="#2A2826"></span><span class="lbl">black</span></div>
+        <div class="cell"><span class="chip" style="background:var(--ansi-red)" title="#E08374"></span><span class="lbl">red</span></div>
+        <div class="cell"><span class="chip" style="background:var(--ansi-green)" title="#A7B56E"></span><span class="lbl">green</span></div>
+        <div class="cell"><span class="chip" style="background:var(--ansi-yellow)" title="#DCC07D"></span><span class="lbl">yellow</span></div>
+        <div class="cell"><span class="chip" style="background:var(--ansi-blue)" title="#88B0B4"></span><span class="lbl">blue</span></div>
+        <div class="cell"><span class="chip" style="background:var(--ansi-magenta)" title="#C9A0C0"></span><span class="lbl">magenta</span></div>
+        <div class="cell"><span class="chip" style="background:var(--ansi-cyan)" title="#88C0AE"></span><span class="lbl">cyan</span></div>
+        <div class="cell"><span class="chip" style="background:var(--ansi-white)" title="#D6C9B6"></span><span class="lbl">white</span></div>
+      </div>
+      <h3>Terminal colors, bright</h3>
+      <div class="ansi-row">
+        <div class="cell"><span class="chip" style="background:var(--ansi-bright_black)" title="#77726A"></span><span class="lbl">black</span></div>
+        <div class="cell"><span class="chip" style="background:var(--ansi-bright_red)" title="#EC9A8C"></span><span class="lbl">red</span></div>
+        <div class="cell"><span class="chip" style="background:var(--ansi-bright_green)" title="#B9C684"></span><span class="lbl">green</span></div>
+        <div class="cell"><span class="chip" style="background:var(--ansi-bright_yellow)" title="#E8CE92"></span><span class="lbl">yellow</span></div>
+        <div class="cell"><span class="chip" style="background:var(--ansi-bright_blue)" title="#9DC2C5"></span><span class="lbl">blue</span></div>
+        <div class="cell"><span class="chip" style="background:var(--ansi-bright_magenta)" title="#D7B4CF"></span><span class="lbl">magenta</span></div>
+        <div class="cell"><span class="chip" style="background:var(--ansi-bright_cyan)" title="#9CCEBC"></span><span class="lbl">cyan</span></div>
+        <div class="cell"><span class="chip" style="background:var(--ansi-bright_white)" title="#EDE3D2"></span><span class="lbl">white</span></div>
+      </div>
+    </div>
+    <div>
+      <h3>Tinted backgrounds, with the contrast of the text on them</h3>
+      <div class="states">
+        <div class="state"><span class="sample" style="background:var(--ui-selection_bg);color:var(--ui-selection_fg)">Selection</span><small>overlay · text 7.0</small></div>
+        <div class="state"><span class="sample" style="background:var(--search-match);color:var(--ui-text)">Search match</span><small>yellow 18 % · text 6.7</small></div>
+        <div class="state"><span class="sample" style="background:var(--diag-search);color:var(--ui-bg)">Current search match</span><small>yellow, text on bg 9.3</small></div>
+        <div class="state"><span class="sample" style="background:var(--diff-add);color:var(--ui-text)">Added</span><small>green 22 % · text 6.5</small></div>
+        <div class="state"><span class="sample" style="background:var(--diff-delete);color:var(--ui-text)">Deleted</span><small>red 22 % · text 7.0</small></div>
+        <div class="state"><span class="sample" style="background:var(--diff-change);color:var(--ui-text)">Changed</span><small>blue 22 % · text 6.6</small></div>
+        <div class="state"><span class="sample" style="background:var(--diffline-add);color:var(--ui-text)">Added line</span><small>green 12 % · text 8.1</small></div>
+        <div class="state"><span class="sample" style="background:var(--diffline-delete);color:var(--ui-text)">Deleted line</span><small>red 12 % · text 8.4</small></div>
+        <div class="state"><span class="sample" style="background:var(--diffline-change);color:var(--ui-text)">Changed line</span><small>blue 12 % · text 8.2</small></div>
+        <div class="state"><span class="sample" style="background:var(--wash-error);color:var(--diag-error)">Error wash</span><small>red 12 % · red 5.0</small></div>
+        <div class="state"><span class="sample" style="background:var(--wash-warning);color:var(--diag-warning)">Warning wash</span><small>yellow 12 % · yellow 7.2</small></div>
+        <div class="state"><span class="sample" style="background:var(--wash-info);color:var(--diag-info)">Info wash</span><small>blue 12 % · blue 5.7</small></div>
+        <div class="state"><span class="sample" style="background:var(--wash-hint);color:var(--diag-hint)">Hint wash</span><small>cyan 12 % · cyan 6.4</small></div>
+        <div class="state"><span class="sample" style="background:var(--term-cursor);color:var(--term-cursor_text)">Cursor</span><small>orange, text on bg 8.3</small></div>
+        <div class="state"><span class="sample" style="background:var(--bg_dim);color:var(--text_bright)">Your messages</span><small>bg_dim · bright text 13.8</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Umber Calm · MIT license · <a href="https://github.com/ChristianOrrala/umber-calm">https://github.com/ChristianOrrala/umber-calm</a></p>
+</footer>
+
+</div>
+</body>
+</html>

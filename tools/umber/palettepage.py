@@ -435,7 +435,7 @@ def _editor_lines() -> list[tuple[str, str]]:
         ("", _code((KW, "import"), " ", (OP, "*"), " ", (KW, "as"), " ", fs, " ", (KW, "from"), " ", (ST, '"node:fs"'), (OP, ";"))),
         ("", ""),
         ("", _code((KW, "interface"), " ", (TY, "Invoice"), " ", (OP, "{"), " ", (VA, "id"), (OP, ":"), " ", (TY, "string"), (OP, ";"), " ",
-                   ("hit", "total"), (OP, ":"), " ", (TY, "number"), (OP, ";"), " ", (VA, "paid"), (OP, ":"), " ", (TY, "boolean"), " ", (OP, "}"))),
+                   ("hit", "total"), (OP, ":"), " ", (TY, "number"), (OP, ";"), " ", (OP, "}"))),
         ("info", _code((KW, "const"), " ", (CO, "TAX_RATE"), " ", (OP, "="), " ", (CO, "0.16"), (OP, ";"), ("vt info", "inferred type: 0.16"))),
         ("", ""),
         ("", _code((PP, "@memoize"))),
@@ -529,7 +529,7 @@ def _terminal() -> str:
         c("      ", ("a-cyan", "expected"), " ", ("a-bw", '"Total: 116"'), "  ", ("a-blue", "received"), " undefined"),
         c(("a-green", "~/work/billing"), " ", ("a-magenta", "main"), " ", ("a-dim", "$"), " ", ("caret", " ")),
     ])
-    return f'<div class="pane">\n<div class="pane-h">terminal</div>\n<div class="term">\n{body}</div>\n</div>'
+    return f'<div class="pane">\n<div class="pane-h">terminal</div>\n<div class="term">{body}\n</div>\n</div>'
 
 
 def demo(pal: Palette) -> str:
