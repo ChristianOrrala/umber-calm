@@ -166,7 +166,7 @@ def _color_row(name: str) -> str:
             f'<span class="v" data-v="dl">0</span>'
             f'<details class="more"><summary aria-label="More options for {n}">More</summary><div class="mx">'
             f'<label for="hex-{n}">hex</label><input type="text" id="hex-{n}" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off">'
-            f'<button type="button" data-k="reset">Reset</button>'
+            f'<button type="button" data-k="reset">Reset color</button>'
             f'<label for="dc-{n}">more or less color</label><input type="range" id="dc-{n}" data-k="dc" min="-50" max="50" value="0">'
             f'<span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>\n')
 
@@ -189,6 +189,7 @@ def panel(pal: Palette) -> str:
            '<div class="pv"><button type="button" id="play-base" aria-pressed="false">Show base</button>'
            f'<label for="play-view">View as</label><select id="play-view">{views}</select></div>\n'
            '<details class="sec" open><summary>Colors <span data-count="colors"></span></summary>\n']
+    out.append('<div class="pch" aria-hidden="true"><span></span><span>color</span><span></span><span>lightness</span><span></span><span></span></div>\n')
     out += [_color_row(name) for _, names in palettepage.GROUPS for name in names]
     out.append('<div class="pm-list"></div>\n</details>\n')
     for contract, roles in pal.roles.items():
@@ -234,6 +235,7 @@ body.play .panel { display: block; margin-top: 32px; max-height: 80vh; overflow-
   body.play .page > header, body.play .page > main, body.play .page > footer { grid-column: 1; }
   body.play .panel { grid-column: 2; grid-row: 1 / span 3; position: sticky; top: 16px; margin-top: 0; max-height: calc(100vh - 80px); }
 }
+@media (min-width: 1100px) and (max-width: 1499px) { body.play .ansi-row { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 body.play .panel h2 { font-size: .9375rem; margin: 0; padding: 12px 14px 0; }
 body.play .panel .lead { margin: 2px 14px 10px; color: var(--ui-text_secondary); }
 body.play .jump { display: inline-block; padding: 4px 0; }
@@ -266,6 +268,8 @@ body.play .mx label { color: var(--ui-text_secondary); }
 body.play .pr { display: grid; grid-template-columns: 16px minmax(0, 1fr) 168px; gap: 2px 8px; align-items: center; padding: 3px 14px; font-family: var(--mono); font-size: .75rem; }
 body.play .pr select { width: 100%; }
 body.play .pt { display: grid; grid-template-columns: 128px minmax(0, 1fr) 44px; gap: 8px; align-items: center; padding: 3px 14px; }
+body.play .pch { display: grid; grid-template-columns: 16px 84px 32px minmax(0, 1fr) 30px 44px; gap: 2px 8px; padding: 0 14px 2px; font-family: var(--mono); font-size: .75rem; color: var(--ui-text_secondary); }
+body.play .pch span:nth-child(4) { grid-column: 4; }
 body.play .pc.changed .n, body.play .pr.changed .n { color: var(--page-emphasis); }
 body.play .pc.changed .n::after, body.play .pr.changed .n::after { content: " \\2022"; }
 body.play .pms, body.play .pm-list { grid-column: 1 / -1; }

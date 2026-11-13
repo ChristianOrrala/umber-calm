@@ -222,7 +222,18 @@ class DemoTest(unittest.TestCase):
         self.assertIn("h1, h2, h3 { text-wrap: balance; }", REST)
         self.assertIn("p, blockquote { text-wrap: pretty; }", REST)
         self.assertNotIn("11px", REST)   # the demo's smallest text is 12px
-        self.assertRegex(REST, r"\.colors \.purpose \{ width: 26%; \}")
+        self.assertRegex(REST, r"\.colors thead th:nth-child\(4\) \{ width: 24%; \}")
+
+    def test_long_names_wrap_and_links_are_tall_enough(self):
+        self.assertRegex(REST, r"\.roles \{[^}]*overflow-wrap: anywhere")        # a long role name never leaves its cell on a phone
+        self.assertRegex(REST, r"footer a \{[^}]*padding: 4px 0")                 # the footer link is a 24 px target
+        self.assertRegex(REST, r"min-width: 1100px\) and \(max-width: 1499px\) \{ body\.play \.ansi-row \{ grid-template-columns: repeat\(4")
+
+    def test_the_table_does_not_reflow_and_phone_cards_label_their_text(self):
+        self.assertRegex(REST, r"\.colors \{[^}]*table-layout: fixed")
+        self.assertIn('.colors .purpose::before { content: "Used for"', REST)
+        self.assertIn('.colors .seen::before { content: "Where you see it"', REST)
+        self.assertRegex(REST, r"code \{[^}]*font-size: max\(\.875em, 12px\)")
 
     def test_phone_layout_exists(self):
         self.assertIn("@media (max-width: 720px)", REST)

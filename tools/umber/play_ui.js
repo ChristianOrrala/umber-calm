@@ -107,6 +107,7 @@
   } catch (e) {
     state = UmberPlay.sanitize(null, data);
   }
+  const BASE_NOTE = "Showing the base palette. Your changes are kept.";
   let showingBase = false, snapshot = null;
   const history = [];
 
@@ -209,7 +210,7 @@
     });
     const changes = counts.colors + counts.tints + Object.keys(st.roles).length;
     const floors = findings.filter((f) => f.level === "floor").length;
-    count.textContent = changes + (changes === 1 ? " change" : " changes") + " · " + floors + " below a floor · "
+    count.textContent = showingBase ? "Base palette shown" : changes + (changes === 1 ? " change" : " changes") + " · " + floors + " below a floor · "
       + (findings.length - floors) + " away from Umber Calm";
     out.textContent = U.toText(base, st, r, findings, data);
     undoButton.disabled = showingBase || !history.length;
@@ -306,6 +307,8 @@
       // 7. Show base: the base while pressed; the changes stay saved and the controls wait.
       showingBase = !showingBase;
       el.setAttribute("aria-pressed", String(showingBase));
+      el.textContent = showingBase ? "Show my changes" : "Show base";
+      status.textContent = showingBase ? BASE_NOTE : "Showing your changes.";
       panel.querySelectorAll(".sec input, .sec select, .sec button, #play-reset, #play-copy").forEach((c) => { c.disabled = showingBase; });
       apply();
     } else if (el.id === "play-copy") {

@@ -214,6 +214,15 @@ class PanelTest(unittest.TestCase):
         self.assertRegex(STYLE, r"body\.play \.mx \{[^}]*padding: [^;}]*52px")
         self.assertRegex(STYLE, r"body\.play \.mx \{[^}]*grid-template-columns: 6\.5em")   # labels wrap, so the hex field keeps its width
 
+    def test_show_base_says_what_it_is_doing(self):
+        self.assertIn("Showing the base palette. Your changes are kept.", PAGE)    # footer and live region while the base shows
+        self.assertIn("Show my changes", PAGE)                                    # the button names the way back
+        self.assertIn('<button type="button" data-k="reset">Reset color</button>', PAGE)
+
+    def test_the_color_rows_have_a_header(self):
+        self.assertIn('<div class="pch" aria-hidden="true">', PAGE)
+        self.assertIn("lightness", PAGE.split('class="pch"', 1)[1].split("</div>", 1)[0])
+
     def test_controls_are_at_least_24_px_tall(self):
         for rule in ("input[type=range] { width: 100%; height: 24px", "input[type=color] { width: 32px; height: 24px"):
             self.assertIn(rule, STYLE)

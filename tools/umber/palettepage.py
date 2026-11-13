@@ -197,7 +197,7 @@ body { margin: 0; font: 16px/1.5 var(--sans); }
 ::selection { background: var(--ui-selection_bg); color: var(--ui-selection_fg); }
 :focus-visible { outline: 1px solid var(--ui-focus); outline-offset: 2px; }
 a { color: var(--syntax-link); text-underline-offset: 3px; }
-code { font-family: var(--mono); font-size: .875em; }
+code { font-family: var(--mono); font-size: max(.875em, 12px); }
 .hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .page { max-width: 1180px; margin: 0 auto; padding: 56px 24px 96px; }
@@ -213,21 +213,25 @@ h2 + p { margin: 0 0 24px; color: var(--ui-text_secondary); max-width: 68ch; }
 h1, h2, h3 { text-wrap: balance; }
 p, blockquote { text-wrap: pretty; }
 h3 { font-size: .8125rem; font-weight: 600; color: var(--ui-text_secondary); margin: 28px 0 8px; }
+footer a { display: inline-block; padding: 4px 0; }
 footer { margin-top: 72px; color: var(--ui-text_secondary); font-size: .875rem; }
 
-.colors { width: 100%; border-collapse: collapse; }
+.colors { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.colors thead th:nth-child(1) { width: 60px; }
+.colors thead th:nth-child(2) { width: 108px; }
+.colors thead th:nth-child(3) { width: 78px; }
+.colors thead th:nth-child(4) { width: 24%; }
+.colors thead th:nth-child(6) { width: 80px; }
 .colors th { text-align: left; font-weight: 400; font-size: .8125rem; color: var(--ui-text_secondary); padding: 0 16px 6px 0; }
 .colors td { padding: 9px 14px 9px 0; border-bottom: 1px solid var(--ui-border_strong); vertical-align: middle; }
 .colors .grp th { padding: 26px 0 2px; font-size: .8125rem; font-weight: 600; color: var(--ui-text_secondary); }
 .colors .grp + tr td { border-top: 0; }
 .swc { width: 60px; }
-.colors .purpose { width: 26%; }
-.colors .seen { width: 36%; }
 .sw { display: block; width: 44px; height: 28px; border-radius: 4px; border: 1px solid var(--ui-border_strong); }
 .name { font-family: var(--mono); font-size: .875rem; color: var(--page-emphasis); white-space: nowrap; }
 .hex { font-family: var(--mono); font-size: .8125rem; color: var(--ui-text_secondary); }
 .seen-main { display: block; }
-.roles { display: block; font-family: var(--mono); font-size: .75rem; color: var(--ui-text_secondary); line-height: 1.45; margin-top: 2px; }
+.roles { display: block; overflow-wrap: anywhere; font-family: var(--mono); font-size: .75rem; color: var(--ui-text_secondary); line-height: 1.45; margin-top: 2px; }
 .cr { font-family: var(--mono); font-size: .8125rem; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 .cr .floor { display: block; font-size: .75rem; color: var(--ui-text_secondary); }
 .cr.none { color: var(--ui-text_secondary); }
@@ -255,6 +259,8 @@ _PHONE_CSS = """
   .colors .purpose, .colors .seen, .colors .cr { grid-column: 1 / -1; text-align: left; }
   .colors .cr .floor { display: inline; margin-left: 8px; }
   .colors .cr.none { display: none; }
+  .colors .purpose::before { content: "Used for"; display: block; font-size: .75rem; color: var(--ui-text_secondary); }
+  .colors .seen::before { content: "Where you see it"; display: block; font-size: .75rem; color: var(--ui-text_secondary); }
   .colors .purpose { color: var(--page-emphasis); }
   .colors .seen-main { color: var(--ui-text_secondary); font-size: .9375rem; }
   .swc { width: auto; }
