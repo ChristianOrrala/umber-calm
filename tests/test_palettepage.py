@@ -204,6 +204,20 @@ class DemoTest(unittest.TestCase):
         for wash in ("error", "warning", "info", "hint"):
             self.assertIn(f"var(--wash-{wash})", REST)
 
+    def test_the_page_has_landmarks_and_no_skipped_heading(self):
+        self.assertIn("<main>", PAGE)
+        self.assertEqual(re.findall(r"<(h\d)", PAGE.split("<body>")[1].split("<script")[0]).count("h4"), 0)
+        self.assertIn('<h3 class="syn-heading">Open invoices</h3>', DEMO)
+
+    def test_page_text_does_not_use_the_dimmest_text_color(self):
+        # dim_text is measured on bg only: the page's own chrome reads secondary text, only demo samples show dim_text.
+        for sel in ("header .meta", "footer", ".colors th", ".cr .floor", ".cr.none", ".side .ttl"):
+            rule = re.search(re.escape(sel) + r" \{[^}]*\}", REST).group(0)
+            self.assertNotIn("text_dim", rule, sel)
+
+    def test_the_stacked_demo_keeps_the_file_list_short(self):
+        self.assertRegex(REST, r"\.side \{[^}]*columns: 2")
+
     def test_phone_layout_exists(self):
         self.assertIn("@media (max-width: 720px)", REST)
         self.assertRegex(REST, r"\.editor\b[^}]*overflow-x: auto")

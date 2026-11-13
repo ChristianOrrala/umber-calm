@@ -118,18 +118,18 @@ code { font-family: var(--mono); font-size: .875em; }
 .page { max-width: 1180px; margin: 0 auto; padding: 56px 24px 96px; }
 header h1 { font-size: 2rem; line-height: 1.15; letter-spacing: -.02em; margin: 0; color: var(--page-emphasis); font-weight: 600; }
 header p { margin: 8px 0 0; color: var(--ui-text_secondary); max-width: 62ch; }
-header .meta { margin-top: 12px; font-family: var(--mono); font-size: .8125rem; color: var(--ui-text_dim); }
+header .meta { margin-top: 12px; font-family: var(--mono); font-size: .8125rem; color: var(--ui-text_secondary); }
 nav { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: .9375rem; }
-nav a { color: var(--ui-text_secondary); text-decoration: none; }
+nav a { color: var(--ui-text_secondary); text-decoration: none; display: inline-block; padding: 4px 0; }
 nav a:hover { color: var(--ui-text); text-decoration: underline; }
 section { margin-top: 72px; }
 h2 { font-size: 1.25rem; margin: 0 0 4px; color: var(--page-emphasis); font-weight: 600; }
 h2 + p { margin: 0 0 24px; color: var(--ui-text_secondary); max-width: 68ch; }
 h3 { font-size: .8125rem; font-weight: 600; color: var(--ui-text_secondary); margin: 28px 0 8px; }
-footer { margin-top: 72px; color: var(--ui-text_dim); font-size: .875rem; }
+footer { margin-top: 72px; color: var(--ui-text_secondary); font-size: .875rem; }
 
 .colors { width: 100%; border-collapse: collapse; }
-.colors th { text-align: left; font-weight: 400; font-size: .75rem; color: var(--ui-text_dim); padding: 0 16px 6px 0; }
+.colors th { text-align: left; font-weight: 400; font-size: .75rem; color: var(--ui-text_secondary); padding: 0 16px 6px 0; }
 .colors td { padding: 9px 16px 9px 0; border-bottom: 1px solid var(--ui-border_strong); vertical-align: middle; }
 .colors .grp th { padding: 26px 0 2px; font-size: .8125rem; font-weight: 600; color: var(--ui-text_secondary); }
 .colors .grp + tr td { border-top: 0; }
@@ -140,8 +140,8 @@ footer { margin-top: 72px; color: var(--ui-text_dim); font-size: .875rem; }
 .seen-main { display: block; }
 .roles { display: block; font-family: var(--mono); font-size: .75rem; color: var(--ui-text_secondary); line-height: 1.45; margin-top: 2px; }
 .cr { font-family: var(--mono); font-size: .8125rem; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
-.cr .floor { display: block; font-size: .75rem; color: var(--ui-text_dim); }
-.cr.none { color: var(--ui-text_dim); }
+.cr .floor { display: block; font-size: .75rem; color: var(--ui-text_secondary); }
+.cr.none { color: var(--ui-text_secondary); }
 
 .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; }
 .two h3:first-child { margin-top: 0; }
@@ -160,7 +160,7 @@ footer { margin-top: 72px; color: var(--ui-text_dim); font-size: .875rem; }
 .tab .dot { color: var(--diag-info); margin-left: 8px; }
 .body { display: grid; grid-template-columns: 170px minmax(0, 2.1fr) minmax(0, 1fr); }
 .side { background: var(--ui-surface); border-right: 1px solid var(--ui-border_strong); padding: 10px 0; }
-.side .ttl { padding: 0 12px 6px; color: var(--ui-text_dim); font-size: 11px; }
+.side .ttl { padding: 0 12px 6px; color: var(--ui-text_secondary); font-size: 11px; }
 .row { padding: 1px 12px; display: flex; justify-content: space-between; color: var(--ui-text); white-space: nowrap; }
 .row.ind { margin-left: 17px; padding-left: 9px; border-left: 1px solid var(--ui-border); }
 .row.sel { background: var(--ui-selection_bg); color: var(--ui-selection_fg); }
@@ -197,10 +197,11 @@ footer { margin-top: 72px; color: var(--ui-text_dim); font-size: .875rem; }
 .pop div { padding: 0 10px; display: flex; justify-content: space-between; }
 .pop .on { background: var(--ui-selection_bg); }
 .pop small { color: var(--ui-text_secondary); font-size: 11px; }
+.pop .on small { color: var(--ui-selection_fg); }
 
 .notes { border-left: 1px solid var(--ui-border_strong); font-family: var(--sans); font-size: 13.5px; line-height: 1.55; }
 .notes .in { padding: 12px 16px 14px; }
-.notes h4 { margin: 0 0 6px; font-size: 15px; }
+.notes h3 { margin: 0 0 6px; font-size: 15px; font-weight: 600; }
 .notes p { margin: 0 0 8px; }
 .notes ul { margin: 0 0 8px; padding-left: 18px; }
 .notes li::marker { color: var(--syntax-operator); }
@@ -271,6 +272,9 @@ footer { margin-top: 72px; color: var(--ui-text_dim); font-size: .875rem; }
   .colors td { display: block; padding: 0; border: 0; }
   .colors .purpose, .colors .seen, .colors .cr { grid-column: 1 / -1; text-align: left; }
   .colors .cr .floor { display: inline; margin-left: 8px; }
+  .colors .cr.none { display: none; }
+  .colors .purpose { color: var(--page-emphasis); }
+  .colors .seen-main { color: var(--ui-text_secondary); font-size: .9375rem; }
   .swc { width: auto; }
   .two { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .ansi-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -279,29 +283,34 @@ footer { margin-top: 72px; color: var(--ui-text_dim); font-size: .875rem; }
 
 @container demo (max-width: 1060px) {
   .body, .low { grid-template-columns: minmax(0, 1fr); }
-  .side { border-right: 0; border-bottom: 1px solid var(--ui-border_strong); }
+  .side { border-right: 0; border-bottom: 1px solid var(--ui-border_strong); columns: 2; column-gap: 0; }
+  .side .ttl { column-span: all; }
+  .side .row { break-inside: avoid; }
   .notes { border-left: 0; border-top: 1px solid var(--ui-border_strong); }
   .diff { border-right: 0; border-bottom: 1px solid var(--ui-border_strong); }
 }
 @container demo (max-width: 640px) {
   .pop { display: none; }
+  .side { columns: 1; }
 }
 
 body.play .page { max-width: 1640px; }
 body.play .panel { display: block; margin-top: 32px; max-height: 80vh; overflow-y: auto; background: var(--ui-surface); border: 1px solid var(--ui-border_strong); border-radius: 8px; font-size: .8125rem; }
 @media (min-width: 1100px) {
   body.play .page { display: grid; grid-template-columns: minmax(0, 1fr) 372px; column-gap: 40px; align-items: start; }
-  body.play .page > header, body.play .page > section, body.play .page > footer { grid-column: 1; }
-  body.play .panel { grid-column: 2; grid-row: 1 / span 5; position: sticky; top: 16px; margin-top: 0; max-height: calc(100vh - 80px); }
+  body.play .page > header, body.play .page > main, body.play .page > footer { grid-column: 1; }
+  body.play .panel { grid-column: 2; grid-row: 1 / span 3; position: sticky; top: 16px; margin-top: 0; max-height: calc(100vh - 80px); }
 }
 body.play .panel h2 { font-size: .9375rem; margin: 0; padding: 12px 14px 0; }
 body.play .panel .lead { margin: 2px 14px 10px; color: var(--ui-text_secondary); }
+body.play .jump { display: inline-block; padding: 4px 0; }
+@media (min-width: 1100px) { body.play .jump { display: none; } }
 body.play .panel summary { cursor: pointer; }
 body.play .panel button, body.play .panel select, body.play .panel input[type=text] { background: var(--ui-chrome); color: var(--ui-text); border: 1px solid var(--ui-border_strong); border-radius: 4px; padding: 2px 8px; font: inherit; }
 body.play .panel button { cursor: pointer; }
 body.play .panel button[aria-pressed=true] { border-color: var(--ui-text_secondary); color: var(--page-emphasis); }
-body.play .panel input[type=range] { width: 100%; margin: 0; accent-color: var(--ui-text_secondary); }
-body.play .panel input[type=color] { width: 28px; height: 20px; padding: 0; border: 1px solid var(--ui-border); border-radius: 4px; background: none; }
+body.play .panel input[type=range] { width: 100%; height: 24px; margin: 0; accent-color: var(--ui-text_secondary); }
+body.play .panel input[type=color] { width: 32px; height: 24px; padding: 0; border: 1px solid var(--ui-border); border-radius: 4px; background: none; }
 body.play .panel input.error { border-color: var(--diag-error); }
 body.play .panel .dot { display: block; width: 16px; height: 16px; border-radius: 3px; border: 1px solid var(--ui-border_strong); }
 body.play .panel .n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -312,8 +321,8 @@ body.play .sec { border-top: 1px solid var(--ui-border_strong); }
 body.play .sec > summary { padding: 8px 14px; color: var(--ui-text_secondary); font-weight: 600; }
 body.play .sec > summary span { float: right; font-weight: 400; font-family: var(--mono); font-size: .75rem; }
 body.play .sec[open] { padding-bottom: 8px; }
-body.play .pc { display: grid; grid-template-columns: 16px 84px 28px minmax(0, 1fr) 34px 22px; gap: 2px 8px; align-items: center; padding: 3px 14px; font-family: var(--mono); font-size: .75rem; }
-body.play .pc .more > summary { list-style: none; text-align: center; color: var(--ui-text_secondary); }
+body.play .pc { display: grid; grid-template-columns: 16px 84px 32px minmax(0, 1fr) 30px 44px; gap: 2px 8px; align-items: center; padding: 3px 14px; font-family: var(--mono); font-size: .75rem; }
+body.play .pc .more > summary { list-style: none; text-align: center; color: var(--ui-text_secondary); padding: 3px 0; }
 body.play .pc .more > summary::-webkit-details-marker { display: none; }
 body.play .pc .more[open] { grid-column: 1 / -1; }
 body.play .pc .more[open] > summary { text-align: right; }
@@ -338,7 +347,7 @@ body.play .pfoot p:empty { display: none; }
 body.play .pfoot button { margin: 0 6px 0 0; background: var(--fixed-bg); color: var(--fixed-text); border: 1px solid var(--fixed-border); border-radius: 4px; padding: 3px 10px; font: inherit; cursor: pointer; }
 body.play .pfoot button:disabled { border-style: dashed; cursor: default; }
 body.play .pfoot :focus-visible { outline: 1px solid var(--fixed-text); outline-offset: 2px; }
-body.play .was { margin-right: 6px; text-decoration: line-through; color: var(--ui-text_dim); }
+body.play .was { margin-right: 6px; text-decoration: line-through; color: var(--ui-text_secondary); }
 </style>
 </head>
 <body>
@@ -351,28 +360,28 @@ body.play .was { margin-right: 6px; text-decoration: line-through; color: var(--
   <nav><a href="#colors">Colors</a><a href="#demo">Demo</a><a href="#terminal">Terminal and states</a></nav>
 </header>
 
-<aside class="panel" id="play" hidden>
-<h2>Edit</h2>
-<p class="lead">Try changes here. The base palette stays as it is.</p>
+<aside class="panel" id="play" aria-labelledby="play-title" hidden>
+<h2 id="play-title">Edit</h2>
+<p class="lead">Try changes here. The base palette stays as it is. <a class="jump" href="#demo">See them in the demo</a></p>
 <div class="pv"><button type="button" id="play-base" aria-pressed="false">Show base</button><label for="play-view">View as</label><select id="play-view"><option value="">Normal</option><option value="grayscale">Grayscale</option><option value="deuteranopia">Deuteranopia</option><option value="protanopia">Protanopia</option><option value="tritanopia">Tritanopia</option></select></div>
 <details class="sec" open><summary>Colors <span data-count="colors"></span></summary>
-<div class="pc" data-color="bg_dim"><span class="dot" style="background:var(--bg_dim)"></span><span class="n">bg_dim</span><input type="color" aria-label="bg_dim: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="bg_dim: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More for bg_dim">⋯</summary><div class="mx"><label for="hex-bg_dim">hex</label><input type="text" id="hex-bg_dim" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-bg_dim">more or less color</label><input type="range" id="dc-bg_dim" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
-<div class="pc" data-color="bg"><span class="dot" style="background:var(--bg)"></span><span class="n">bg</span><input type="color" aria-label="bg: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="bg: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More for bg">⋯</summary><div class="mx"><label for="hex-bg">hex</label><input type="text" id="hex-bg" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-bg">more or less color</label><input type="range" id="dc-bg" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
-<div class="pc" data-color="surface"><span class="dot" style="background:var(--surface)"></span><span class="n">surface</span><input type="color" aria-label="surface: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="surface: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More for surface">⋯</summary><div class="mx"><label for="hex-surface">hex</label><input type="text" id="hex-surface" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-surface">more or less color</label><input type="range" id="dc-surface" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
-<div class="pc" data-color="overlay"><span class="dot" style="background:var(--overlay)"></span><span class="n">overlay</span><input type="color" aria-label="overlay: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="overlay: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More for overlay">⋯</summary><div class="mx"><label for="hex-overlay">hex</label><input type="text" id="hex-overlay" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-overlay">more or less color</label><input type="range" id="dc-overlay" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
-<div class="pc" data-color="inactive"><span class="dot" style="background:var(--inactive)"></span><span class="n">inactive</span><input type="color" aria-label="inactive: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="inactive: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More for inactive">⋯</summary><div class="mx"><label for="hex-inactive">hex</label><input type="text" id="hex-inactive" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-inactive">more or less color</label><input type="range" id="dc-inactive" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
-<div class="pc" data-color="dim_text"><span class="dot" style="background:var(--dim_text)"></span><span class="n">dim_text</span><input type="color" aria-label="dim_text: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="dim_text: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More for dim_text">⋯</summary><div class="mx"><label for="hex-dim_text">hex</label><input type="text" id="hex-dim_text" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-dim_text">more or less color</label><input type="range" id="dc-dim_text" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
-<div class="pc" data-color="muted"><span class="dot" style="background:var(--muted)"></span><span class="n">muted</span><input type="color" aria-label="muted: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="muted: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More for muted">⋯</summary><div class="mx"><label for="hex-muted">hex</label><input type="text" id="hex-muted" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-muted">more or less color</label><input type="range" id="dc-muted" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
-<div class="pc" data-color="subtle"><span class="dot" style="background:var(--subtle)"></span><span class="n">subtle</span><input type="color" aria-label="subtle: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="subtle: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More for subtle">⋯</summary><div class="mx"><label for="hex-subtle">hex</label><input type="text" id="hex-subtle" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-subtle">more or less color</label><input type="range" id="dc-subtle" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
-<div class="pc" data-color="text"><span class="dot" style="background:var(--text)"></span><span class="n">text</span><input type="color" aria-label="text: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="text: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More for text">⋯</summary><div class="mx"><label for="hex-text">hex</label><input type="text" id="hex-text" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-text">more or less color</label><input type="range" id="dc-text" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
-<div class="pc" data-color="text_bright"><span class="dot" style="background:var(--text_bright)"></span><span class="n">text_bright</span><input type="color" aria-label="text_bright: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="text_bright: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More for text_bright">⋯</summary><div class="mx"><label for="hex-text_bright">hex</label><input type="text" id="hex-text_bright" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-text_bright">more or less color</label><input type="range" id="dc-text_bright" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
-<div class="pc" data-color="red"><span class="dot" style="background:var(--red)"></span><span class="n">red</span><input type="color" aria-label="red: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="red: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More for red">⋯</summary><div class="mx"><label for="hex-red">hex</label><input type="text" id="hex-red" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-red">more or less color</label><input type="range" id="dc-red" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
-<div class="pc" data-color="orange"><span class="dot" style="background:var(--orange)"></span><span class="n">orange</span><input type="color" aria-label="orange: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="orange: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More for orange">⋯</summary><div class="mx"><label for="hex-orange">hex</label><input type="text" id="hex-orange" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-orange">more or less color</label><input type="range" id="dc-orange" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
-<div class="pc" data-color="yellow"><span class="dot" style="background:var(--yellow)"></span><span class="n">yellow</span><input type="color" aria-label="yellow: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="yellow: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More for yellow">⋯</summary><div class="mx"><label for="hex-yellow">hex</label><input type="text" id="hex-yellow" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-yellow">more or less color</label><input type="range" id="dc-yellow" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
-<div class="pc" data-color="green"><span class="dot" style="background:var(--green)"></span><span class="n">green</span><input type="color" aria-label="green: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="green: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More for green">⋯</summary><div class="mx"><label for="hex-green">hex</label><input type="text" id="hex-green" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-green">more or less color</label><input type="range" id="dc-green" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
-<div class="pc" data-color="cyan"><span class="dot" style="background:var(--cyan)"></span><span class="n">cyan</span><input type="color" aria-label="cyan: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="cyan: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More for cyan">⋯</summary><div class="mx"><label for="hex-cyan">hex</label><input type="text" id="hex-cyan" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-cyan">more or less color</label><input type="range" id="dc-cyan" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
-<div class="pc" data-color="blue"><span class="dot" style="background:var(--blue)"></span><span class="n">blue</span><input type="color" aria-label="blue: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="blue: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More for blue">⋯</summary><div class="mx"><label for="hex-blue">hex</label><input type="text" id="hex-blue" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-blue">more or less color</label><input type="range" id="dc-blue" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
-<div class="pc" data-color="purple"><span class="dot" style="background:var(--purple)"></span><span class="n">purple</span><input type="color" aria-label="purple: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="purple: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More for purple">⋯</summary><div class="mx"><label for="hex-purple">hex</label><input type="text" id="hex-purple" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-purple">more or less color</label><input type="range" id="dc-purple" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
+<div class="pc" data-color="bg_dim"><span class="dot" style="background:var(--bg_dim)"></span><span class="n">bg_dim</span><input type="color" aria-label="bg_dim: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="bg_dim: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More options for bg_dim">More</summary><div class="mx"><label for="hex-bg_dim">hex</label><input type="text" id="hex-bg_dim" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-bg_dim">more or less color</label><input type="range" id="dc-bg_dim" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
+<div class="pc" data-color="bg"><span class="dot" style="background:var(--bg)"></span><span class="n">bg</span><input type="color" aria-label="bg: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="bg: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More options for bg">More</summary><div class="mx"><label for="hex-bg">hex</label><input type="text" id="hex-bg" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-bg">more or less color</label><input type="range" id="dc-bg" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
+<div class="pc" data-color="surface"><span class="dot" style="background:var(--surface)"></span><span class="n">surface</span><input type="color" aria-label="surface: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="surface: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More options for surface">More</summary><div class="mx"><label for="hex-surface">hex</label><input type="text" id="hex-surface" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-surface">more or less color</label><input type="range" id="dc-surface" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
+<div class="pc" data-color="overlay"><span class="dot" style="background:var(--overlay)"></span><span class="n">overlay</span><input type="color" aria-label="overlay: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="overlay: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More options for overlay">More</summary><div class="mx"><label for="hex-overlay">hex</label><input type="text" id="hex-overlay" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-overlay">more or less color</label><input type="range" id="dc-overlay" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
+<div class="pc" data-color="inactive"><span class="dot" style="background:var(--inactive)"></span><span class="n">inactive</span><input type="color" aria-label="inactive: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="inactive: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More options for inactive">More</summary><div class="mx"><label for="hex-inactive">hex</label><input type="text" id="hex-inactive" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-inactive">more or less color</label><input type="range" id="dc-inactive" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
+<div class="pc" data-color="dim_text"><span class="dot" style="background:var(--dim_text)"></span><span class="n">dim_text</span><input type="color" aria-label="dim_text: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="dim_text: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More options for dim_text">More</summary><div class="mx"><label for="hex-dim_text">hex</label><input type="text" id="hex-dim_text" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-dim_text">more or less color</label><input type="range" id="dc-dim_text" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
+<div class="pc" data-color="muted"><span class="dot" style="background:var(--muted)"></span><span class="n">muted</span><input type="color" aria-label="muted: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="muted: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More options for muted">More</summary><div class="mx"><label for="hex-muted">hex</label><input type="text" id="hex-muted" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-muted">more or less color</label><input type="range" id="dc-muted" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
+<div class="pc" data-color="subtle"><span class="dot" style="background:var(--subtle)"></span><span class="n">subtle</span><input type="color" aria-label="subtle: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="subtle: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More options for subtle">More</summary><div class="mx"><label for="hex-subtle">hex</label><input type="text" id="hex-subtle" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-subtle">more or less color</label><input type="range" id="dc-subtle" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
+<div class="pc" data-color="text"><span class="dot" style="background:var(--text)"></span><span class="n">text</span><input type="color" aria-label="text: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="text: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More options for text">More</summary><div class="mx"><label for="hex-text">hex</label><input type="text" id="hex-text" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-text">more or less color</label><input type="range" id="dc-text" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
+<div class="pc" data-color="text_bright"><span class="dot" style="background:var(--text_bright)"></span><span class="n">text_bright</span><input type="color" aria-label="text_bright: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="text_bright: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More options for text_bright">More</summary><div class="mx"><label for="hex-text_bright">hex</label><input type="text" id="hex-text_bright" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-text_bright">more or less color</label><input type="range" id="dc-text_bright" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
+<div class="pc" data-color="red"><span class="dot" style="background:var(--red)"></span><span class="n">red</span><input type="color" aria-label="red: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="red: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More options for red">More</summary><div class="mx"><label for="hex-red">hex</label><input type="text" id="hex-red" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-red">more or less color</label><input type="range" id="dc-red" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
+<div class="pc" data-color="orange"><span class="dot" style="background:var(--orange)"></span><span class="n">orange</span><input type="color" aria-label="orange: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="orange: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More options for orange">More</summary><div class="mx"><label for="hex-orange">hex</label><input type="text" id="hex-orange" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-orange">more or less color</label><input type="range" id="dc-orange" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
+<div class="pc" data-color="yellow"><span class="dot" style="background:var(--yellow)"></span><span class="n">yellow</span><input type="color" aria-label="yellow: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="yellow: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More options for yellow">More</summary><div class="mx"><label for="hex-yellow">hex</label><input type="text" id="hex-yellow" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-yellow">more or less color</label><input type="range" id="dc-yellow" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
+<div class="pc" data-color="green"><span class="dot" style="background:var(--green)"></span><span class="n">green</span><input type="color" aria-label="green: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="green: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More options for green">More</summary><div class="mx"><label for="hex-green">hex</label><input type="text" id="hex-green" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-green">more or less color</label><input type="range" id="dc-green" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
+<div class="pc" data-color="cyan"><span class="dot" style="background:var(--cyan)"></span><span class="n">cyan</span><input type="color" aria-label="cyan: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="cyan: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More options for cyan">More</summary><div class="mx"><label for="hex-cyan">hex</label><input type="text" id="hex-cyan" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-cyan">more or less color</label><input type="range" id="dc-cyan" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
+<div class="pc" data-color="blue"><span class="dot" style="background:var(--blue)"></span><span class="n">blue</span><input type="color" aria-label="blue: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="blue: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More options for blue">More</summary><div class="mx"><label for="hex-blue">hex</label><input type="text" id="hex-blue" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-blue">more or less color</label><input type="range" id="dc-blue" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
+<div class="pc" data-color="purple"><span class="dot" style="background:var(--purple)"></span><span class="n">purple</span><input type="color" aria-label="purple: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="purple: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More options for purple">More</summary><div class="mx"><label for="hex-purple">hex</label><input type="text" id="hex-purple" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-purple">more or less color</label><input type="range" id="dc-purple" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
 <div class="pm-list"></div>
 </details>
 <details class="sec"><summary>Code coloring <span data-count="syntax"></span></summary>
@@ -439,6 +448,7 @@ body.play .was { margin-right: 6px; text-decoration: line-through; color: var(--
 <div class="pfoot"><p id="play-count"></p><button type="button" id="play-undo" disabled>Undo</button><button type="button" id="play-copy">Copy as text</button><button type="button" id="play-reset">Reset all</button><p id="play-status" aria-live="polite"></p></div>
 </aside>
 
+<main>
 <section id="colors">
   <h2>Colors</h2>
   <p>Under each description, the small names are roles, grouped by family: <code>syntax</code> is code coloring, <code>ui</code> is the interface, <code>diag</code> is problems and changes, <code>term</code> is the terminal, <code>ansi</code> is the terminal&#x27;s 16 colors. Contrast is the WCAG ratio of the color against the background (<code>bg</code>); 4.5 is the floor for text; lower floors are shown where the style guide sets them.</p>
@@ -514,7 +524,7 @@ body.play .was { margin-right: 6px; text-decoration: line-through; color: var(--
 <div class="notes pane">
 <div class="pane-h">notes.md · preview</div>
 <div class="in">
-<h4 class="syn-heading">Open invoices</h4>
+<h3 class="syn-heading">Open invoices</h3>
 <p>The total includes tax. See the <a class="syn-link" href="#demo">rate table</a> before changing <code class="syn-code">TAX_RATE</code>.</p>
 <ul><li>Paid invoices are skipped</li><li>Totals are in cents</li></ul>
 <blockquote>Secondary text sits one step back from the main text.</blockquote>
@@ -603,6 +613,7 @@ body.play .was { margin-right: 6px; text-decoration: line-through; color: var(--
     </div>
   </div>
 </section>
+</main>
 
 <footer>
   <p>Umber Calm · MIT license · <a href="https://github.com/ChristianOrrala/umber-calm">https://github.com/ChristianOrrala/umber-calm</a></p>
@@ -1424,6 +1435,8 @@ body.play .was { margin-right: 6px; text-decoration: line-through; color: var(--
   }
 
   // 4. Show the panel, then paint the state.
+  // Beside the page there is room for the colors; on a narrow screen they would fill it before the first table.
+  if (matchMedia("(max-width: 1099px)").matches) panel.querySelector("details.sec").open = false;
   panel.hidden = false;
   doc.body.classList.add("play");
   apply();

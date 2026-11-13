@@ -164,7 +164,7 @@ def _color_row(name: str) -> str:
             f'<span class="n">{n}</span><input type="color" aria-label="{n}: pick a color">'
             f'<input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="{n}: lighter or darker">'
             f'<span class="v" data-v="dl">0</span>'
-            f'<details class="more"><summary aria-label="More for {n}">⋯</summary><div class="mx">'
+            f'<details class="more"><summary aria-label="More options for {n}">More</summary><div class="mx">'
             f'<label for="hex-{n}">hex</label><input type="text" id="hex-{n}" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off">'
             f'<button type="button" data-k="reset">Reset</button>'
             f'<label for="dc-{n}">more or less color</label><input type="range" id="dc-{n}" data-k="dc" min="-50" max="50" value="0">'
@@ -183,8 +183,9 @@ def _role_row(pal: Palette, contract: str, role: str, base: str) -> str:
 def panel(pal: Palette) -> str:
     """The edit panel, hidden until the script shows it: with scripts off the page stays the reference it is."""
     views = "".join(f'<option value="{v}">{label}</option>' for v, label in _VIEWS)
-    out = ['<aside class="panel" id="play" hidden>\n<h2>Edit</h2>\n'
-           '<p class="lead">Try changes here. The base palette stays as it is.</p>\n'
+    out = ['<aside class="panel" id="play" aria-labelledby="play-title" hidden>\n<h2 id="play-title">Edit</h2>\n'
+           '<p class="lead">Try changes here. The base palette stays as it is. '
+           '<a class="jump" href="#demo">See them in the demo</a></p>\n'
            '<div class="pv"><button type="button" id="play-base" aria-pressed="false">Show base</button>'
            f'<label for="play-view">View as</label><select id="play-view">{views}</select></div>\n'
            '<details class="sec" open><summary>Colors <span data-count="colors"></span></summary>\n']
@@ -230,17 +231,19 @@ body.play .page { max-width: 1640px; }
 body.play .panel { display: block; margin-top: 32px; max-height: 80vh; overflow-y: auto; background: var(--ui-surface); border: 1px solid var(--ui-border_strong); border-radius: 8px; font-size: .8125rem; }
 @media (min-width: 1100px) {
   body.play .page { display: grid; grid-template-columns: minmax(0, 1fr) 372px; column-gap: 40px; align-items: start; }
-  body.play .page > header, body.play .page > section, body.play .page > footer { grid-column: 1; }
-  body.play .panel { grid-column: 2; grid-row: 1 / span 5; position: sticky; top: 16px; margin-top: 0; max-height: calc(100vh - 80px); }
+  body.play .page > header, body.play .page > main, body.play .page > footer { grid-column: 1; }
+  body.play .panel { grid-column: 2; grid-row: 1 / span 3; position: sticky; top: 16px; margin-top: 0; max-height: calc(100vh - 80px); }
 }
 body.play .panel h2 { font-size: .9375rem; margin: 0; padding: 12px 14px 0; }
 body.play .panel .lead { margin: 2px 14px 10px; color: var(--ui-text_secondary); }
+body.play .jump { display: inline-block; padding: 4px 0; }
+@media (min-width: 1100px) { body.play .jump { display: none; } }
 body.play .panel summary { cursor: pointer; }
 body.play .panel button, body.play .panel select, body.play .panel input[type=text] { background: var(--ui-chrome); color: var(--ui-text); border: 1px solid var(--ui-border_strong); border-radius: 4px; padding: 2px 8px; font: inherit; }
 body.play .panel button { cursor: pointer; }
 body.play .panel button[aria-pressed=true] { border-color: var(--ui-text_secondary); color: var(--page-emphasis); }
-body.play .panel input[type=range] { width: 100%; margin: 0; accent-color: var(--ui-text_secondary); }
-body.play .panel input[type=color] { width: 28px; height: 20px; padding: 0; border: 1px solid var(--ui-border); border-radius: 4px; background: none; }
+body.play .panel input[type=range] { width: 100%; height: 24px; margin: 0; accent-color: var(--ui-text_secondary); }
+body.play .panel input[type=color] { width: 32px; height: 24px; padding: 0; border: 1px solid var(--ui-border); border-radius: 4px; background: none; }
 body.play .panel input.error { border-color: var(--diag-error); }
 body.play .panel .dot { display: block; width: 16px; height: 16px; border-radius: 3px; border: 1px solid var(--ui-border_strong); }
 body.play .panel .n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -251,8 +254,8 @@ body.play .sec { border-top: 1px solid var(--ui-border_strong); }
 body.play .sec > summary { padding: 8px 14px; color: var(--ui-text_secondary); font-weight: 600; }
 body.play .sec > summary span { float: right; font-weight: 400; font-family: var(--mono); font-size: .75rem; }
 body.play .sec[open] { padding-bottom: 8px; }
-body.play .pc { display: grid; grid-template-columns: 16px 84px 28px minmax(0, 1fr) 34px 22px; gap: 2px 8px; align-items: center; padding: 3px 14px; font-family: var(--mono); font-size: .75rem; }
-body.play .pc .more > summary { list-style: none; text-align: center; color: var(--ui-text_secondary); }
+body.play .pc { display: grid; grid-template-columns: 16px 84px 32px minmax(0, 1fr) 30px 44px; gap: 2px 8px; align-items: center; padding: 3px 14px; font-family: var(--mono); font-size: .75rem; }
+body.play .pc .more > summary { list-style: none; text-align: center; color: var(--ui-text_secondary); padding: 3px 0; }
 body.play .pc .more > summary::-webkit-details-marker { display: none; }
 body.play .pc .more[open] { grid-column: 1 / -1; }
 body.play .pc .more[open] > summary { text-align: right; }
@@ -277,7 +280,7 @@ body.play .pfoot p:empty { display: none; }
 body.play .pfoot button { margin: 0 6px 0 0; background: var(--fixed-bg); color: var(--fixed-text); border: 1px solid var(--fixed-border); border-radius: 4px; padding: 3px 10px; font: inherit; cursor: pointer; }
 body.play .pfoot button:disabled { border-style: dashed; cursor: default; }
 body.play .pfoot :focus-visible { outline: 1px solid var(--fixed-text); outline-offset: 2px; }
-body.play .was { margin-right: 6px; text-decoration: line-through; color: var(--ui-text_dim); }
+body.play .was { margin-right: 6px; text-decoration: line-through; color: var(--ui-text_secondary); }
 """
 
 

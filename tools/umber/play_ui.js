@@ -337,6 +337,8 @@
   }
 
   // 4. Show the panel, then paint the state.
+  // Beside the page there is room for the colors; on a narrow screen they would fill it before the first table.
+  if (matchMedia("(max-width: 1099px)").matches) panel.querySelector("details.sec").open = false;
   panel.hidden = false;
   doc.body.classList.add("play");
   apply();

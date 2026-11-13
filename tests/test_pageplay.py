@@ -192,9 +192,20 @@ class DataTest(unittest.TestCase):
 
 class PanelTest(unittest.TestCase):
     def test_the_panel_is_hidden_until_the_script_runs(self):
-        self.assertIn('<aside class="panel" id="play" hidden>', PAGE)
+        self.assertIn('<aside class="panel" id="play" aria-labelledby="play-title" hidden>', PAGE)
+        self.assertIn('<h2 id="play-title">Edit</h2>', PAGE)
         self.assertNotIn('class="play"', PAGE.split("<script", 1)[0])
         self.assertRegex(STYLE, r"body\.play \.page\s*\{[^}]*grid-template-columns")
+
+    def test_the_panel_has_the_words_a_phone_needs(self):
+        self.assertIn('<a class="jump" href="#demo">See them in the demo</a>', PAGE)   # the effect is far below the panel
+        self.assertRegex(STYLE, r"min-width: 1100px\) \{ body\.play \.jump \{ display: none; \}")
+        self.assertIn("matchMedia(\"(max-width: 1099px)\")", PAGE)                      # colors folded on a narrow screen
+        self.assertIn(">More</summary>", PAGE)
+
+    def test_controls_are_at_least_24_px_tall(self):
+        for rule in ("input[type=range] { width: 100%; height: 24px", "input[type=color] { width: 32px; height: 24px"):
+            self.assertIn(rule, STYLE)
 
     def test_every_color_role_and_tint_has_a_control(self):
         for name in P.colors:

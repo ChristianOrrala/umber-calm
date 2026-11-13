@@ -203,18 +203,18 @@ code { font-family: var(--mono); font-size: .875em; }
 .page { max-width: 1180px; margin: 0 auto; padding: 56px 24px 96px; }
 header h1 { font-size: 2rem; line-height: 1.15; letter-spacing: -.02em; margin: 0; color: var(--page-emphasis); font-weight: 600; }
 header p { margin: 8px 0 0; color: var(--ui-text_secondary); max-width: 62ch; }
-header .meta { margin-top: 12px; font-family: var(--mono); font-size: .8125rem; color: var(--ui-text_dim); }
+header .meta { margin-top: 12px; font-family: var(--mono); font-size: .8125rem; color: var(--ui-text_secondary); }
 nav { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: .9375rem; }
-nav a { color: var(--ui-text_secondary); text-decoration: none; }
+nav a { color: var(--ui-text_secondary); text-decoration: none; display: inline-block; padding: 4px 0; }
 nav a:hover { color: var(--ui-text); text-decoration: underline; }
 section { margin-top: 72px; }
 h2 { font-size: 1.25rem; margin: 0 0 4px; color: var(--page-emphasis); font-weight: 600; }
 h2 + p { margin: 0 0 24px; color: var(--ui-text_secondary); max-width: 68ch; }
 h3 { font-size: .8125rem; font-weight: 600; color: var(--ui-text_secondary); margin: 28px 0 8px; }
-footer { margin-top: 72px; color: var(--ui-text_dim); font-size: .875rem; }
+footer { margin-top: 72px; color: var(--ui-text_secondary); font-size: .875rem; }
 
 .colors { width: 100%; border-collapse: collapse; }
-.colors th { text-align: left; font-weight: 400; font-size: .75rem; color: var(--ui-text_dim); padding: 0 16px 6px 0; }
+.colors th { text-align: left; font-weight: 400; font-size: .75rem; color: var(--ui-text_secondary); padding: 0 16px 6px 0; }
 .colors td { padding: 9px 16px 9px 0; border-bottom: 1px solid var(--ui-border_strong); vertical-align: middle; }
 .colors .grp th { padding: 26px 0 2px; font-size: .8125rem; font-weight: 600; color: var(--ui-text_secondary); }
 .colors .grp + tr td { border-top: 0; }
@@ -225,8 +225,8 @@ footer { margin-top: 72px; color: var(--ui-text_dim); font-size: .875rem; }
 .seen-main { display: block; }
 .roles { display: block; font-family: var(--mono); font-size: .75rem; color: var(--ui-text_secondary); line-height: 1.45; margin-top: 2px; }
 .cr { font-family: var(--mono); font-size: .8125rem; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
-.cr .floor { display: block; font-size: .75rem; color: var(--ui-text_dim); }
-.cr.none { color: var(--ui-text_dim); }
+.cr .floor { display: block; font-size: .75rem; color: var(--ui-text_secondary); }
+.cr.none { color: var(--ui-text_secondary); }
 
 .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; }
 .two h3:first-child { margin-top: 0; }
@@ -250,6 +250,9 @@ _PHONE_CSS = """
   .colors td { display: block; padding: 0; border: 0; }
   .colors .purpose, .colors .seen, .colors .cr { grid-column: 1 / -1; text-align: left; }
   .colors .cr .floor { display: inline; margin-left: 8px; }
+  .colors .cr.none { display: none; }
+  .colors .purpose { color: var(--page-emphasis); }
+  .colors .seen-main { color: var(--ui-text_secondary); font-size: .9375rem; }
   .swc { width: auto; }
   .two { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .ansi-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -265,7 +268,7 @@ _DEMO_CSS = """
 .tab .dot { color: var(--diag-info); margin-left: 8px; }
 .body { display: grid; grid-template-columns: 170px minmax(0, 2.1fr) minmax(0, 1fr); }
 .side { background: var(--ui-surface); border-right: 1px solid var(--ui-border_strong); padding: 10px 0; }
-.side .ttl { padding: 0 12px 6px; color: var(--ui-text_dim); font-size: 11px; }
+.side .ttl { padding: 0 12px 6px; color: var(--ui-text_secondary); font-size: 11px; }
 .row { padding: 1px 12px; display: flex; justify-content: space-between; color: var(--ui-text); white-space: nowrap; }
 .row.ind { margin-left: 17px; padding-left: 9px; border-left: 1px solid var(--ui-border); }
 .row.sel { background: var(--ui-selection_bg); color: var(--ui-selection_fg); }
@@ -302,10 +305,11 @@ _DEMO_CSS = """
 .pop div { padding: 0 10px; display: flex; justify-content: space-between; }
 .pop .on { background: var(--ui-selection_bg); }
 .pop small { color: var(--ui-text_secondary); font-size: 11px; }
+.pop .on small { color: var(--ui-selection_fg); }
 
 .notes { border-left: 1px solid var(--ui-border_strong); font-family: var(--sans); font-size: 13.5px; line-height: 1.55; }
 .notes .in { padding: 12px 16px 14px; }
-.notes h4 { margin: 0 0 6px; font-size: 15px; }
+.notes h3 { margin: 0 0 6px; font-size: 15px; font-weight: 600; }
 .notes p { margin: 0 0 8px; }
 .notes ul { margin: 0 0 8px; padding-left: 18px; }
 .notes li::marker { color: var(--syntax-operator); }
@@ -354,12 +358,15 @@ _DEMO_CSS = """
 _DEMO_PHONE_CSS = """
 @container demo (max-width: 1060px) {
   .body, .low { grid-template-columns: minmax(0, 1fr); }
-  .side { border-right: 0; border-bottom: 1px solid var(--ui-border_strong); }
+  .side { border-right: 0; border-bottom: 1px solid var(--ui-border_strong); columns: 2; column-gap: 0; }
+  .side .ttl { column-span: all; }
+  .side .row { break-inside: avoid; }
   .notes { border-left: 0; border-top: 1px solid var(--ui-border_strong); }
   .diff { border-right: 0; border-bottom: 1px solid var(--ui-border_strong); }
 }
 @container demo (max-width: 640px) {
   .pop { display: none; }
+  .side { columns: 1; }
 }
 """
 
@@ -396,6 +403,7 @@ ${css}</style>
 </header>
 
 ${panel}
+<main>
 <section id="colors">
   <h2>Colors</h2>
   <p>${note}</p>
@@ -422,6 +430,7 @@ ${states}      </div>
     </div>
   </div>
 </section>
+</main>
 
 <footer>
   <p>${title} \u00b7 ${license} license \u00b7 <a href="${homepage}">${homepage}</a></p>
@@ -514,7 +523,7 @@ def _side() -> str:
 def _notes() -> str:
     return (
         '<div class="notes pane">\n<div class="pane-h">notes.md \u00b7 preview</div>\n<div class="in">\n'
-        '<h4 class="syn-heading">Open invoices</h4>\n'
+        '<h3 class="syn-heading">Open invoices</h3>\n'
         '<p>The total includes tax. See the <a class="syn-link" href="#demo">rate table</a> before changing '
         '<code class="syn-code">TAX_RATE</code>.</p>\n'
         '<ul><li>Paid invoices are skipped</li><li>Totals are in cents</li></ul>\n'
