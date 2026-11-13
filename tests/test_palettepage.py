@@ -109,6 +109,22 @@ class PageTest(unittest.TestCase):
         self.assertIn("Where you see it", PAGE)
         self.assertIn(">3.45<", PAGE)
 
+    def test_hex_is_printed_only_in_the_variables_and_the_hex_column(self):
+        body = PAGE.replace(ROOT, "")
+        body = re.sub(r'<td class="hex">#[0-9A-F]{6}</td>', "", body)
+        self.assertEqual(re.findall(r"#[0-9A-Fa-f]{6}\b", body), [])
+
+    def test_not_text_is_only_for_inactive(self):
+        rows = dict(re.findall(r'<td class="name">(\w+)</td>(.*?)</tr>', PAGE, re.S))
+        for name, row in rows.items():
+            self.assertEqual("not text" in row, name == "inactive", name)
+        self.assertNotIn("floor", rows["text_bright"])
+        self.assertIn(">13.", rows["text_bright"])
+
+    def test_the_demo_intro_does_not_claim_amber_is_only_in_the_editor(self):
+        self.assertIn("The editor has the focus, so amber marks only where you are.", PAGE)
+        self.assertNotIn("only place amber", PAGE)
+
     def test_states_show_their_measured_numbers(self):
         for s in palettepage.states(P):
             self.assertIn(html.escape(s.label), PAGE)

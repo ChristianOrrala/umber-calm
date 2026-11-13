@@ -414,8 +414,8 @@ ${states}      </div>
 
 
 _DEMO_INTRO = ("No real app, only the roles: an editor with a selection, search matches and four kinds of diagnostics, "
-               "a file list, notes, a conversation, a diff and a terminal. The editor has the focus, so it is the only "
-               "place amber appears.")
+               "a file list, notes, a conversation, a diff and a terminal. The editor has the focus, so amber marks only "
+               "where you are.")
 
 # Short names for the classes the samples use; a (class, text) pair in a line becomes a span, a plain string stays text.
 KW, OP, TY, FN, ST, CO, VA = (f"syn-{r}" for r in ("keyword", "operator", "type", "function", "string", "constant", "variable"))
@@ -561,8 +561,9 @@ def _contrast_cell(pal: Palette, name: str) -> str:
     ratio, floor = contrast_on_bg(pal, name)
     if not ratio:
         return '<td class="cr none">\u2013</td>'
-    note = f"floor {floor}" if floor else "not text"
-    return f'<td class="cr"><span class="ratio">{ratio}</span><span class="floor">{note}</span></td>'
+    note = f"floor {floor}" if floor else "not text" if name == "inactive" else ""
+    extra = f'<span class="floor">{note}</span>' if note else ""
+    return f'<td class="cr"><span class="ratio">{ratio}</span>{extra}</td>'
 
 
 def _color_rows(pal: Palette) -> str:
@@ -587,8 +588,7 @@ def _ansi(pal: Palette) -> str:
         for slot in ANSI_SLOTS:
             if slot.startswith("bright_") == bool(prefix):
                 label = slot.removeprefix("bright_")
-                out.append(f'        <div class="cell"><span class="chip" style="background:var(--ansi-{slot})" '
-                           f'title="{pal.ansi[slot]}"></span><span class="lbl">{label}</span></div>\n')
+                out.append(f'        <div class="cell"><span class="chip" style="background:var(--ansi-{slot})"></span><span class="lbl">{label}</span></div>\n')
         out.append("      </div>\n")
     return "".join(out)
 

@@ -308,7 +308,7 @@ footer { margin-top: 72px; color: var(--ui-text_dim); font-size: .875rem; }
     <tr><td class="swc"><span class="sw" style="background:var(--muted)"></span></td><td class="name">muted</td><td class="hex">#988F7F</td><td class="purpose">Comments, secondary text</td><td class="seen"><span class="seen-main">Comments, line numbers and other secondary text</span><span class="roles">syntax.comment · ui.text_secondary · ui.line_number</span></td><td class="cr"><span class="ratio">5.2</span><span class="floor">floor 4.5</span></td></tr>
     <tr><td class="swc"><span class="sw" style="background:var(--subtle)"></span></td><td class="name">subtle</td><td class="hex">#C2A98C</td><td class="purpose">Operators, punctuation</td><td class="seen"><span class="seen-main">Operators and punctuation in code</span><span class="roles">syntax.operator</span></td><td class="cr"><span class="ratio">7.3</span><span class="floor">floor 4.5</span></td></tr>
     <tr><td class="swc"><span class="sw" style="background:var(--text)"></span></td><td class="name">text</td><td class="hex">#D6C9B6</td><td class="purpose">Main foreground</td><td class="seen"><span class="seen-main">Ordinary text and variable names</span><span class="roles">syntax.variable · ui.selection_fg · ui.text · ui.line_number_active · term.foreground · term.selection_fg · ansi.white</span></td><td class="cr"><span class="ratio">10.1</span><span class="floor">floor 4.5</span></td></tr>
-    <tr><td class="swc"><span class="sw" style="background:var(--text_bright)"></span></td><td class="name">text_bright</td><td class="hex">#EDE3D2</td><td class="purpose">Emphasis only</td><td class="seen"><span class="seen-main">Bold emphasis and the brightest white in the terminal</span><span class="roles">ansi.bright_white</span></td><td class="cr"><span class="ratio">13.0</span><span class="floor">not text</span></td></tr>
+    <tr><td class="swc"><span class="sw" style="background:var(--text_bright)"></span></td><td class="name">text_bright</td><td class="hex">#EDE3D2</td><td class="purpose">Emphasis only</td><td class="seen"><span class="seen-main">Bold emphasis and the brightest white in the terminal</span><span class="roles">ansi.bright_white</span></td><td class="cr"><span class="ratio">13.0</span></td></tr>
     <tr class="grp"><th colspan="6" scope="colgroup">Accents</th></tr>
     <tr><td class="swc"><span class="sw" style="background:var(--red)"></span></td><td class="name">red</td><td class="hex">#E08374</td><td class="purpose">Errors, deletions</td><td class="seen"><span class="seen-main">Error messages, deleted lines and failed tests</span><span class="roles">diag.error · diag.diff_delete · ansi.red</span></td><td class="cr"><span class="ratio">6.0</span><span class="floor">floor 4.5</span></td></tr>
     <tr><td class="swc"><span class="sw" style="background:var(--orange)"></span></td><td class="name">orange</td><td class="hex">#EDA97C</td><td class="purpose">Focus</td><td class="seen"><span class="seen-main">Where you are: the cursor, the active tab and the focused pane</span><span class="roles">ui.focus · term.cursor</span></td><td class="cr"><span class="ratio">8.3</span><span class="floor">floor 3.0</span></td></tr>
@@ -323,7 +323,7 @@ footer { margin-top: 72px; color: var(--ui-text_dim); font-size: .875rem; }
 
 <section id="demo">
   <h2>Demo</h2>
-  <p>No real app, only the roles: an editor with a selection, search matches and four kinds of diagnostics, a file list, notes, a conversation, a diff and a terminal. The editor has the focus, so it is the only place amber appears.</p>
+  <p>No real app, only the roles: an editor with a selection, search matches and four kinds of diagnostics, a file list, notes, a conversation, a diff and a terminal. The editor has the focus, so amber marks only where you are.</p>
 
   <div class="win">
 <div class="tabs"><div class="tab on">invoice.tsx<span class="dot">●</span></div><div class="tab">notes.md</div><div class="tab">palette.toml</div></div>
@@ -411,25 +411,25 @@ footer { margin-top: 72px; color: var(--ui-text_dim); font-size: .875rem; }
     <div>
       <h3>Terminal colors, normal</h3>
       <div class="ansi-row">
-        <div class="cell"><span class="chip" style="background:var(--ansi-black)" title="#2A2826"></span><span class="lbl">black</span></div>
-        <div class="cell"><span class="chip" style="background:var(--ansi-red)" title="#E08374"></span><span class="lbl">red</span></div>
-        <div class="cell"><span class="chip" style="background:var(--ansi-green)" title="#A7B56E"></span><span class="lbl">green</span></div>
-        <div class="cell"><span class="chip" style="background:var(--ansi-yellow)" title="#DCC07D"></span><span class="lbl">yellow</span></div>
-        <div class="cell"><span class="chip" style="background:var(--ansi-blue)" title="#88B0B4"></span><span class="lbl">blue</span></div>
-        <div class="cell"><span class="chip" style="background:var(--ansi-magenta)" title="#C9A0C0"></span><span class="lbl">magenta</span></div>
-        <div class="cell"><span class="chip" style="background:var(--ansi-cyan)" title="#88C0AE"></span><span class="lbl">cyan</span></div>
-        <div class="cell"><span class="chip" style="background:var(--ansi-white)" title="#D6C9B6"></span><span class="lbl">white</span></div>
+        <div class="cell"><span class="chip" style="background:var(--ansi-black)"></span><span class="lbl">black</span></div>
+        <div class="cell"><span class="chip" style="background:var(--ansi-red)"></span><span class="lbl">red</span></div>
+        <div class="cell"><span class="chip" style="background:var(--ansi-green)"></span><span class="lbl">green</span></div>
+        <div class="cell"><span class="chip" style="background:var(--ansi-yellow)"></span><span class="lbl">yellow</span></div>
+        <div class="cell"><span class="chip" style="background:var(--ansi-blue)"></span><span class="lbl">blue</span></div>
+        <div class="cell"><span class="chip" style="background:var(--ansi-magenta)"></span><span class="lbl">magenta</span></div>
+        <div class="cell"><span class="chip" style="background:var(--ansi-cyan)"></span><span class="lbl">cyan</span></div>
+        <div class="cell"><span class="chip" style="background:var(--ansi-white)"></span><span class="lbl">white</span></div>
       </div>
       <h3>Terminal colors, bright</h3>
       <div class="ansi-row">
-        <div class="cell"><span class="chip" style="background:var(--ansi-bright_black)" title="#77726A"></span><span class="lbl">black</span></div>
-        <div class="cell"><span class="chip" style="background:var(--ansi-bright_red)" title="#EC9A8C"></span><span class="lbl">red</span></div>
-        <div class="cell"><span class="chip" style="background:var(--ansi-bright_green)" title="#B9C684"></span><span class="lbl">green</span></div>
-        <div class="cell"><span class="chip" style="background:var(--ansi-bright_yellow)" title="#E8CE92"></span><span class="lbl">yellow</span></div>
-        <div class="cell"><span class="chip" style="background:var(--ansi-bright_blue)" title="#9DC2C5"></span><span class="lbl">blue</span></div>
-        <div class="cell"><span class="chip" style="background:var(--ansi-bright_magenta)" title="#D7B4CF"></span><span class="lbl">magenta</span></div>
-        <div class="cell"><span class="chip" style="background:var(--ansi-bright_cyan)" title="#9CCEBC"></span><span class="lbl">cyan</span></div>
-        <div class="cell"><span class="chip" style="background:var(--ansi-bright_white)" title="#EDE3D2"></span><span class="lbl">white</span></div>
+        <div class="cell"><span class="chip" style="background:var(--ansi-bright_black)"></span><span class="lbl">black</span></div>
+        <div class="cell"><span class="chip" style="background:var(--ansi-bright_red)"></span><span class="lbl">red</span></div>
+        <div class="cell"><span class="chip" style="background:var(--ansi-bright_green)"></span><span class="lbl">green</span></div>
+        <div class="cell"><span class="chip" style="background:var(--ansi-bright_yellow)"></span><span class="lbl">yellow</span></div>
+        <div class="cell"><span class="chip" style="background:var(--ansi-bright_blue)"></span><span class="lbl">blue</span></div>
+        <div class="cell"><span class="chip" style="background:var(--ansi-bright_magenta)"></span><span class="lbl">magenta</span></div>
+        <div class="cell"><span class="chip" style="background:var(--ansi-bright_cyan)"></span><span class="lbl">cyan</span></div>
+        <div class="cell"><span class="chip" style="background:var(--ansi-bright_white)"></span><span class="lbl">white</span></div>
       </div>
     </div>
     <div>
