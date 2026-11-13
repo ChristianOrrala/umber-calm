@@ -97,8 +97,9 @@ class PageTest(unittest.TestCase):
             self.assertNotIn(f"var(--{name})", REST)
 
     def test_nothing_is_loaded(self):
-        for token in ("<script", "<link", "<iframe", "src=", "url(", "@import"):
+        for token in ("<link", "<iframe", "src=", "@import"):
             self.assertNotIn(token, PAGE)
+        self.assertEqual(re.findall(r"url\((?!#cvd-)", PAGE), [])
         self.assertIn('<meta name="color-scheme" content="dark">', PAGE)
 
     def test_colors_table(self):
@@ -127,7 +128,7 @@ class PageTest(unittest.TestCase):
         self.assertNotIn("only place amber", PAGE)
 
     def test_states_show_their_measured_numbers(self):
-        rows = re.findall(r'<div class="state">(.*?)</div>', PAGE, re.S)
+        rows = re.findall(r'<div class="state" data-state="\d+">(.*?)</div>', PAGE, re.S)
         self.assertEqual(len(rows), len(palettepage.states(P)))
         for s, row in zip(palettepage.states(P), rows):
             self.assertIn(html.escape(s.label), row)

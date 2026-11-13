@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
 <title>Umber Calm palette</title>
 <style>
 :root {
@@ -98,6 +99,9 @@
   --wash-hint: #2C322E;
   --page-emphasis: var(--text_bright);
   --chat-yours: var(--bg_dim);
+  --fixed-bg: #2A2826;
+  --fixed-text: #D6C9B6;
+  --fixed-border: #5A554E;
   --mono: "Atkinson Hyperlegible Mono", "Source Code Pro", "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
@@ -280,6 +284,57 @@ footer { margin-top: 72px; color: var(--ui-text_dim); font-size: .875rem; }
   .diff { border-right: 0; border-bottom: 1px solid var(--ui-border_strong); }
   .pop { display: none; }
 }
+
+body.play .page { max-width: 1640px; }
+body.play .panel { display: block; margin-top: 32px; max-height: 80vh; overflow-y: auto; background: var(--ui-surface); border: 1px solid var(--ui-border_strong); border-radius: 8px; font-size: .8125rem; }
+@media (min-width: 1100px) {
+  body.play .page { display: grid; grid-template-columns: minmax(0, 1fr) 372px; column-gap: 40px; align-items: start; }
+  body.play .page > header, body.play .page > section, body.play .page > footer { grid-column: 1; }
+  body.play .panel { grid-column: 2; grid-row: 1 / span 5; position: sticky; top: 16px; margin-top: 0; max-height: calc(100vh - 32px); }
+}
+body.play .panel h2 { font-size: .9375rem; margin: 0; padding: 12px 14px 0; }
+body.play .panel .lead { margin: 2px 14px 10px; color: var(--ui-text_secondary); }
+body.play .panel summary { cursor: pointer; }
+body.play .panel button, body.play .panel select, body.play .panel input[type=text] { background: var(--ui-chrome); color: var(--ui-text); border: 1px solid var(--ui-border_strong); border-radius: 4px; padding: 2px 8px; font: inherit; }
+body.play .panel button { cursor: pointer; }
+body.play .panel button[aria-pressed=true] { border-color: var(--ui-text_secondary); color: var(--page-emphasis); }
+body.play .panel input[type=range] { width: 100%; margin: 0; accent-color: var(--ui-text_secondary); }
+body.play .panel input[type=color] { width: 28px; height: 20px; padding: 0; border: 1px solid var(--ui-border); border-radius: 4px; background: none; }
+body.play .panel input.error { border-color: var(--diag-error); }
+body.play .panel .dot { display: block; width: 16px; height: 16px; border-radius: 3px; border: 1px solid var(--ui-border_strong); }
+body.play .panel .n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body.play .panel .v { text-align: right; color: var(--ui-text_secondary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+body.play .pv { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0 14px 12px; }
+body.play .pv label { margin-left: auto; color: var(--ui-text_secondary); }
+body.play .sec { border-top: 1px solid var(--ui-border_strong); }
+body.play .sec > summary { padding: 8px 14px; color: var(--ui-text_secondary); font-weight: 600; }
+body.play .sec > summary span { float: right; font-weight: 400; font-family: var(--mono); font-size: .75rem; }
+body.play .sec[open] { padding-bottom: 8px; }
+body.play .pc { display: grid; grid-template-columns: 16px 84px 28px minmax(0, 1fr) 34px 22px; gap: 2px 8px; align-items: center; padding: 3px 14px; font-family: var(--mono); font-size: .75rem; }
+body.play .pc .more > summary { list-style: none; text-align: center; color: var(--ui-text_secondary); }
+body.play .pc .more > summary::-webkit-details-marker { display: none; }
+body.play .pc .more[open] { grid-column: 1 / -1; }
+body.play .pc .more[open] > summary { text-align: right; }
+body.play .mx { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 8px; align-items: center; padding: 2px 0 6px 24px; }
+body.play .mx label { color: var(--ui-text_secondary); }
+body.play .pr { display: grid; grid-template-columns: 16px minmax(0, 1fr) 128px; gap: 2px 8px; align-items: center; padding: 3px 14px; font-family: var(--mono); font-size: .75rem; }
+body.play .pt { display: grid; grid-template-columns: 128px minmax(0, 1fr) 44px; gap: 8px; align-items: center; padding: 3px 14px; }
+body.play .pc.changed .n, body.play .pr.changed .n { color: var(--page-emphasis); }
+body.play .pc.changed .n::after, body.play .pr.changed .n::after { content: " \2022"; }
+body.play .pms, body.play .pm-list { grid-column: 1 / -1; }
+body.play .pms:empty, body.play .pm-list:empty { display: none; }
+body.play .pm-list { padding: 4px 14px 0; }
+body.play .pm { margin: 2px 0 4px; padding: 4px 8px; border-radius: 4px; font-family: var(--sans); font-size: .75rem; line-height: 1.4; }
+body.play .pm.error { background: var(--wash-error); color: var(--diag-error); }
+body.play .pm.warning { background: var(--wash-warning); color: var(--diag-warning); }
+body.play .panel pre { margin: 0 14px 6px; padding: 8px 10px; max-height: 280px; overflow: auto; background: var(--ui-bg); border: 1px solid var(--ui-border_strong); border-radius: 4px; font: .75rem/1.45 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+body.play .pfoot { position: sticky; bottom: 0; padding: 10px 14px 12px; background: var(--fixed-bg); color: var(--fixed-text); border-top: 1px solid var(--fixed-border); }
+body.play .pfoot p { margin: 0 0 8px; font-family: var(--mono); font-size: .75rem; }
+body.play .pfoot p:last-child { margin: 8px 0 0; }
+body.play .pfoot p:empty { display: none; }
+body.play .pfoot button { margin: 0 6px 0 0; background: var(--fixed-bg); color: var(--fixed-text); border: 1px solid var(--fixed-border); border-radius: 4px; padding: 3px 10px; font: inherit; cursor: pointer; }
+body.play .pfoot button:disabled { border-style: dashed; cursor: default; }
+body.play .was { margin-right: 6px; text-decoration: line-through; color: var(--ui-text_dim); }
 </style>
 </head>
 <body>
@@ -292,6 +347,94 @@ footer { margin-top: 72px; color: var(--ui-text_dim); font-size: .875rem; }
   <nav><a href="#colors">Colors</a><a href="#demo">Demo</a><a href="#terminal">Terminal and states</a></nav>
 </header>
 
+<aside class="panel" id="play" hidden>
+<h2>Edit</h2>
+<p class="lead">Try changes here. The base palette stays as it is.</p>
+<div class="pv"><button type="button" id="play-base" aria-pressed="false">Show base</button><label for="play-view">View as</label><select id="play-view"><option value="">Normal</option><option value="grayscale">Grayscale</option><option value="deuteranopia">Deuteranopia</option><option value="protanopia">Protanopia</option><option value="tritanopia">Tritanopia</option></select></div>
+<details class="sec" open><summary>Colors <span data-count="colors"></span></summary>
+<div class="pc" data-color="bg_dim"><span class="dot" style="background:var(--bg_dim)"></span><span class="n">bg_dim</span><input type="color" aria-label="bg_dim: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="bg_dim: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More for bg_dim">⋯</summary><div class="mx"><label for="hex-bg_dim">hex</label><input type="text" id="hex-bg_dim" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-bg_dim">more or less color</label><input type="range" id="dc-bg_dim" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
+<div class="pc" data-color="bg"><span class="dot" style="background:var(--bg)"></span><span class="n">bg</span><input type="color" aria-label="bg: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="bg: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More for bg">⋯</summary><div class="mx"><label for="hex-bg">hex</label><input type="text" id="hex-bg" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-bg">more or less color</label><input type="range" id="dc-bg" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
+<div class="pc" data-color="surface"><span class="dot" style="background:var(--surface)"></span><span class="n">surface</span><input type="color" aria-label="surface: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="surface: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More for surface">⋯</summary><div class="mx"><label for="hex-surface">hex</label><input type="text" id="hex-surface" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-surface">more or less color</label><input type="range" id="dc-surface" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
+<div class="pc" data-color="overlay"><span class="dot" style="background:var(--overlay)"></span><span class="n">overlay</span><input type="color" aria-label="overlay: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="overlay: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More for overlay">⋯</summary><div class="mx"><label for="hex-overlay">hex</label><input type="text" id="hex-overlay" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-overlay">more or less color</label><input type="range" id="dc-overlay" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
+<div class="pc" data-color="inactive"><span class="dot" style="background:var(--inactive)"></span><span class="n">inactive</span><input type="color" aria-label="inactive: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="inactive: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More for inactive">⋯</summary><div class="mx"><label for="hex-inactive">hex</label><input type="text" id="hex-inactive" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-inactive">more or less color</label><input type="range" id="dc-inactive" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
+<div class="pc" data-color="dim_text"><span class="dot" style="background:var(--dim_text)"></span><span class="n">dim_text</span><input type="color" aria-label="dim_text: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="dim_text: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More for dim_text">⋯</summary><div class="mx"><label for="hex-dim_text">hex</label><input type="text" id="hex-dim_text" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-dim_text">more or less color</label><input type="range" id="dc-dim_text" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
+<div class="pc" data-color="muted"><span class="dot" style="background:var(--muted)"></span><span class="n">muted</span><input type="color" aria-label="muted: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="muted: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More for muted">⋯</summary><div class="mx"><label for="hex-muted">hex</label><input type="text" id="hex-muted" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-muted">more or less color</label><input type="range" id="dc-muted" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
+<div class="pc" data-color="subtle"><span class="dot" style="background:var(--subtle)"></span><span class="n">subtle</span><input type="color" aria-label="subtle: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="subtle: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More for subtle">⋯</summary><div class="mx"><label for="hex-subtle">hex</label><input type="text" id="hex-subtle" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-subtle">more or less color</label><input type="range" id="dc-subtle" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
+<div class="pc" data-color="text"><span class="dot" style="background:var(--text)"></span><span class="n">text</span><input type="color" aria-label="text: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="text: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More for text">⋯</summary><div class="mx"><label for="hex-text">hex</label><input type="text" id="hex-text" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-text">more or less color</label><input type="range" id="dc-text" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
+<div class="pc" data-color="text_bright"><span class="dot" style="background:var(--text_bright)"></span><span class="n">text_bright</span><input type="color" aria-label="text_bright: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="text_bright: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More for text_bright">⋯</summary><div class="mx"><label for="hex-text_bright">hex</label><input type="text" id="hex-text_bright" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-text_bright">more or less color</label><input type="range" id="dc-text_bright" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
+<div class="pc" data-color="red"><span class="dot" style="background:var(--red)"></span><span class="n">red</span><input type="color" aria-label="red: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="red: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More for red">⋯</summary><div class="mx"><label for="hex-red">hex</label><input type="text" id="hex-red" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-red">more or less color</label><input type="range" id="dc-red" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
+<div class="pc" data-color="orange"><span class="dot" style="background:var(--orange)"></span><span class="n">orange</span><input type="color" aria-label="orange: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="orange: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More for orange">⋯</summary><div class="mx"><label for="hex-orange">hex</label><input type="text" id="hex-orange" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-orange">more or less color</label><input type="range" id="dc-orange" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
+<div class="pc" data-color="yellow"><span class="dot" style="background:var(--yellow)"></span><span class="n">yellow</span><input type="color" aria-label="yellow: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="yellow: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More for yellow">⋯</summary><div class="mx"><label for="hex-yellow">hex</label><input type="text" id="hex-yellow" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-yellow">more or less color</label><input type="range" id="dc-yellow" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
+<div class="pc" data-color="green"><span class="dot" style="background:var(--green)"></span><span class="n">green</span><input type="color" aria-label="green: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="green: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More for green">⋯</summary><div class="mx"><label for="hex-green">hex</label><input type="text" id="hex-green" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-green">more or less color</label><input type="range" id="dc-green" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
+<div class="pc" data-color="cyan"><span class="dot" style="background:var(--cyan)"></span><span class="n">cyan</span><input type="color" aria-label="cyan: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="cyan: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More for cyan">⋯</summary><div class="mx"><label for="hex-cyan">hex</label><input type="text" id="hex-cyan" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-cyan">more or less color</label><input type="range" id="dc-cyan" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
+<div class="pc" data-color="blue"><span class="dot" style="background:var(--blue)"></span><span class="n">blue</span><input type="color" aria-label="blue: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="blue: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More for blue">⋯</summary><div class="mx"><label for="hex-blue">hex</label><input type="text" id="hex-blue" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-blue">more or less color</label><input type="range" id="dc-blue" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
+<div class="pc" data-color="purple"><span class="dot" style="background:var(--purple)"></span><span class="n">purple</span><input type="color" aria-label="purple: pick a color"><input type="range" data-k="dl" min="-20" max="20" value="0" aria-label="purple: lighter or darker"><span class="v" data-v="dl">0</span><details class="more"><summary aria-label="More for purple">⋯</summary><div class="mx"><label for="hex-purple">hex</label><input type="text" id="hex-purple" data-k="hex" maxlength="7" spellcheck="false" autocomplete="off"><button type="button" data-k="reset">Reset</button><label for="dc-purple">more or less color</label><input type="range" id="dc-purple" data-k="dc" min="-50" max="50" value="0"><span class="v" data-v="dc">0</span></div></details><div class="pms"></div></div>
+<div class="pm-list"></div>
+</details>
+<details class="sec"><summary>Code coloring <span data-count="syntax"></span></summary>
+<div class="pr" data-role="syntax.keyword"><span class="dot" style="background:var(--syntax-keyword)"></span><label class="n" for="role-syntax-keyword">keyword</label><select id="role-syntax-keyword"><option>bg_dim</option><option>bg</option><option>surface</option><option>overlay</option><option>inactive</option><option>dim_text</option><option>muted</option><option>subtle</option><option>text</option><option>text_bright</option><option>red</option><option>orange</option><option selected>yellow (base)</option><option>green</option><option>cyan</option><option>blue</option><option>purple</option></select><div class="pms"></div></div>
+<div class="pr" data-role="syntax.preproc"><span class="dot" style="background:var(--syntax-preproc)"></span><label class="n" for="role-syntax-preproc">preproc</label><select id="role-syntax-preproc"><option>bg_dim</option><option>bg</option><option>surface</option><option>overlay</option><option>inactive</option><option>dim_text</option><option>muted</option><option>subtle</option><option>text</option><option>text_bright</option><option>red</option><option>orange</option><option selected>yellow (base)</option><option>green</option><option>cyan</option><option>blue</option><option>purple</option></select><div class="pms"></div></div>
+<div class="pr" data-role="syntax.function"><span class="dot" style="background:var(--syntax-function)"></span><label class="n" for="role-syntax-function">function</label><select id="role-syntax-function"><option>bg_dim</option><option>bg</option><option>surface</option><option>overlay</option><option>inactive</option><option>dim_text</option><option>muted</option><option>subtle</option><option>text</option><option>text_bright</option><option>red</option><option>orange</option><option>yellow</option><option>green</option><option>cyan</option><option selected>blue (base)</option><option>purple</option></select><div class="pms"></div></div>
+<div class="pr" data-role="syntax.tag"><span class="dot" style="background:var(--syntax-tag)"></span><label class="n" for="role-syntax-tag">tag</label><select id="role-syntax-tag"><option>bg_dim</option><option>bg</option><option>surface</option><option>overlay</option><option>inactive</option><option>dim_text</option><option>muted</option><option>subtle</option><option>text</option><option>text_bright</option><option>red</option><option>orange</option><option>yellow</option><option>green</option><option>cyan</option><option selected>blue (base)</option><option>purple</option></select><div class="pms"></div></div>
+<div class="pr" data-role="syntax.type"><span class="dot" style="background:var(--syntax-type)"></span><label class="n" for="role-syntax-type">type</label><select id="role-syntax-type"><option>bg_dim</option><option>bg</option><option>surface</option><option>overlay</option><option>inactive</option><option>dim_text</option><option>muted</option><option>subtle</option><option>text</option><option>text_bright</option><option>red</option><option>orange</option><option>yellow</option><option>green</option><option selected>cyan (base)</option><option>blue</option><option>purple</option></select><div class="pms"></div></div>
+<div class="pr" data-role="syntax.namespace"><span class="dot" style="background:var(--syntax-namespace)"></span><label class="n" for="role-syntax-namespace">namespace</label><select id="role-syntax-namespace"><option>bg_dim</option><option>bg</option><option>surface</option><option>overlay</option><option>inactive</option><option>dim_text</option><option>muted</option><option>subtle</option><option>text</option><option>text_bright</option><option>red</option><option>orange</option><option>yellow</option><option>green</option><option selected>cyan (base)</option><option>blue</option><option>purple</option></select><div class="pms"></div></div>
+<div class="pr" data-role="syntax.attribute"><span class="dot" style="background:var(--syntax-attribute)"></span><label class="n" for="role-syntax-attribute">attribute</label><select id="role-syntax-attribute"><option>bg_dim</option><option>bg</option><option>surface</option><option>overlay</option><option>inactive</option><option>dim_text</option><option>muted</option><option>subtle</option><option>text</option><option>text_bright</option><option>red</option><option>orange</option><option>yellow</option><option>green</option><option selected>cyan (base)</option><option>blue</option><option>purple</option></select><div class="pms"></div></div>
+<div class="pr" data-role="syntax.string"><span class="dot" style="background:var(--syntax-string)"></span><label class="n" for="role-syntax-string">string</label><select id="role-syntax-string"><option>bg_dim</option><option>bg</option><option>surface</option><option>overlay</option><option>inactive</option><option>dim_text</option><option>muted</option><option>subtle</option><option>text</option><option>text_bright</option><option>red</option><option>orange</option><option>yellow</option><option selected>green (base)</option><option>cyan</option><option>blue</option><option>purple</option></select><div class="pms"></div></div>
+<div class="pr" data-role="syntax.escape"><span class="dot" style="background:var(--syntax-escape)"></span><label class="n" for="role-syntax-escape">escape</label><select id="role-syntax-escape"><option>bg_dim</option><option>bg</option><option>surface</option><option>overlay</option><option>inactive</option><option>dim_text</option><option>muted</option><option>subtle</option><option>text</option><option>text_bright</option><option>red</option><option>orange</option><option>yellow</option><option>green</option><option>cyan</option><option>blue</option><option selected>purple (base)</option></select><div class="pms"></div></div>
+<div class="pr" data-role="syntax.constant"><span class="dot" style="background:var(--syntax-constant)"></span><label class="n" for="role-syntax-constant">constant</label><select id="role-syntax-constant"><option>bg_dim</option><option>bg</option><option>surface</option><option>overlay</option><option>inactive</option><option>dim_text</option><option>muted</option><option>subtle</option><option>text</option><option>text_bright</option><option>red</option><option>orange</option><option>yellow</option><option>green</option><option>cyan</option><option>blue</option><option selected>purple (base)</option></select><div class="pms"></div></div>
+<div class="pr" data-role="syntax.builtin"><span class="dot" style="background:var(--syntax-builtin)"></span><label class="n" for="role-syntax-builtin">builtin</label><select id="role-syntax-builtin"><option>bg_dim</option><option>bg</option><option>surface</option><option>overlay</option><option>inactive</option><option>dim_text</option><option>muted</option><option>subtle</option><option>text</option><option>text_bright</option><option>red</option><option>orange</option><option>yellow</option><option>green</option><option>cyan</option><option>blue</option><option selected>purple (base)</option></select><div class="pms"></div></div>
+<div class="pr" data-role="syntax.variable"><span class="dot" style="background:var(--syntax-variable)"></span><label class="n" for="role-syntax-variable">variable</label><select id="role-syntax-variable"><option>bg_dim</option><option>bg</option><option>surface</option><option>overlay</option><option>inactive</option><option>dim_text</option><option>muted</option><option>subtle</option><option selected>text (base)</option><option>text_bright</option><option>red</option><option>orange</option><option>yellow</option><option>green</option><option>cyan</option><option>blue</option><option>purple</option></select><div class="pms"></div></div>
+<div class="pr" data-role="syntax.operator"><span class="dot" style="background:var(--syntax-operator)"></span><label class="n" for="role-syntax-operator">operator</label><select id="role-syntax-operator"><option>bg_dim</option><option>bg</option><option>surface</option><option>overlay</option><option>inactive</option><option>dim_text</option><option>muted</option><option selected>subtle (base)</option><option>text</option><option>text_bright</option><option>red</option><option>orange</option><option>yellow</option><option>green</option><option>cyan</option><option>blue</option><option>purple</option></select><div class="pms"></div></div>
+<div class="pr" data-role="syntax.comment"><span class="dot" style="background:var(--syntax-comment)"></span><label class="n" for="role-syntax-comment">comment</label><select id="role-syntax-comment"><option>bg_dim</option><option>bg</option><option>surface</option><option>overlay</option><option>inactive</option><option>dim_text</option><option selected>muted (base)</option><option>subtle</option><option>text</option><option>text_bright</option><option>red</option><option>orange</option><option>yellow</option><option>green</option><option>cyan</option><option>blue</option><option>purple</option></select><div class="pms"></div></div>
+<div class="pr" data-role="syntax.heading"><span class="dot" style="background:var(--syntax-heading)"></span><label class="n" for="role-syntax-heading">heading</label><select id="role-syntax-heading"><option>bg_dim</option><option>bg</option><option>surface</option><option>overlay</option><option>inactive</option><option>dim_text</option><option>muted</option><option>subtle</option><option>text</option><option>text_bright</option><option>red</option><option>orange</option><option selected>yellow (base)</option><option>green</option><option>cyan</option><option>blue</option><option>purple</option></select><div class="pms"></div></div>
+<div class="pr" data-role="syntax.link"><span class="dot" style="background:var(--syntax-link)"></span><label class="n" for="role-syntax-link">link</label><select id="role-syntax-link"><option>bg_dim</option><option>bg</option><option>surface</option><option>overlay</option><option>inactive</option><option>dim_text</option><option>muted</option><option>subtle</option><option>text</option><option>text_bright</option><option>red</option><option>orange</option><option>yellow</option><option>green</option><option>cyan</option><option selected>blue (base)</option><option>purple</option></select><div class="pms"></div></div>
+<div class="pr" data-role="syntax.code"><span class="dot" style="background:var(--syntax-code)"></span><label class="n" for="role-syntax-code">code</label><select id="role-syntax-code"><option>bg_dim</option><option>bg</option><option>surface</option><option>overlay</option><option>inactive</option><option>dim_text</option><option>muted</option><option>subtle</option><option>text</option><option>text_bright</option><option>red</option><option>orange</option><option>yellow</option><option selected>green (base)</option><option>cyan</option><option>blue</option><option>purple</option></select><div class="pms"></div></div>
+</details>
+<details class="sec"><summary>The interface <span data-count="ui"></span></summary>
+<div class="pr" data-role="ui.bg"><span class="dot" style="background:var(--ui-bg)"></span><label class="n" for="role-ui-bg">bg</label><select id="role-ui-bg"><option>bg_dim</option><option selected>bg (base)</option><option>surface</option><option>overlay</option><option>inactive</option><option>dim_text</option><option>muted</option><option>subtle</option><option>text</option><option>text_bright</option><option>red</option><option>orange</option><option>yellow</option><option>green</option><option>cyan</option><option>blue</option><option>purple</option></select><div class="pms"></div></div>
+<div class="pr" data-role="ui.surface"><span class="dot" style="background:var(--ui-surface)"></span><label class="n" for="role-ui-surface">surface</label><select id="role-ui-surface"><option>bg_dim</option><option>bg</option><option selected>surface (base)</option><option>overlay</option><option>inactive</option><option>dim_text</option><option>muted</option><option>subtle</option><option>text</option><option>text_bright</option><option>red</option><option>orange</option><option>yellow</option><option>green</option><option>cyan</option><option>blue</option><option>purple</option></select><div class="pms"></div></div>
+<div class="pr" data-role="ui.chrome"><span class="dot" style="background:var(--ui-chrome)"></span><label class="n" for="role-ui-chrome">chrome</label><select id="role-ui-chrome"><option selected>bg_dim (base)</option><option>bg</option><option>surface</option><option>overlay</option><option>inactive</option><option>dim_text</option><option>muted</option><option>subtle</option><option>text</option><option>text_bright</option><option>red</option><option>orange</option><option>yellow</option><option>green</option><option>cyan</option><option>blue</option><option>purple</option></select><div class="pms"></div></div>
+<div class="pr" data-role="ui.selection_bg"><span class="dot" style="background:var(--ui-selection_bg)"></span><label class="n" for="role-ui-selection_bg">selection_bg</label><select id="role-ui-selection_bg"><option>bg_dim</option><option>bg</option><option>surface</option><option selected>overlay (base)</option><option>inactive</option><option>dim_text</option><option>muted</option><option>subtle</option><option>text</option><option>text_bright</option><option>red</option><option>orange</option><option>yellow</option><option>green</option><option>cyan</option><option>blue</option><option>purple</option></select><div class="pms"></div></div>
+<div class="pr" data-role="ui.selection_fg"><span class="dot" style="background:var(--ui-selection_fg)"></span><label class="n" for="role-ui-selection_fg">selection_fg</label><select id="role-ui-selection_fg"><option>bg_dim</option><option>bg</option><option>surface</option><option>overlay</option><option>inactive</option><option>dim_text</option><option>muted</option><option>subtle</option><option selected>text (base)</option><option>text_bright</option><option>red</option><option>orange</option><option>yellow</option><option>green</option><option>cyan</option><option>blue</option><option>purple</option></select><div class="pms"></div></div>
+<div class="pr" data-role="ui.border_strong"><span class="dot" style="background:var(--ui-border_strong)"></span><label class="n" for="role-ui-border_strong">border_strong</label><select id="role-ui-border_strong"><option>bg_dim</option><option>bg</option><option>surface</option><option selected>overlay (base)</option><option>inactive</option><option>dim_text</option><option>muted</option><option>subtle</option><option>text</option><option>text_bright</option><option>red</option><option>orange</option><option>yellow</option><option>green</option><option>cyan</option><option>blue</option><option>purple</option></select><div class="pms"></div></div>
+<div class="pr" data-role="ui.border"><span class="dot" style="background:var(--ui-border)"></span><label class="n" for="role-ui-border">border</label><select id="role-ui-border"><option>bg_dim</option><option>bg</option><option>surface</option><option>overlay</option><option selected>inactive (base)</option><option>dim_text</option><option>muted</option><option>subtle</option><option>text</option><option>text_bright</option><option>red</option><option>orange</option><option>yellow</option><option>green</option><option>cyan</option><option>blue</option><option>purple</option></select><div class="pms"></div></div>
+<div class="pr" data-role="ui.text"><span class="dot" style="background:var(--ui-text)"></span><label class="n" for="role-ui-text">text</label><select id="role-ui-text"><option>bg_dim</option><option>bg</option><option>surface</option><option>overlay</option><option>inactive</option><option>dim_text</option><option>muted</option><option>subtle</option><option selected>text (base)</option><option>text_bright</option><option>red</option><option>orange</option><option>yellow</option><option>green</option><option>cyan</option><option>blue</option><option>purple</option></select><div class="pms"></div></div>
+<div class="pr" data-role="ui.text_secondary"><span class="dot" style="background:var(--ui-text_secondary)"></span><label class="n" for="role-ui-text_secondary">text_secondary</label><select id="role-ui-text_secondary"><option>bg_dim</option><option>bg</option><option>surface</option><option>overlay</option><option>inactive</option><option>dim_text</option><option selected>muted (base)</option><option>subtle</option><option>text</option><option>text_bright</option><option>red</option><option>orange</option><option>yellow</option><option>green</option><option>cyan</option><option>blue</option><option>purple</option></select><div class="pms"></div></div>
+<div class="pr" data-role="ui.line_number"><span class="dot" style="background:var(--ui-line_number)"></span><label class="n" for="role-ui-line_number">line_number</label><select id="role-ui-line_number"><option>bg_dim</option><option>bg</option><option>surface</option><option>overlay</option><option>inactive</option><option>dim_text</option><option selected>muted (base)</option><option>subtle</option><option>text</option><option>text_bright</option><option>red</option><option>orange</option><option>yellow</option><option>green</option><option>cyan</option><option>blue</option><option>purple</option></select><div class="pms"></div></div>
+<div class="pr" data-role="ui.line_number_active"><span class="dot" style="background:var(--ui-line_number_active)"></span><label class="n" for="role-ui-line_number_active">line_number_active</label><select id="role-ui-line_number_active"><option>bg_dim</option><option>bg</option><option>surface</option><option>overlay</option><option>inactive</option><option>dim_text</option><option>muted</option><option>subtle</option><option selected>text (base)</option><option>text_bright</option><option>red</option><option>orange</option><option>yellow</option><option>green</option><option>cyan</option><option>blue</option><option>purple</option></select><div class="pms"></div></div>
+<div class="pr" data-role="ui.text_dim"><span class="dot" style="background:var(--ui-text_dim)"></span><label class="n" for="role-ui-text_dim">text_dim</label><select id="role-ui-text_dim"><option>bg_dim</option><option>bg</option><option>surface</option><option>overlay</option><option>inactive</option><option selected>dim_text (base)</option><option>muted</option><option>subtle</option><option>text</option><option>text_bright</option><option>red</option><option>orange</option><option>yellow</option><option>green</option><option>cyan</option><option>blue</option><option>purple</option></select><div class="pms"></div></div>
+<div class="pr" data-role="ui.focus"><span class="dot" style="background:var(--ui-focus)"></span><label class="n" for="role-ui-focus">focus</label><select id="role-ui-focus"><option>bg_dim</option><option>bg</option><option>surface</option><option>overlay</option><option>inactive</option><option>dim_text</option><option>muted</option><option>subtle</option><option>text</option><option>text_bright</option><option>red</option><option selected>orange (base)</option><option>yellow</option><option>green</option><option>cyan</option><option>blue</option><option>purple</option></select><div class="pms"></div></div>
+</details>
+<details class="sec"><summary>Problems and changes <span data-count="diag"></span></summary>
+<div class="pr" data-role="diag.error"><span class="dot" style="background:var(--diag-error)"></span><label class="n" for="role-diag-error">error</label><select id="role-diag-error"><option>bg_dim</option><option>bg</option><option>surface</option><option>overlay</option><option>inactive</option><option>dim_text</option><option>muted</option><option>subtle</option><option>text</option><option>text_bright</option><option selected>red (base)</option><option>orange</option><option>yellow</option><option>green</option><option>cyan</option><option>blue</option><option>purple</option></select><div class="pms"></div></div>
+<div class="pr" data-role="diag.warning"><span class="dot" style="background:var(--diag-warning)"></span><label class="n" for="role-diag-warning">warning</label><select id="role-diag-warning"><option>bg_dim</option><option>bg</option><option>surface</option><option>overlay</option><option>inactive</option><option>dim_text</option><option>muted</option><option>subtle</option><option>text</option><option>text_bright</option><option>red</option><option>orange</option><option selected>yellow (base)</option><option>green</option><option>cyan</option><option>blue</option><option>purple</option></select><div class="pms"></div></div>
+<div class="pr" data-role="diag.info"><span class="dot" style="background:var(--diag-info)"></span><label class="n" for="role-diag-info">info</label><select id="role-diag-info"><option>bg_dim</option><option>bg</option><option>surface</option><option>overlay</option><option>inactive</option><option>dim_text</option><option>muted</option><option>subtle</option><option>text</option><option>text_bright</option><option>red</option><option>orange</option><option>yellow</option><option>green</option><option>cyan</option><option selected>blue (base)</option><option>purple</option></select><div class="pms"></div></div>
+<div class="pr" data-role="diag.hint"><span class="dot" style="background:var(--diag-hint)"></span><label class="n" for="role-diag-hint">hint</label><select id="role-diag-hint"><option>bg_dim</option><option>bg</option><option>surface</option><option>overlay</option><option>inactive</option><option>dim_text</option><option>muted</option><option>subtle</option><option>text</option><option>text_bright</option><option>red</option><option>orange</option><option>yellow</option><option>green</option><option selected>cyan (base)</option><option>blue</option><option>purple</option></select><div class="pms"></div></div>
+<div class="pr" data-role="diag.ok"><span class="dot" style="background:var(--diag-ok)"></span><label class="n" for="role-diag-ok">ok</label><select id="role-diag-ok"><option>bg_dim</option><option>bg</option><option>surface</option><option>overlay</option><option>inactive</option><option>dim_text</option><option>muted</option><option>subtle</option><option>text</option><option>text_bright</option><option>red</option><option>orange</option><option>yellow</option><option selected>green (base)</option><option>cyan</option><option>blue</option><option>purple</option></select><div class="pms"></div></div>
+<div class="pr" data-role="diag.diff_add"><span class="dot" style="background:var(--diag-diff_add)"></span><label class="n" for="role-diag-diff_add">diff_add</label><select id="role-diag-diff_add"><option>bg_dim</option><option>bg</option><option>surface</option><option>overlay</option><option>inactive</option><option>dim_text</option><option>muted</option><option>subtle</option><option>text</option><option>text_bright</option><option>red</option><option>orange</option><option>yellow</option><option selected>green (base)</option><option>cyan</option><option>blue</option><option>purple</option></select><div class="pms"></div></div>
+<div class="pr" data-role="diag.diff_delete"><span class="dot" style="background:var(--diag-diff_delete)"></span><label class="n" for="role-diag-diff_delete">diff_delete</label><select id="role-diag-diff_delete"><option>bg_dim</option><option>bg</option><option>surface</option><option>overlay</option><option>inactive</option><option>dim_text</option><option>muted</option><option>subtle</option><option>text</option><option>text_bright</option><option selected>red (base)</option><option>orange</option><option>yellow</option><option>green</option><option>cyan</option><option>blue</option><option>purple</option></select><div class="pms"></div></div>
+<div class="pr" data-role="diag.diff_change"><span class="dot" style="background:var(--diag-diff_change)"></span><label class="n" for="role-diag-diff_change">diff_change</label><select id="role-diag-diff_change"><option>bg_dim</option><option>bg</option><option>surface</option><option>overlay</option><option>inactive</option><option>dim_text</option><option>muted</option><option>subtle</option><option>text</option><option>text_bright</option><option>red</option><option>orange</option><option>yellow</option><option>green</option><option>cyan</option><option selected>blue (base)</option><option>purple</option></select><div class="pms"></div></div>
+<div class="pr" data-role="diag.search"><span class="dot" style="background:var(--diag-search)"></span><label class="n" for="role-diag-search">search</label><select id="role-diag-search"><option>bg_dim</option><option>bg</option><option>surface</option><option>overlay</option><option>inactive</option><option>dim_text</option><option>muted</option><option>subtle</option><option>text</option><option>text_bright</option><option>red</option><option>orange</option><option selected>yellow (base)</option><option>green</option><option>cyan</option><option>blue</option><option>purple</option></select><div class="pms"></div></div>
+</details>
+<details class="sec"><summary>The terminal <span data-count="term"></span></summary>
+<div class="pr" data-role="term.background"><span class="dot" style="background:var(--term-background)"></span><label class="n" for="role-term-background">background</label><select id="role-term-background"><option>bg_dim</option><option selected>bg (base)</option><option>surface</option><option>overlay</option><option>inactive</option><option>dim_text</option><option>muted</option><option>subtle</option><option>text</option><option>text_bright</option><option>red</option><option>orange</option><option>yellow</option><option>green</option><option>cyan</option><option>blue</option><option>purple</option></select><div class="pms"></div></div>
+<div class="pr" data-role="term.foreground"><span class="dot" style="background:var(--term-foreground)"></span><label class="n" for="role-term-foreground">foreground</label><select id="role-term-foreground"><option>bg_dim</option><option>bg</option><option>surface</option><option>overlay</option><option>inactive</option><option>dim_text</option><option>muted</option><option>subtle</option><option selected>text (base)</option><option>text_bright</option><option>red</option><option>orange</option><option>yellow</option><option>green</option><option>cyan</option><option>blue</option><option>purple</option></select><div class="pms"></div></div>
+<div class="pr" data-role="term.cursor"><span class="dot" style="background:var(--term-cursor)"></span><label class="n" for="role-term-cursor">cursor</label><select id="role-term-cursor"><option>bg_dim</option><option>bg</option><option>surface</option><option>overlay</option><option>inactive</option><option>dim_text</option><option>muted</option><option>subtle</option><option>text</option><option>text_bright</option><option>red</option><option selected>orange (base)</option><option>yellow</option><option>green</option><option>cyan</option><option>blue</option><option>purple</option></select><div class="pms"></div></div>
+<div class="pr" data-role="term.cursor_text"><span class="dot" style="background:var(--term-cursor_text)"></span><label class="n" for="role-term-cursor_text">cursor_text</label><select id="role-term-cursor_text"><option>bg_dim</option><option selected>bg (base)</option><option>surface</option><option>overlay</option><option>inactive</option><option>dim_text</option><option>muted</option><option>subtle</option><option>text</option><option>text_bright</option><option>red</option><option>orange</option><option>yellow</option><option>green</option><option>cyan</option><option>blue</option><option>purple</option></select><div class="pms"></div></div>
+<div class="pr" data-role="term.selection_bg"><span class="dot" style="background:var(--term-selection_bg)"></span><label class="n" for="role-term-selection_bg">selection_bg</label><select id="role-term-selection_bg"><option>bg_dim</option><option>bg</option><option>surface</option><option selected>overlay (base)</option><option>inactive</option><option>dim_text</option><option>muted</option><option>subtle</option><option>text</option><option>text_bright</option><option>red</option><option>orange</option><option>yellow</option><option>green</option><option>cyan</option><option>blue</option><option>purple</option></select><div class="pms"></div></div>
+<div class="pr" data-role="term.selection_fg"><span class="dot" style="background:var(--term-selection_fg)"></span><label class="n" for="role-term-selection_fg">selection_fg</label><select id="role-term-selection_fg"><option>bg_dim</option><option>bg</option><option>surface</option><option>overlay</option><option>inactive</option><option>dim_text</option><option>muted</option><option>subtle</option><option selected>text (base)</option><option>text_bright</option><option>red</option><option>orange</option><option>yellow</option><option>green</option><option>cyan</option><option>blue</option><option>purple</option></select><div class="pms"></div></div>
+</details>
+<details class="sec"><summary>Tint strength <span data-count="tints"></span></summary>
+<div class="pt"><label for="tint-diag">Diagnostics wash</label><input type="range" id="tint-diag" data-tint="diag" min="0" max="40" value="12"><span class="v">12 %</span></div>
+<div class="pt"><label for="tint-diff">Diff</label><input type="range" id="tint-diff" data-tint="diff" min="0" max="40" value="22"><span class="v">22 %</span></div>
+<div class="pt"><label for="tint-search">Search match</label><input type="range" id="tint-search" data-tint="search" min="0" max="40" value="18"><span class="v">18 %</span></div>
+</details>
+<details class="sec"><summary>Your changes</summary>
+<pre id="play-out"></pre>
+</details>
+<div class="pfoot"><p id="play-count"></p><button type="button" id="play-undo" disabled>Undo</button><button type="button" id="play-copy">Copy as text</button><button type="button" id="play-reset">Reset all</button><p id="play-status" aria-live="polite"></p></div>
+</aside>
+
 <section id="colors">
   <h2>Colors</h2>
   <p>Under each description, the small names are roles, grouped by family: <code>syntax</code> is code coloring, <code>ui</code> is the interface, <code>diag</code> is problems and changes, <code>term</code> is the terminal, <code>ansi</code> is the terminal&#x27;s 16 colors. Contrast is the WCAG ratio of the color against the background (<code>bg</code>); 4.5 is the floor for text; lower floors are shown where the style guide sets them.</p>
@@ -299,26 +442,26 @@ footer { margin-top: 72px; color: var(--ui-text_dim); font-size: .875rem; }
   <thead><tr><th><span class="hide">Color</span></th><th>Name</th><th>Hex</th><th>What it is for</th><th>Where you see it</th><th>Contrast</th></tr></thead>
   <tbody>
     <tr class="grp"><th colspan="6" scope="colgroup">Backgrounds</th></tr>
-    <tr><td class="swc"><span class="sw" style="background:var(--bg_dim)"></span></td><td class="name">bg_dim</td><td class="hex">#1A1917</td><td class="purpose">Inactive chrome: tab bars, gutters</td><td class="seen"><span class="seen-main">Tab bars, the gutter beside line numbers, and your own messages in a conversation</span><span class="roles">ui.chrome</span></td><td class="cr none">–</td></tr>
-    <tr><td class="swc"><span class="sw" style="background:var(--bg)"></span></td><td class="name">bg</td><td class="hex">#201F1D</td><td class="purpose">Primary background</td><td class="seen"><span class="seen-main">The main background of the editor and the terminal</span><span class="roles">ui.bg · term.background · term.cursor_text</span></td><td class="cr none">–</td></tr>
-    <tr><td class="swc"><span class="sw" style="background:var(--surface)"></span></td><td class="name">surface</td><td class="hex">#2A2826</td><td class="purpose">Panels, status bars, floating windows, sidebars</td><td class="seen"><span class="seen-main">Sidebars, status bars, floating lists and the line the cursor is on</span><span class="roles">ui.surface · ansi.black</span></td><td class="cr none">–</td></tr>
-    <tr><td class="swc"><span class="sw" style="background:var(--overlay)"></span></td><td class="name">overlay</td><td class="hex">#3C3A36</td><td class="purpose">Selection background, strong borders</td><td class="seen"><span class="seen-main">Selected text, the selected row in a list, and strong borders</span><span class="roles">ui.selection_bg · ui.border_strong · term.selection_bg</span></td><td class="cr none">–</td></tr>
+    <tr data-color="bg_dim"><td class="swc"><span class="sw" style="background:var(--bg_dim)"></span></td><td class="name">bg_dim</td><td class="hex">#1A1917</td><td class="purpose">Inactive chrome: tab bars, gutters</td><td class="seen"><span class="seen-main">Tab bars, the gutter beside line numbers, and your own messages in a conversation</span><span class="roles">ui.chrome</span></td><td class="cr none">–</td></tr>
+    <tr data-color="bg"><td class="swc"><span class="sw" style="background:var(--bg)"></span></td><td class="name">bg</td><td class="hex">#201F1D</td><td class="purpose">Primary background</td><td class="seen"><span class="seen-main">The main background of the editor and the terminal</span><span class="roles">ui.bg · term.background · term.cursor_text</span></td><td class="cr none">–</td></tr>
+    <tr data-color="surface"><td class="swc"><span class="sw" style="background:var(--surface)"></span></td><td class="name">surface</td><td class="hex">#2A2826</td><td class="purpose">Panels, status bars, floating windows, sidebars</td><td class="seen"><span class="seen-main">Sidebars, status bars, floating lists and the line the cursor is on</span><span class="roles">ui.surface · ansi.black</span></td><td class="cr none">–</td></tr>
+    <tr data-color="overlay"><td class="swc"><span class="sw" style="background:var(--overlay)"></span></td><td class="name">overlay</td><td class="hex">#3C3A36</td><td class="purpose">Selection background, strong borders</td><td class="seen"><span class="seen-main">Selected text, the selected row in a list, and strong borders</span><span class="roles">ui.selection_bg · ui.border_strong · term.selection_bg</span></td><td class="cr none">–</td></tr>
     <tr class="grp"><th colspan="6" scope="colgroup">Lines and icons, never text</th></tr>
-    <tr><td class="swc"><span class="sw" style="background:var(--inactive)"></span></td><td class="name">inactive</td><td class="hex">#5A554E</td><td class="purpose">Non-text UI only: borders, indent guides, inactive icons</td><td class="seen"><span class="seen-main">Thin borders, indent guides and icons that are switched off</span><span class="roles">ui.border</span></td><td class="cr"><span class="ratio">2.2</span><span class="floor">not text</span></td></tr>
+    <tr data-color="inactive"><td class="swc"><span class="sw" style="background:var(--inactive)"></span></td><td class="name">inactive</td><td class="hex">#5A554E</td><td class="purpose">Non-text UI only: borders, indent guides, inactive icons</td><td class="seen"><span class="seen-main">Thin borders, indent guides and icons that are switched off</span><span class="roles">ui.border</span></td><td class="cr"><span class="ratio">2.2</span><span class="floor">not text</span></td></tr>
     <tr class="grp"><th colspan="6" scope="colgroup">Text</th></tr>
-    <tr><td class="swc"><span class="sw" style="background:var(--dim_text)"></span></td><td class="name">dim_text</td><td class="hex">#77726A</td><td class="purpose">Least important readable text; also ANSI bright black</td><td class="seen"><span class="seen-main">Ignored files and the least important labels</span><span class="roles">ui.text_dim · ansi.bright_black</span></td><td class="cr"><span class="ratio">3.45</span><span class="floor">floor 3.4</span></td></tr>
-    <tr><td class="swc"><span class="sw" style="background:var(--muted)"></span></td><td class="name">muted</td><td class="hex">#988F7F</td><td class="purpose">Comments, secondary text</td><td class="seen"><span class="seen-main">Comments, line numbers and other secondary text</span><span class="roles">syntax.comment · ui.text_secondary · ui.line_number</span></td><td class="cr"><span class="ratio">5.2</span><span class="floor">floor 4.5</span></td></tr>
-    <tr><td class="swc"><span class="sw" style="background:var(--subtle)"></span></td><td class="name">subtle</td><td class="hex">#C2A98C</td><td class="purpose">Operators, punctuation</td><td class="seen"><span class="seen-main">Operators and punctuation in code</span><span class="roles">syntax.operator</span></td><td class="cr"><span class="ratio">7.3</span><span class="floor">floor 4.5</span></td></tr>
-    <tr><td class="swc"><span class="sw" style="background:var(--text)"></span></td><td class="name">text</td><td class="hex">#D6C9B6</td><td class="purpose">Main foreground</td><td class="seen"><span class="seen-main">Ordinary text and variable names</span><span class="roles">syntax.variable · ui.selection_fg · ui.text · ui.line_number_active · term.foreground · term.selection_fg · ansi.white</span></td><td class="cr"><span class="ratio">10.1</span><span class="floor">floor 4.5</span></td></tr>
-    <tr><td class="swc"><span class="sw" style="background:var(--text_bright)"></span></td><td class="name">text_bright</td><td class="hex">#EDE3D2</td><td class="purpose">Emphasis only</td><td class="seen"><span class="seen-main">Bold emphasis and the brightest white in the terminal</span><span class="roles">ansi.bright_white</span></td><td class="cr"><span class="ratio">13.0</span></td></tr>
+    <tr data-color="dim_text"><td class="swc"><span class="sw" style="background:var(--dim_text)"></span></td><td class="name">dim_text</td><td class="hex">#77726A</td><td class="purpose">Least important readable text; also ANSI bright black</td><td class="seen"><span class="seen-main">Ignored files and the least important labels</span><span class="roles">ui.text_dim · ansi.bright_black</span></td><td class="cr"><span class="ratio">3.45</span><span class="floor">floor 3.4</span></td></tr>
+    <tr data-color="muted"><td class="swc"><span class="sw" style="background:var(--muted)"></span></td><td class="name">muted</td><td class="hex">#988F7F</td><td class="purpose">Comments, secondary text</td><td class="seen"><span class="seen-main">Comments, line numbers and other secondary text</span><span class="roles">syntax.comment · ui.text_secondary · ui.line_number</span></td><td class="cr"><span class="ratio">5.2</span><span class="floor">floor 4.5</span></td></tr>
+    <tr data-color="subtle"><td class="swc"><span class="sw" style="background:var(--subtle)"></span></td><td class="name">subtle</td><td class="hex">#C2A98C</td><td class="purpose">Operators, punctuation</td><td class="seen"><span class="seen-main">Operators and punctuation in code</span><span class="roles">syntax.operator</span></td><td class="cr"><span class="ratio">7.3</span><span class="floor">floor 4.5</span></td></tr>
+    <tr data-color="text"><td class="swc"><span class="sw" style="background:var(--text)"></span></td><td class="name">text</td><td class="hex">#D6C9B6</td><td class="purpose">Main foreground</td><td class="seen"><span class="seen-main">Ordinary text and variable names</span><span class="roles">syntax.variable · ui.selection_fg · ui.text · ui.line_number_active · term.foreground · term.selection_fg · ansi.white</span></td><td class="cr"><span class="ratio">10.1</span><span class="floor">floor 4.5</span></td></tr>
+    <tr data-color="text_bright"><td class="swc"><span class="sw" style="background:var(--text_bright)"></span></td><td class="name">text_bright</td><td class="hex">#EDE3D2</td><td class="purpose">Emphasis only</td><td class="seen"><span class="seen-main">Bold emphasis and the brightest white in the terminal</span><span class="roles">ansi.bright_white</span></td><td class="cr"><span class="ratio">13.0</span></td></tr>
     <tr class="grp"><th colspan="6" scope="colgroup">Accents</th></tr>
-    <tr><td class="swc"><span class="sw" style="background:var(--red)"></span></td><td class="name">red</td><td class="hex">#E08374</td><td class="purpose">Errors, deletions</td><td class="seen"><span class="seen-main">Error messages, deleted lines and failed tests</span><span class="roles">diag.error · diag.diff_delete · ansi.red</span></td><td class="cr"><span class="ratio">6.0</span><span class="floor">floor 4.5</span></td></tr>
-    <tr><td class="swc"><span class="sw" style="background:var(--orange)"></span></td><td class="name">orange</td><td class="hex">#EDA97C</td><td class="purpose">Focus</td><td class="seen"><span class="seen-main">Where you are: the cursor, the active tab and the focused pane</span><span class="roles">ui.focus · term.cursor</span></td><td class="cr"><span class="ratio">8.3</span><span class="floor">floor 3.0</span></td></tr>
-    <tr><td class="swc"><span class="sw" style="background:var(--yellow)"></span></td><td class="name">yellow</td><td class="hex">#DCC07D</td><td class="purpose">Keywords, warnings</td><td class="seen"><span class="seen-main">Keywords, warnings, headings and the current search match</span><span class="roles">syntax.keyword · syntax.preproc · syntax.heading · diag.warning · diag.search · ansi.yellow</span></td><td class="cr"><span class="ratio">9.3</span><span class="floor">floor 4.5</span></td></tr>
-    <tr><td class="swc"><span class="sw" style="background:var(--green)"></span></td><td class="name">green</td><td class="hex">#A7B56E</td><td class="purpose">Strings, success, additions</td><td class="seen"><span class="seen-main">Strings, added lines, passed tests and inline code</span><span class="roles">syntax.string · syntax.code · diag.ok · diag.diff_add · ansi.green</span></td><td class="cr"><span class="ratio">7.4</span><span class="floor">floor 4.5</span></td></tr>
-    <tr><td class="swc"><span class="sw" style="background:var(--cyan)"></span></td><td class="name">cyan</td><td class="hex">#88C0AE</td><td class="purpose">Types, hints</td><td class="seen"><span class="seen-main">Type names, attributes and hints</span><span class="roles">syntax.type · syntax.namespace · syntax.attribute · diag.hint · ansi.cyan</span></td><td class="cr"><span class="ratio">8.0</span><span class="floor">floor 4.5</span></td></tr>
-    <tr><td class="swc"><span class="sw" style="background:var(--blue)"></span></td><td class="name">blue</td><td class="hex">#88B0B4</td><td class="purpose">Functions, info</td><td class="seen"><span class="seen-main">Function names, links, tags and information messages</span><span class="roles">syntax.function · syntax.tag · syntax.link · diag.info · diag.diff_change · ansi.blue</span></td><td class="cr"><span class="ratio">7.0</span><span class="floor">floor 4.5</span></td></tr>
-    <tr><td class="swc"><span class="sw" style="background:var(--purple)"></span></td><td class="name">purple</td><td class="hex">#C9A0C0</td><td class="purpose">Constants, numbers</td><td class="seen"><span class="seen-main">Numbers, constants and escape sequences</span><span class="roles">syntax.escape · syntax.constant · syntax.builtin · ansi.magenta</span></td><td class="cr"><span class="ratio">7.3</span><span class="floor">floor 4.5</span></td></tr>
+    <tr data-color="red"><td class="swc"><span class="sw" style="background:var(--red)"></span></td><td class="name">red</td><td class="hex">#E08374</td><td class="purpose">Errors, deletions</td><td class="seen"><span class="seen-main">Error messages, deleted lines and failed tests</span><span class="roles">diag.error · diag.diff_delete · ansi.red</span></td><td class="cr"><span class="ratio">6.0</span><span class="floor">floor 4.5</span></td></tr>
+    <tr data-color="orange"><td class="swc"><span class="sw" style="background:var(--orange)"></span></td><td class="name">orange</td><td class="hex">#EDA97C</td><td class="purpose">Focus</td><td class="seen"><span class="seen-main">Where you are: the cursor, the active tab and the focused pane</span><span class="roles">ui.focus · term.cursor</span></td><td class="cr"><span class="ratio">8.3</span><span class="floor">floor 3.0</span></td></tr>
+    <tr data-color="yellow"><td class="swc"><span class="sw" style="background:var(--yellow)"></span></td><td class="name">yellow</td><td class="hex">#DCC07D</td><td class="purpose">Keywords, warnings</td><td class="seen"><span class="seen-main">Keywords, warnings, headings and the current search match</span><span class="roles">syntax.keyword · syntax.preproc · syntax.heading · diag.warning · diag.search · ansi.yellow</span></td><td class="cr"><span class="ratio">9.3</span><span class="floor">floor 4.5</span></td></tr>
+    <tr data-color="green"><td class="swc"><span class="sw" style="background:var(--green)"></span></td><td class="name">green</td><td class="hex">#A7B56E</td><td class="purpose">Strings, success, additions</td><td class="seen"><span class="seen-main">Strings, added lines, passed tests and inline code</span><span class="roles">syntax.string · syntax.code · diag.ok · diag.diff_add · ansi.green</span></td><td class="cr"><span class="ratio">7.4</span><span class="floor">floor 4.5</span></td></tr>
+    <tr data-color="cyan"><td class="swc"><span class="sw" style="background:var(--cyan)"></span></td><td class="name">cyan</td><td class="hex">#88C0AE</td><td class="purpose">Types, hints</td><td class="seen"><span class="seen-main">Type names, attributes and hints</span><span class="roles">syntax.type · syntax.namespace · syntax.attribute · diag.hint · ansi.cyan</span></td><td class="cr"><span class="ratio">8.0</span><span class="floor">floor 4.5</span></td></tr>
+    <tr data-color="blue"><td class="swc"><span class="sw" style="background:var(--blue)"></span></td><td class="name">blue</td><td class="hex">#88B0B4</td><td class="purpose">Functions, info</td><td class="seen"><span class="seen-main">Function names, links, tags and information messages</span><span class="roles">syntax.function · syntax.tag · syntax.link · diag.info · diag.diff_change · ansi.blue</span></td><td class="cr"><span class="ratio">7.0</span><span class="floor">floor 4.5</span></td></tr>
+    <tr data-color="purple"><td class="swc"><span class="sw" style="background:var(--purple)"></span></td><td class="name">purple</td><td class="hex">#C9A0C0</td><td class="purpose">Constants, numbers</td><td class="seen"><span class="seen-main">Numbers, constants and escape sequences</span><span class="roles">syntax.escape · syntax.constant · syntax.builtin · ansi.magenta</span></td><td class="cr"><span class="ratio">7.3</span><span class="floor">floor 4.5</span></td></tr>
   </tbody>
   </table>
 </section>
@@ -437,21 +580,21 @@ footer { margin-top: 72px; color: var(--ui-text_dim); font-size: .875rem; }
     <div>
       <h3>Tinted backgrounds, with the contrast of the text on them</h3>
       <div class="states">
-        <div class="state"><span class="sample" style="background:var(--ui-selection_bg);color:var(--ui-selection_fg)">Selection</span><small>overlay · text 7.0</small></div>
-        <div class="state"><span class="sample" style="background:var(--search-match);color:var(--ui-text)">Search match</span><small>yellow 18 % · text 6.7</small></div>
-        <div class="state"><span class="sample" style="background:var(--diag-search);color:var(--ui-bg)">Current search match</span><small>yellow · bg 9.3</small></div>
-        <div class="state"><span class="sample" style="background:var(--diff-add);color:var(--ui-text)">Added</span><small>green 22 % · text 6.5</small></div>
-        <div class="state"><span class="sample" style="background:var(--diff-delete);color:var(--ui-text)">Deleted</span><small>red 22 % · text 7.0</small></div>
-        <div class="state"><span class="sample" style="background:var(--diff-change);color:var(--ui-text)">Changed</span><small>blue 22 % · text 6.6</small></div>
-        <div class="state"><span class="sample" style="background:var(--diffline-add);color:var(--ui-text)">Added line</span><small>green 12 % · text 8.1</small></div>
-        <div class="state"><span class="sample" style="background:var(--diffline-delete);color:var(--ui-text)">Deleted line</span><small>red 12 % · text 8.4</small></div>
-        <div class="state"><span class="sample" style="background:var(--diffline-change);color:var(--ui-text)">Changed line</span><small>blue 12 % · text 8.2</small></div>
-        <div class="state"><span class="sample" style="background:var(--wash-error);color:var(--diag-error)">Error wash</span><small>red 12 % · red 5.0</small></div>
-        <div class="state"><span class="sample" style="background:var(--wash-warning);color:var(--diag-warning)">Warning wash</span><small>yellow 12 % · yellow 7.2</small></div>
-        <div class="state"><span class="sample" style="background:var(--wash-info);color:var(--diag-info)">Info wash</span><small>blue 12 % · blue 5.7</small></div>
-        <div class="state"><span class="sample" style="background:var(--wash-hint);color:var(--diag-hint)">Hint wash</span><small>cyan 12 % · cyan 6.4</small></div>
-        <div class="state"><span class="sample" style="background:var(--term-cursor);color:var(--term-cursor_text)">Cursor</span><small>orange · bg 8.3</small></div>
-        <div class="state"><span class="sample" style="background:var(--chat-yours);color:var(--page-emphasis)">Your messages</span><small>bg_dim · text_bright 13.8</small></div>
+        <div class="state" data-state="0"><span class="sample" style="background:var(--ui-selection_bg);color:var(--ui-selection_fg)">Selection</span><small>overlay · text 7.0</small></div>
+        <div class="state" data-state="1"><span class="sample" style="background:var(--search-match);color:var(--ui-text)">Search match</span><small>yellow 18 % · text 6.7</small></div>
+        <div class="state" data-state="2"><span class="sample" style="background:var(--diag-search);color:var(--ui-bg)">Current search match</span><small>yellow · bg 9.3</small></div>
+        <div class="state" data-state="3"><span class="sample" style="background:var(--diff-add);color:var(--ui-text)">Added</span><small>green 22 % · text 6.5</small></div>
+        <div class="state" data-state="4"><span class="sample" style="background:var(--diff-delete);color:var(--ui-text)">Deleted</span><small>red 22 % · text 7.0</small></div>
+        <div class="state" data-state="5"><span class="sample" style="background:var(--diff-change);color:var(--ui-text)">Changed</span><small>blue 22 % · text 6.6</small></div>
+        <div class="state" data-state="6"><span class="sample" style="background:var(--diffline-add);color:var(--ui-text)">Added line</span><small>green 12 % · text 8.1</small></div>
+        <div class="state" data-state="7"><span class="sample" style="background:var(--diffline-delete);color:var(--ui-text)">Deleted line</span><small>red 12 % · text 8.4</small></div>
+        <div class="state" data-state="8"><span class="sample" style="background:var(--diffline-change);color:var(--ui-text)">Changed line</span><small>blue 12 % · text 8.2</small></div>
+        <div class="state" data-state="9"><span class="sample" style="background:var(--wash-error);color:var(--diag-error)">Error wash</span><small>red 12 % · red 5.0</small></div>
+        <div class="state" data-state="10"><span class="sample" style="background:var(--wash-warning);color:var(--diag-warning)">Warning wash</span><small>yellow 12 % · yellow 7.2</small></div>
+        <div class="state" data-state="11"><span class="sample" style="background:var(--wash-info);color:var(--diag-info)">Info wash</span><small>blue 12 % · blue 5.7</small></div>
+        <div class="state" data-state="12"><span class="sample" style="background:var(--wash-hint);color:var(--diag-hint)">Hint wash</span><small>cyan 12 % · cyan 6.4</small></div>
+        <div class="state" data-state="13"><span class="sample" style="background:var(--term-cursor);color:var(--term-cursor_text)">Cursor</span><small>orange · bg 8.3</small></div>
+        <div class="state" data-state="14"><span class="sample" style="background:var(--chat-yours);color:var(--page-emphasis)">Your messages</span><small>bg_dim · text_bright 13.8</small></div>
       </div>
     </div>
   </div>
@@ -462,5 +605,356 @@ footer { margin-top: 72px; color: var(--ui-text_dim); font-size: .875rem; }
 </footer>
 
 </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="cvd-grayscale" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"/></filter><filter id="cvd-protanopia" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="0.152286 1.05258 -0.204868 0 0  0.114503 0.786281 0.099216 0 0  -0.003882 -0.048116 1.052 0 0  0 0 0 1 0"/></filter><filter id="cvd-deuteranopia" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="0.367322 0.860646 -0.227968 0 0  0.280085 0.672501 0.047413 0 0  -0.01182 0.04294 0.968881 0 0  0 0 0 1 0"/></filter><filter id="cvd-tritanopia" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="1.25553 -0.076749 -0.178779 0 0  -0.078411 0.930809 0.147602 0 0  0.004733 0.691367 0.3039 0 0  0 0 0 1 0"/></filter></svg>
+<script type="application/json" id="play-data">{"accents":["yellow","blue","cyan","green","purple","subtle"],"blends":[["--search-match","diag.search","bg","tint.search"],["--diff-add","diag.diff_add","bg","tint.diff"],["--diff-delete","diag.diff_delete","bg","tint.diff"],["--diff-change","diag.diff_change","bg","tint.diff"],["--diffline-add","diag.diff_add","bg","tint.diag"],["--diffline-delete","diag.diff_delete","bg","tint.diag"],["--diffline-change","diag.diff_change","bg","tint.diag"],["--wash-error","diag.error","bg","tint.diag"],["--wash-warning","diag.warning","bg","tint.diag"],["--wash-info","diag.info","bg","tint.diag"],["--wash-hint","diag.hint","bg","tint.diag"]],"families":{"ansi":"the terminal's 16 colors","diag":"problems and changes","syntax":"code coloring","term":"the terminal","ui":"the interface"},"groups":[["Backgrounds",["bg_dim","bg","surface","overlay"]],["Lines and icons, never text",["inactive"]],["Text",["dim_text","muted","subtle","text","text_bright"]],["Accents",["red","orange","yellow","green","cyan","blue","purple"]]],"messages":{"bg_too_dark":"bg has a lightness of {value}, darker than bg_dim in the base ({floor}). A larger jump between background and text makes the eye adapt again each time it moves between them.","floor":"{name} is {value}, the floor is {floor}","focus_shared":"{role} also uses {name}, the focus color. In Umber Calm the focus color only marks where you are, so a second use competes with it.","red_elsewhere":"{role} uses red. In Umber Calm red only means errors and deletions, so anything red reads as a problem.","too_bright":"{name} is {value} on the background, brighter than text_bright in the base ({high}). Very bright text on a dark background tends to glow at its edges.","too_close":"{name} and {other} are {value} apart; the closest base pair is {low}. Colors this close are hard to tell apart.","too_saturated":"{name} has a chroma of {value}, above {high} (15 % past the most saturated base accent). Strong color on a dark background looks louder than its contrast says.","uneven":"{name} is at {value}; the other accents sit between {low} and {high}. One loud accent pulls the eye from the rest."},"pairs":[["text on bg","text","bg",4.5],["text on surface","text","surface",4.5],["yellow on bg","yellow","bg",4.5],["blue on bg","blue","bg",4.5],["cyan on bg","cyan","bg",4.5],["green on bg","green","bg",4.5],["purple on bg","purple","bg",4.5],["subtle on bg","subtle","bg",4.5],["yellow on surface","yellow","surface",4.5],["blue on surface","blue","surface",4.5],["cyan on surface","cyan","surface",4.5],["green on surface","green","surface",4.5],["purple on surface","purple","surface",4.5],["subtle on surface","subtle","surface",4.5],["red on bg","red","bg",4.5],["red on surface","red","surface",4.5],["muted on bg","muted","bg",4.5],["muted on surface","muted","surface",4.5],["dim_text on bg (E2)","dim_text","bg",3.4],["orange on bg","orange","bg",3.0],["orange on surface","orange","surface",3.0],["text on selection","text","overlay",4.5],["muted on selection (E3)","muted","overlay",3.0],["text on search match","text","blend:diag.search:bg:tint.search",4.5],["muted on search match (E3)","muted","blend:diag.search:bg:tint.search",3.0],["bg on current search match","bg","diag.search",4.5],["cursor text on cursor","term.cursor_text","term.cursor",4.5],["text on your messages","text","bg_dim",4.5],["text_bright on your messages","text_bright","bg_dim",4.5],["muted on your messages","muted","bg_dim",4.5],["text on diff add","text","blend:diag.diff_add:bg:tint.diff",4.5],["text on diff delete","text","blend:diag.diff_delete:bg:tint.diff",4.5],["text on diff change","text","blend:diag.diff_change:bg:tint.diff",4.5],["muted on diff add (E3)","muted","blend:diag.diff_add:bg:tint.diff",3.0],["muted on diff delete (E3)","muted","blend:diag.diff_delete:bg:tint.diff",3.0],["muted on diff change (E3)","muted","blend:diag.diff_change:bg:tint.diff",3.0],["text on light diff add","text","blend:diag.diff_add:bg:tint.diag",4.5],["text on light diff delete","text","blend:diag.diff_delete:bg:tint.diag",4.5],["text on light diff change","text","blend:diag.diff_change:bg:tint.diag",4.5],["muted on light diff add (E3)","muted","blend:diag.diff_add:bg:tint.diag",3.0],["muted on light diff delete (E3)","muted","blend:diag.diff_delete:bg:tint.diag",3.0],["muted on light diff change (E3)","muted","blend:diag.diff_change:bg:tint.diag",3.0],["error virtual text","diag.error","blend:diag.error:bg:tint.diag",4.5],["warning virtual text","diag.warning","blend:diag.warning:bg:tint.diag",4.5],["info virtual text","diag.info","blend:diag.info:bg:tint.diag",4.5],["hint virtual text","diag.hint","blend:diag.hint:bg:tint.diag",4.5],["muted on error wash (E3)","muted","blend:diag.error:bg:tint.diag",3.0],["muted on warning wash (E3)","muted","blend:diag.warning:bg:tint.diag",3.0],["muted on info wash (E3)","muted","blend:diag.info:bg:tint.diag",3.0],["muted on hint wash (E3)","muted","blend:diag.hint:bg:tint.diag",3.0],["ansi.bright_black on bg (E2)","ansi.bright_black","bg",3.4],["ansi.red on bg","ansi.red","bg",4.5],["ansi.green on bg","ansi.green","bg",4.5],["ansi.yellow on bg","ansi.yellow","bg",4.5],["ansi.blue on bg","ansi.blue","bg",4.5],["ansi.magenta on bg","ansi.magenta","bg",4.5],["ansi.cyan on bg","ansi.cyan","bg",4.5],["ansi.white on bg","ansi.white","bg",4.5],["ansi.bright_red on bg","ansi.bright_red","bg",4.5],["ansi.bright_green on bg","ansi.bright_green","bg",4.5],["ansi.bright_yellow on bg","ansi.bright_yellow","bg",4.5],["ansi.bright_blue on bg","ansi.bright_blue","bg",4.5],["ansi.bright_magenta on bg","ansi.bright_magenta","bg",4.5],["ansi.bright_cyan on bg","ansi.bright_cyan","bg",4.5],["ansi.bright_white on bg","ansi.bright_white","bg",4.5]],"release":"0.5.0","reserved":{"focus_roles":["ui.focus","term.cursor"],"red_roles":["diag.error","diag.diff_delete"]},"roles":{"diag":{"diff_add":"green","diff_change":"blue","diff_delete":"red","error":"red","hint":"cyan","info":"blue","ok":"green","search":"yellow","warning":"yellow"},"syntax":{"attribute":"cyan","builtin":"purple","code":"green","comment":"muted","constant":"purple","escape":"purple","function":"blue","heading":"yellow","keyword":"yellow","link":"blue","namespace":"cyan","operator":"subtle","preproc":"yellow","string":"green","tag":"blue","type":"cyan","variable":"text"},"term":{"background":"bg","cursor":"orange","cursor_text":"bg","foreground":"text","selection_bg":"overlay","selection_fg":"text"},"ui":{"bg":"bg","border":"inactive","border_strong":"overlay","chrome":"bg_dim","focus":"orange","line_number":"muted","line_number_active":"text","selection_bg":"overlay","selection_fg":"text","surface":"surface","text":"text","text_dim":"dim_text","text_secondary":"muted"}},"states":[["Selection","overlay","text"],["Search match","blend:diag.search:bg:tint.search","text"],["Current search match","diag.search","bg"],["Added","blend:diag.diff_add:bg:tint.diff","text"],["Deleted","blend:diag.diff_delete:bg:tint.diff","text"],["Changed","blend:diag.diff_change:bg:tint.diff","text"],["Added line","blend:diag.diff_add:bg:tint.diag","text"],["Deleted line","blend:diag.diff_delete:bg:tint.diag","text"],["Changed line","blend:diag.diff_change:bg:tint.diag","text"],["Error wash","blend:diag.error:bg:tint.diag","diag.error"],["Warning wash","blend:diag.warning:bg:tint.diag","diag.warning"],["Info wash","blend:diag.info:bg:tint.diag","diag.info"],["Hint wash","blend:diag.hint:bg:tint.diag","diag.hint"],["Cursor","term.cursor","term.cursor_text"],["Your messages","bg_dim","text_bright"]],"thresholds":{"band":[6.992141023303032,9.315847679630018],"bg_min_l":0.2137659114491679,"max_chroma":0.13521230082364108,"min_delta_e":4.901862333102515,"too_bright":12.954670521013522},"tints":{"diag":0.12,"diff":0.22,"search":0.18}}</script>
+<script>
+// The palette page's color math and rules: pure functions, no page and no storage.
+// Contrast, blending and OKLab follow tools/umber/color.py step by step, so the page's numbers equal the build's.
+(function (root) {
+  "use strict";
+
+  const HEX = /^#[0-9A-Fa-f]{6}$/;
+  const EPS = 1e-9;  // the base palette sits exactly on its own thresholds; float noise must not flag it
+
+  function parseHex(text) {
+    if (typeof text !== "string" || !HEX.test(text)) return null;
+    return [1, 3, 5].map((i) => parseInt(text.slice(i, i + 2), 16));
+  }
+
+  function toHex(rgb) {
+    return "#" + rgb.map((c) => c.toString(16).padStart(2, "0")).join("").toUpperCase();
+  }
+
+  function linear(channel) {
+    const c = channel / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  }
+
+  function luminance(hex) {
+    const [r, g, b] = parseHex(hex).map(linear);
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+
+  function contrast(a, b) {
+    const la = luminance(a), lb = luminance(b);
+    const hi = Math.max(la, lb), lo = Math.min(la, lb);
+    return (hi + 0.05) / (lo + 0.05);
+  }
+
+  // A blend amount as an exact fraction [numerator, denominator] (BigInt), read from its shortest decimal form,
+  // as the build does with Fraction(str(t)): 0.12 is 12/100, not the nearest binary float.
+  function exact(t) {
+    const m = /^(\d+)(?:\.(\d+))?(?:e([+-]?\d+))?$/.exec(String(t));
+    if (!m) throw new RangeError("invalid blend amount");
+    const digits = m[1] + (m[2] || "");
+    const exp = (m[3] ? parseInt(m[3], 10) : 0) - (m[2] || "").length;
+    const n = BigInt(digits), ten = 10n ** BigInt(Math.abs(exp));
+    return exp >= 0 ? [n * ten, 1n] : [n, ten];
+  }
+
+  // `t` of fg over bg per sRGB channel, rounding half up: floor(t*f + (1-t)*b + 1/2) in integers.
+  function blend(fg, bg, t) {
+    const [n, d] = exact(t);
+    if (n > d) throw new RangeError("blend amount is outside 0..1");
+    const f = parseHex(fg), b = parseHex(bg);
+    return toHex(f.map((x, i) => Number((2n * (n * BigInt(x) + (d - n) * BigInt(b[i])) + d) / (2n * d))));
+  }
+
+  function oklab(hex) {
+    const [r, g, b] = parseHex(hex).map(linear);
+    const l = (0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b) ** (1 / 3);
+    const m = (0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b) ** (1 / 3);
+    const s = (0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b) ** (1 / 3);
+    return [0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
+      1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
+      0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s];
+  }
+
+  function deltaE(a, b) {
+    const p = oklab(a), q = oklab(b);
+    return 100 * Math.sqrt((p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 + (p[2] - q[2]) ** 2);
+  }
+
+  function toOklch(hex) {
+    const [l, a, b] = oklab(hex);
+    return { l, c: Math.sqrt(a * a + b * b), h: Math.atan2(b, a) };
+  }
+
+  // Linear sRGB of an OKLCH color (the inverse of `oklab`), channels possibly outside 0..1.
+  function linearRgb(l, c, h) {
+    const a = c * Math.cos(h), b = c * Math.sin(h);
+    const l_ = (l + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+    const m_ = (l - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+    const s_ = (l - 0.0894841775 * a - 1.2914855480 * b) ** 3;
+    return [4.0767416621 * l_ - 3.3077115913 * m_ + 0.2309699292 * s_,
+      -1.2684380046 * l_ + 2.6097574011 * m_ - 0.3413193965 * s_,
+      -0.0041960863 * l_ - 0.7034186147 * m_ + 1.7076147010 * s_];
+  }
+
+  function inGamut(rgb) {
+    return rgb.every((v) => v >= -1e-7 && v <= 1 + 1e-7);
+  }
+
+  function encode(v) {
+    v = Math.min(1, Math.max(0, v));
+    const s = v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055;
+    return Math.min(255, Math.max(0, Math.floor(s * 255 + 0.5)));
+  }
+
+  // An OKLCH color as hex; outside sRGB, chroma is reduced (hue and lightness kept) until it fits.
+  function fromOklch(lch) {
+    const l = Math.min(1, Math.max(0, lch.l)), h = lch.h;
+    let c = Math.max(0, lch.c), rgb = linearRgb(l, c, h);
+    if (!inGamut(rgb)) {
+      let lo = 0, hi = c;
+      for (let i = 0; i < 40; i++) {
+        const mid = (lo + hi) / 2;
+        if (inGamut(linearRgb(l, mid, h))) lo = mid; else hi = mid;
+      }
+      c = lo;
+      rgb = linearRgb(l, c, h);
+    }
+    return toHex(rgb.map(encode));
+  }
+
+  // `dl` hundredths of OKLCH lightness added, chroma scaled by `dc` percent; hue kept.
+  function adjust(hex, dl, dc) {
+    if (!dl && !dc) return hex;
+    const lch = toOklch(hex);
+    return fromOklch({ l: lch.l + (dl || 0) / 100, c: lch.c * (1 + (dc || 0) / 100), h: lch.h });
+  }
+
+  function isObject(v) {
+    return v !== null && typeof v === "object" && !Array.isArray(v);
+  }
+
+  function colorNames(data) {
+    return (Array.isArray(data.groups) ? data.groups : []).flatMap((g) => (Array.isArray(g[1]) ? g[1] : []));
+  }
+
+  function intIn(v, lo, hi) {
+    return Number.isInteger(v) && v >= lo && v <= hi;
+  }
+
+  // Only known colors, roles and tints with values in range; anything else is dropped, and so is a "change"
+  // that equals the base.
+  function sanitize(saved, data) {
+    const out = { colors: {}, roles: {}, tints: {} };
+    if (!isObject(saved) || !isObject(data)) return out;
+    const names = colorNames(data);
+    if (isObject(saved.colors)) {
+      for (const name of names) {
+        const c = saved.colors[name];
+        if (!isObject(c)) continue;
+        const kept = {};
+        if (parseHex(c.hex)) kept.hex = c.hex.toUpperCase();
+        if (intIn(c.dl, -20, 20) && c.dl !== 0) kept.dl = c.dl;
+        if (intIn(c.dc, -50, 50) && c.dc !== 0) kept.dc = c.dc;
+        if (Object.keys(kept).length) out.colors[name] = kept;
+      }
+    }
+    const roles = isObject(data.roles) ? data.roles : {};
+    if (isObject(saved.roles)) {
+      for (const [contract, members] of Object.entries(roles)) {
+        for (const [role, base] of Object.entries(members)) {
+          const key = contract + "." + role, v = saved.roles[key];
+          if (names.includes(v) && v !== base) out.roles[key] = v;
+        }
+      }
+    }
+    const tints = isObject(data.tints) ? data.tints : {};
+    if (isObject(saved.tints)) {
+      for (const [name, base] of Object.entries(tints)) {
+        const v = saved.tints[name];
+        if (typeof v === "number" && v >= 0 && v <= 0.4 && v !== base) out.tints[name] = v;
+      }
+    }
+    return out;
+  }
+
+  // The effective palette: every color's hex, every role's color name, the tints, the blends and the ANSI slots.
+  function resolve(base, state, data) {
+    state = state || {};
+    const changes = state.colors || {}, roleChanges = state.roles || {}, tintChanges = state.tints || {};
+    const colors = {};
+    for (const name of colorNames(data)) {
+      const c = changes[name] || {};
+      colors[name] = adjust(c.hex || base.colors[name], c.dl || 0, c.dc || 0);
+    }
+    const roles = {};
+    for (const [contract, members] of Object.entries(data.roles)) {
+      for (const [role, name] of Object.entries(members)) {
+        roles[contract + "." + role] = roleChanges[contract + "." + role] || name;
+      }
+    }
+    const tints = Object.assign({}, data.tints, tintChanges);
+    // An ANSI slot that is a palette color in the base follows that color; the others stay as they are.
+    const ansi = {};
+    for (const [slot, hex] of Object.entries(base.ansi)) {
+      const owner = colorNames(data).find((n) => base.colors[n].toUpperCase() === hex.toUpperCase());
+      ansi[slot] = owner ? colors[owner] : hex.toUpperCase();
+    }
+    const resolved = { colors, roles, tints, ansi, blends: {} };
+    for (const [variable, fg, over, tint] of data.blends) {
+      resolved.blends[variable] = blend(ref(resolved, fg), ref(resolved, over), tintOf(resolved, tint));
+    }
+    return resolved;
+  }
+
+  function tintOf(resolved, spec) {
+    return resolved.tints[spec.replace(/^tint\./, "")];
+  }
+
+  // The color name a reference stands for: `diag.diff_add` is `green`; an ANSI slot or a color is itself.
+  function nameOf(resolved, spec) {
+    return spec in resolved.roles ? resolved.roles[spec] : spec;
+  }
+
+  // A color, role or ANSI reference as hex.
+  function ref(resolved, spec) {
+    if (spec in resolved.colors) return resolved.colors[spec];
+    if (spec in resolved.roles) return resolved.colors[resolved.roles[spec]];
+    if (spec.startsWith("ansi.")) return resolved.ansi[spec.slice(5)];
+    throw new RangeError("unknown reference " + spec);
+  }
+
+  // A reference, or a measured blend written `blend:<fg>:<base>:<tint>`, as hex.
+  function background(resolved, spec) {
+    if (!spec.startsWith("blend:")) return ref(resolved, spec);
+    const [, fg, over, tint] = spec.split(":");
+    return blend(ref(resolved, fg), ref(resolved, over), tintOf(resolved, tint));
+  }
+
+  function fill(template, values) {
+    return template.replace(/\{(\w+)\}/g, (all, key) => (key in values ? String(values[key]) : all));
+  }
+
+  function one(x) { return x.toFixed(1); }
+
+  // A ratio below its floor, never rounded up to the floor: 4.497 is "4.49".
+  function below(x) { return (Math.floor(x * 100) / 100).toFixed(2); }
+
+  function groupOf(data, title) {
+    const g = (data.groups || []).find((entry) => entry[0] === title);
+    return g ? g[1] : [];
+  }
+
+  // Each finding names the control it belongs to (`at`: a color name or a `contract.role`).
+  function evaluate(resolved, data) {
+    const out = [], t = data.thresholds, m = data.messages, colors = resolved.colors;
+    const push = (level, key, at, values) => out.push({ level, key, at, text: fill(m[level === "floor" ? "floor" : key], values) });
+    for (const [label, fg, bg, minimum] of data.pairs) {
+      const ratio = contrast(ref(resolved, fg), background(resolved, bg));
+      if (ratio < minimum) {
+        // Every ANSI pair is on `bg`, and the slots that are palette colors also have their color's own pair.
+        push("floor", label, fg.startsWith("ansi.") ? "bg" : fg, { name: label, value: below(ratio), floor: one(minimum) });
+      }
+    }
+    const shown = groupOf(data, "Text").concat(groupOf(data, "Accents"));
+    const accents = groupOf(data, "Accents");
+    const bgHex = colors.bg;
+    for (const name of shown) {
+      const ratio = contrast(colors[name], bgHex);
+      if (ratio > t.too_bright + 0.05) push("away", "too_bright", name, { name, value: one(ratio), high: one(t.too_bright) });
+    }
+    for (const name of data.accents) {
+      const ratio = contrast(colors[name], bgHex);
+      if (ratio < t.band[0] - EPS || ratio > t.band[1] + EPS) {
+        push("away", "uneven", name, { name, value: one(ratio), low: one(t.band[0]), high: one(t.band[1]) });
+      }
+    }
+    for (const name of shown) {
+      const c = toOklch(colors[name]).c;
+      if (c > t.max_chroma + EPS) push("away", "too_saturated", name, { name, value: one(c * 100), high: one(t.max_chroma * 100) });
+    }
+    const bgL = toOklch(bgHex).l;
+    if (bgL < t.bg_min_l - EPS) push("away", "bg_too_dark", "bg", { name: "bg", value: one(bgL * 100), floor: one(t.bg_min_l * 100) });
+    for (let i = 0; i < accents.length; i++) {
+      for (let j = i + 1; j < accents.length; j++) {
+        const d = deltaE(colors[accents[i]], colors[accents[j]]);
+        if (d < t.min_delta_e - EPS) {
+          push("away", "too_close", accents[i], { name: accents[i], other: accents[j], value: one(d), low: one(t.min_delta_e) });
+        }
+      }
+    }
+    const focus = resolved.roles["ui.focus"];
+    for (const [role, name] of Object.entries(resolved.roles)) {
+      if (name === "red" && !data.reserved.red_roles.includes(role)) push("away", "red_elsewhere", role, { role, name });
+      if (name === focus && !data.reserved.focus_roles.includes(role)) push("away", "focus_shared", role, { role, name });
+    }
+    return out;
+  }
+
+  function signed(n) { return (n > 0 ? "+" : "-") + Math.abs(n); }
+
+  function pad(text, width) { return text + " ".repeat(Math.max(0, width - text.length)); }
+
+  // The changes as text shaped like the palette file, then the findings as comments.
+  function toText(base, state, resolved, findings, data) {
+    state = state || {};
+    const blocks = [];  // [heading, [[key, value, comment]]]
+    const colorRows = [];
+    for (const name of colorNames(data)) {
+      const c = (state.colors || {})[name];
+      if (!c) continue;
+      const notes = ["base " + base.colors[name]];
+      if (c.hex) notes.push("picked " + c.hex);
+      if (c.dl) notes.push("lightness " + signed(c.dl));
+      if (c.dc) notes.push("color " + signed(c.dc) + " %");
+      colorRows.push([name, '"' + resolved.colors[name] + '"', notes.join(", ")]);
+    }
+    if (colorRows.length) blocks.push(["[colors]", colorRows]);
+    for (const [contract, members] of Object.entries(data.roles)) {
+      const rows = [];
+      for (const [role, name] of Object.entries(members)) {
+        const v = (state.roles || {})[contract + "." + role];
+        if (v) rows.push([role, '"' + v + '"', "base " + name]);
+      }
+      if (rows.length) blocks.push(["[roles." + contract + "]", rows]);
+    }
+    const tintRows = [];
+    for (const [name, v] of Object.entries(data.tints)) {
+      const changed = (state.tints || {})[name];
+      if (changed !== undefined) tintRows.push([name, String(changed), "base " + v]);
+    }
+    if (tintRows.length) blocks.push(["[tints]", tintRows]);
+
+    const lines = ["# Umber Calm " + data.release + ": changes from the base palette"];
+    if (!blocks.length) lines.push("# No changes yet.");
+    const width = Math.max(0, ...blocks.map(([, rows]) => {
+      const keyWidth = Math.max(...rows.map((r) => r[0].length));
+      return Math.max(...rows.map((r) => keyWidth + 3 + r[1].length));
+    })) + 3;
+    blocks.forEach(([heading, rows], i) => {
+      if (i) lines.push("");
+      lines.push(heading);
+      const keyWidth = Math.max(...rows.map((r) => r[0].length));
+      for (const [key, value, comment] of rows) lines.push(pad(pad(key, keyWidth) + " = " + value, width) + "# " + comment);
+    });
+    if (findings.length) lines.push("");
+    for (const [level, heading] of [["floor", "# Below a floor"], ["away", "# Away from Umber Calm"]]) {
+      const found = findings.filter((f) => f.level === level);
+      if (!found.length) continue;
+      lines.push(heading);
+      for (const f of found) lines.push("#   " + f.text);
+    }
+    return lines.join("\n") + "\n";
+  }
+
+  const UmberPlay = {
+    parseHex, toHex, contrast, blend, deltaE, toOklch, fromOklch, adjust,
+    sanitize, resolve, evaluate, toText, ref, background, nameOf,
+  };
+  root.UmberPlay = UmberPlay;
+  if (typeof module !== "undefined" && module.exports) module.exports = UmberPlay;
+})(typeof globalThis !== "undefined" ? globalThis : this);
+
+// The palette page's wiring: shows the edit panel. (Filled in by the next step.)
+(function () {
+  "use strict";
+  document.getElementById("play").hidden = false;
+  document.body.classList.add("play");
+})();
+</script>
 </body>
 </html>

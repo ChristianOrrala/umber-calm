@@ -1,11 +1,13 @@
 import json, re, shutil, subprocess, unittest
 from tests.helpers import REPO, load_real_palette
-from umber import checks, color, pageplay, readability
+from umber import checks, color, cvd, pageplay, palettepage, readability
 
 P = load_real_palette()
 CORE = REPO / "tools/umber/play_core.js"
 BASE = {"colors": P.colors, "ansi": P.ansi}
 DATA = pageplay.data(P)
+PAGE = palettepage.render(P)
+STYLE = re.search(r"<style>(.*?)</style>", PAGE, re.S).group(1)
 
 
 def node(expr, payload):
@@ -95,6 +97,52 @@ class DataTest(unittest.TestCase):
         text = " ".join(pageplay.MESSAGES.values())
         for label, pattern in checks.WORDING_PATTERNS:
             self.assertIsNone(pattern.search(text), label)
+
+
+class PanelTest(unittest.TestCase):
+    def test_the_panel_is_hidden_until_the_script_runs(self):
+        self.assertIn('<aside class="panel" id="play" hidden>', PAGE)
+        self.assertNotIn('class="play"', PAGE.split("<script", 1)[0])
+        self.assertRegex(STYLE, r"body\.play \.page\s*\{[^}]*grid-template-columns")
+
+    def test_every_color_role_and_tint_has_a_control(self):
+        for name in P.colors:
+            self.assertRegex(PAGE, rf'data-color="{name}"[^>]*>.*?<input type="color"', name)
+        for contract, roles in P.roles.items():
+            for role, base in roles.items():
+                row = re.search(rf'data-role="{contract}\.{role}".*?</select>', PAGE, re.S).group(0)
+                self.assertEqual(row.count("<option"), len(P.colors))
+                self.assertIn(f"<option selected>{base} (base)</option>", row)
+        self.assertEqual(sorted(re.findall(r'data-tint="([a-z]+)"', PAGE)), ["diag", "diff", "search"])
+
+    def test_one_script_and_nothing_loaded(self):
+        scripts = re.findall(r"<script([^>]*)>(.*?)</script>", PAGE, re.S)
+        self.assertEqual([a.strip() for a, _ in scripts], ['type="application/json" id="play-data"', ""])
+        code = scripts[1][1]
+        for token in ("fetch(", "XMLHttpRequest", "WebSocket", "EventSource", "sendBeacon", "import(", "http"):
+            self.assertNotIn(token, code)
+        for body in (scripts[0][1], code):
+            self.assertIsNone(re.search(r"#[0-9A-Fa-f]{6}\b", body))
+        self.assertIn("<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'\">", PAGE)
+        for token in ("<link", "<iframe", "src=", "@import"):
+            self.assertNotIn(token, PAGE)
+        self.assertEqual(re.findall(r"url\((?!#cvd-)", PAGE), [])
+
+    def test_undo_and_reset_stay_readable(self):
+        rule = re.search(r"body\.play \.pfoot[^{]*\{([^}]*)\}", STYLE).group(1)
+        self.assertIn("var(--fixed-bg)", rule)
+        self.assertIn("var(--fixed-text)", rule)
+        self.assertEqual(re.findall(r"var\(--(?!fixed-)", rule), [])
+
+    def test_the_filters_follow_the_color_vision_code(self):
+        for kind, m in cvd.MATRICES.items():
+            block = re.search(rf'<filter id="cvd-{kind}".*?</filter>', PAGE, re.S).group(0)
+            for value in m[0]:
+                self.assertIn(f"{value:g}", block)
+
+    def test_the_data_block_is_the_data(self):
+        block = re.search(r'<script type="application/json" id="play-data">(.*?)</script>', PAGE, re.S).group(1)
+        self.assertEqual(json.loads(block), json.loads(json.dumps(pageplay.data(P))))
 
 
 if __name__ == "__main__":

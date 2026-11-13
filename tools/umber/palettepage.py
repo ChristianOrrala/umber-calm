@@ -10,7 +10,7 @@ import re
 from dataclasses import dataclass
 from string import Template
 
-from . import color, readability
+from . import color, pageplay, readability
 from .palette import ANSI_SLOTS, Palette, PaletteError
 
 BACKGROUNDS = ("bg_dim", "bg", "surface", "overlay")
@@ -185,6 +185,8 @@ def css_variables(pal: Palette) -> str:
     lines += [f"--{contract}-{role}: var(--{name});" for contract, roles in pal.roles.items() for role, name in roles.items()]
     lines += [f"{var}: {readability.background(pal, spec)};" for var, spec in BLENDS]
     lines += ["--page-emphasis: var(--text_bright);", "--chat-yours: var(--bg_dim);"]
+    # The edit panel's footer reads only these, so Undo and Reset all stay readable whatever is edited.
+    lines += [f"--fixed-{key}: {pal.colors[name]};" for key, name in (("bg", "surface"), ("text", "text"), ("border", "inactive"))]
     return "\n".join(f"  {line}" for line in lines) + "\n"
 
 
@@ -370,6 +372,7 @@ _PAGE = Template("""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
 <title>${title} palette</title>
 <style>
 :root {
@@ -388,6 +391,7 @@ ${css}</style>
   <nav><a href="#colors">Colors</a><a href="#demo">Demo</a><a href="#terminal">Terminal and states</a></nav>
 </header>
 
+${panel}
 <section id="colors">
   <h2>Colors</h2>
   <p>${note}</p>
@@ -420,6 +424,9 @@ ${states}      </div>
 </footer>
 
 </div>
+${filters}<script type="application/json" id="play-data">${data}</script>
+<script>
+${script}</script>
 </body>
 </html>
 """)
@@ -595,7 +602,7 @@ def _color_rows(pal: Palette) -> str:
         for name in names:
             roles = " \u00b7 ".join(roles_using(pal, name))
             out.append(
-                f'    <tr><td class="swc"><span class="sw" style="background:var(--{name})"></span></td>'
+                f'    <tr data-color="{_esc(name)}"><td class="swc"><span class="sw" style="background:var(--{name})"></span></td>'
                 f'<td class="name">{_esc(name)}</td><td class="hex">{pal.colors[name]}</td>'
                 f'<td class="purpose">{_esc(PURPOSE[name])}</td>'
                 f'<td class="seen"><span class="seen-main">{_esc(SEEN[name])}</span><span class="roles">{_esc(roles)}</span></td>'
@@ -617,8 +624,8 @@ def _ansi(pal: Palette) -> str:
 
 def _states(pal: Palette) -> str:
     out = []
-    for spec, state in zip(_STATE_SPECS, states(pal)):
-        out.append(f'        <div class="state"><span class="sample" style="background:var({spec.bg_var});'
+    for index, (spec, state) in enumerate(zip(_STATE_SPECS, states(pal))):
+        out.append(f'        <div class="state" data-state="{index}"><span class="sample" style="background:var({spec.bg_var});'
                    f'color:var({spec.fg_var})">{_esc(state.label)}</span>'
                    f'<small>{_esc(state.note)} {state.ratio:.1f}</small></div>\n')
     return "".join(out)
@@ -630,5 +637,6 @@ def render(pal: Palette) -> str:
     return _PAGE.substitute(
         title=_esc(pal.meta["name"]), release=_esc(pal.meta["release"]), count=len(pal.colors),
         license=_esc(pal.meta["license"]), homepage=_esc(pal.meta["homepage"]),
-        variables=css_variables(pal), mono=MONO, sans=SANS, css=_PAGE_CSS + _DEMO_CSS + _syntax_css(pal) + _PHONE_CSS + _DEMO_PHONE_CSS,
-        note=_note(), rows=_color_rows(pal), demo=demo(pal), ansi=_ansi(pal), states=_states(pal))
+        variables=css_variables(pal), mono=MONO, sans=SANS, css=_PAGE_CSS + _DEMO_CSS + _syntax_css(pal) + _PHONE_CSS + _DEMO_PHONE_CSS + pageplay.PLAY_CSS,
+        note=_note(), rows=_color_rows(pal), demo=demo(pal), ansi=_ansi(pal), states=_states(pal),
+        panel=pageplay.panel(pal), filters=pageplay.filters(), data=pageplay.data_block(pal), script=pageplay.script())
