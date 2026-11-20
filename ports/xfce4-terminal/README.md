@@ -23,7 +23,7 @@ Choose another preset and delete the file.
 
 ## Verification
 
-Current digest: `sha256:56ad80eb74bd5d1ec794ab44a8ff6ef0a64e4e1e617207dbc70e2ccd049fbc9b`
+Current digest: `sha256:69ac5da661f3ee0a889e49a10494a84263c315ea6e50c655777cdafa4a737c4b`
 
 Print it yourself with `python3 tools/build.py digest xfce4-terminal`. It covers these files:
 

@@ -1291,6 +1291,9 @@ class LinuxTerminalPorts(unittest.TestCase):
         xfce = pf.ini(out("ports/xfce4-terminal/umber-calm.theme"))["Scheme"]
         self.assertEqual(xfce["ColorBackground"], P.colors["bg"])
         self.assertEqual(len(xfce["ColorPalette"].split(";")), 16)
+        # xfce4-terminal: ColorSelection is the selected-text colour, ColorSelectionBackground the highlight.
+        self.assertEqual(xfce["ColorSelection"], P.resolve("term.selection_fg"))
+        self.assertEqual(xfce["ColorSelectionBackground"], P.resolve("term.selection_bg"))
         termux = pf.ini(out("ports/termux/colors.properties"), sectionless=True)["root"]
         self.assertEqual(termux["color8"], P.ansi["bright_black"])
         self.assertEqual(len([k for k in termux if re.fullmatch(r"color\d+", k)]), 16)

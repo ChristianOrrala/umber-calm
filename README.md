@@ -288,7 +288,7 @@ A tier is supported only while its last real-app test covers the exact files you
 | Waybar | 🧪 experimental | — |  |  | `f055dac24595` |  |
 | WezTerm | ✅ supported | 2026-11-07 | 20260901 | macOS 26.6.2 | `a8fbc485f7f2` |  |
 | Windows Terminal | 🧪 experimental | — |  |  | `82d37fd73d36` |  |
-| Xfce Terminal | 🧪 experimental | — |  |  | `56ad80eb74bd` |  |
+| Xfce Terminal | 🧪 experimental | — |  |  | `69ac5da661f3` |  |
 | Xresources (xterm, urxvt; st with the xresources patch) | 🧪 experimental | — |  |  | `7f9c13453c88` |  |
 | yazi | 🧪 experimental | — |  |  | `b2a69ec86e80` |  |
 | zathura | 🧪 experimental | — |  |  | `a687ceefae88` |  |
