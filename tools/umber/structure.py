@@ -751,16 +751,18 @@ def _claude_code(root: Path, text: str) -> list[str]:
     return problems
 
 
-# Orca, pinned to stablyai/orca main at fca1d7b: docs/reference/plugin-themes.md, plugin-theme-tokens.md and
-# plugin-manifest.md; src/shared/terminal-themes/terminal-custom-themes.ts (TERMINAL_COLOR_KEYS) and
-# src/renderer/src/lib/plugin-theme-contrast-rules.ts (which surfaces may be translucent: those checked over a layer).
-ORCA_FIXTURE = "orca-main-fca1d7b"
+# Orca, pinned to stablyai/orca main at cadff971: docs/reference/plugin-themes.md, plugin-theme-tokens.md and
+# plugin-manifest.md; src/shared/plugins/artifacts/plugin-theme-artifact.ts (PLUGIN_APP_THEME_TOKENS),
+# src/shared/terminal-themes/terminal-custom-themes.ts (TERMINAL_COLOR_KEYS) and
+# src/renderer/src/app-shell/appearance/plugin-theme-contrast-rules.ts (which surfaces may be translucent: those checked
+# over a layer).
+ORCA_FIXTURE = "orca-main-cadff971"
 ORCA_FILE_LIMIT = 16 * 1024  # each theme file is at most 16 KiB
 ORCA_THEME_TOP = ("schemaVersion", "base", "tokens", "tokenColors")
 ORCA_TERMINAL_TOP = ("schemaVersion", "mode", "terminal")
 ORCA_TRANSLUCENT = {"--worktree-sidebar-active", "--host-badge", "--chat-user-message", "--chat-inline-code",
-                    "--chat-code-block", "--chat-selection", *(f"--diff-{side}-{kind}" for side in ("added", "removed")
-                                                               for kind in ("background", "emphasis", "gutter"))}
+                    "--chat-code-block", "--chat-selection", "--editor-selection",
+                    *(f"--diff-{side}-{kind}" for side in ("added", "removed") for kind in ("background", "emphasis", "gutter"))}
 ORCA_FONT_STYLE = re.compile(r"(?:italic|bold|underline|strikethrough)(?: (?:italic|bold|underline|strikethrough))*|")
 ORCA_MANIFEST_TOP = ("$schema", "manifestVersion", "id", "name", "version", "description", "author", "repository",
                      "homepage", "license", "engines", "execution", "contributes")

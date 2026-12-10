@@ -1,10 +1,10 @@
 # Orca — Umber Calm
 
-> ⚠️ **Warning:** Orca paints some colors in code that no theme reaches. The code editor takes its cursor and its selection from the focus ring, so selections are tinted orange (the ring at 30 %, 15 % when the editor is not focused) and comments inside a selection read about 2.7:1. The editor colors bracket pairs with Monaco's defaults (gold, orchid and blue). Agent status dots use Orca's own amber, trust and approval dialogs keep Orca's colors, and program icons keep their own.
+> ⚠️ **Warning:** Orca paints some colors in code that no theme reaches. The code editor takes its cursor from the focus ring, so it is orange. Before Orca 1.4.260 the editor also takes its selection from the ring, so selections there are tinted orange (the ring at 30 %, 15 % when the editor is not focused) and comments inside a selection read about 2.7:1. The editor colors bracket pairs with Monaco's defaults (gold, orchid and blue). Agent status dots use Orca's own amber, trust and approval dialogs keep Orca's colors, and program icons keep their own.
 
-Tier: ✅ supported
+Tier: 🧪 experimental (the last verification was for an earlier revision of these files)
 
-Target version: main (fca1d7b) · Minimum version: 1.4.246 · Format documentation: https://github.com/stablyai/orca/blob/main/docs/reference/plugin-themes.md
+Target version: main (cadff971) · Minimum version: 1.4.246 · Format documentation: https://github.com/stablyai/orca/blob/main/docs/reference/plugin-themes.md
 
 Verified on: 1.4.253 · macOS 26.6.2 (2026-11-08)
 
@@ -19,18 +19,20 @@ Pick other themes in Appearance and Terminal, then remove the folder under Setti
 ## Verification checklist
 
 - [ ] window, editor and terminals on bg with warm text; both sidebars and the tab strip a step darker; cards, menus and popovers a step lighter
-- [ ] focus rings, the editor cursor, the active tab line and the terminal cursor are orange; editor selections tinted orange (known limit); nothing else is
+- [ ] focus rings, the editor cursor and the terminal cursor are orange; nothing else is (the active tab is a lighter pill, with no orange line, from Orca 1.4.292)
 - [ ] workspace sidebar: hovered rows a step lighter, the current workspace on the selection color, host badges readable on every row
 - [ ] secondary text readable: inactive tabs, descriptions, settings help
+- [ ] editor selection on the selection color, not orange, with find matches showing through it; a step fainter when the editor is not focused
+- [ ] menus, popovers and dialogs outlined, menu separators, and the line between Bots and Projects in the workspace sidebar all on the border color
 - [ ] inputs, switches and checkboxes have visible borders; primary buttons light with dark text
 - [ ] editor: keywords gold, functions teal-slate, types sea-green, strings olive, constants mauve, operators tan, comments muted italic
 - [ ] diffs: changed lines on the light tint, changed words and the gutter stronger; Source Control file statuses (added and untracked green, modified blue, deleted red, ignored muted)
-- [ ] agent chat: your messages on a soft band, code on the background, bold text brighter, links blue, selection readable
+- [ ] agent chat: your messages on a soft band, code on the background with a thin border around inline code, bold text brighter, links blue, selection readable
 - [ ] terminal: 16 ANSI colors, selection
 
 ## Verification
 
-Current digest: `sha256:784b295cba5422df21e477c410b8a8f0af91d1c2a73e36db6824e28320330121`
+Current digest: `sha256:7073c14f6c87d0db29b7430da48d61a125c840b31d6b01d014fcda879d8df0f8`
 
 Print it yourself with `python3 tools/build.py digest orca`. It covers these files:
 

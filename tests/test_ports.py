@@ -1399,7 +1399,7 @@ class AppPorts(unittest.TestCase):
                 self.assertTrue(p.target_version.startswith("unpinned"), pid)
 
 
-# Orca, pinned to stablyai/orca main at fca1d7b (see structure.ORCA_FIXTURE for the files read).
+# Orca, pinned to stablyai/orca main at cadff971 (see structure.ORCA_FIXTURE for the files read).
 ORCA_TOKENS = REPO / f"tests/fixtures/{structure.ORCA_FIXTURE}-theme-tokens.txt"
 ORCA_TERMINAL_KEYS = REPO / f"tests/fixtures/{structure.ORCA_FIXTURE}-terminal-keys.txt"
 ORCA_ROLES = {  # opaque token -> palette role (or palette color, for chart series and emphasis)
@@ -1408,6 +1408,7 @@ ORCA_ROLES = {  # opaque token -> palette role (or palette color, for chart seri
     "--primary": "ui.text", "--primary-foreground": "ui.bg", "--secondary": "ui.selection_bg",
     "--secondary-foreground": "ui.text", "--muted": "ui.surface", "--muted-foreground": "ui.text_secondary",
     "--accent": "ui.selection_bg", "--accent-foreground": "ui.selection_fg", "--border": "ui.border_strong",
+    "--floating-border": "ui.border_strong", "--menu-separator": "ui.border_strong",
     "--input": "ui.border", "--ring": "ui.focus",
     "--chart-1": "blue", "--chart-2": "green", "--chart-3": "yellow", "--chart-4": "purple", "--chart-5": "cyan",
     "--sidebar": "ui.chrome", "--sidebar-foreground": "ui.text", "--sidebar-primary": "ui.text",
@@ -1415,26 +1416,31 @@ ORCA_ROLES = {  # opaque token -> palette role (or palette color, for chart seri
     "--sidebar-accent-foreground": "ui.selection_fg", "--sidebar-border": "ui.border_strong", "--sidebar-ring": "ui.focus",
     "--worktree-sidebar": "ui.chrome", "--worktree-sidebar-foreground": "ui.text",
     "--worktree-sidebar-accent": "ui.surface", "--worktree-sidebar-accent-foreground": "ui.text",
-    "--worktree-sidebar-border": "ui.border_strong", "--worktree-sidebar-ring": "ui.focus",
+    "--worktree-sidebar-border": "ui.border_strong", "--worktree-sidebar-section-divider": "ui.border_strong",
+    "--worktree-sidebar-ring": "ui.focus",
     "--worktree-sidebar-active": "ui.selection_bg", "--worktree-sidebar-active-border": "ui.border_strong",
     "--host-badge-foreground": "ui.text",
     "--tab-bar": "ui.chrome", "--tab-active": "ui.bg", "--tab-active-foreground": "ui.text",
     "--tab-active-indicator": "ui.focus", "--tab-inactive": "ui.chrome", "--tab-inactive-foreground": "ui.text_secondary",
     "--split-divider": "ui.border", "--split-divider-hover": "ui.text_secondary",
     "--chat-bold-foreground": "text_bright", "--chat-muted-foreground": "ui.text_secondary",
-    "--chat-inline-code": "ui.bg", "--chat-inline-code-foreground": "syntax.code", "--chat-code-block": "ui.bg",
+    "--chat-inline-code": "ui.bg", "--chat-inline-code-foreground": "syntax.code",
+    "--chat-inline-code-border": "ui.border_strong", "--chat-code-block": "ui.bg",
     "--chat-selection": "ui.selection_bg", "--chat-selection-foreground": "ui.selection_fg",
-    "--text-link": "syntax.link", "--diff-added": "diag.diff_add", "--diff-removed": "diag.diff_delete",
+    "--text-link": "syntax.link", "--theme-accent-foreground": "ui.bg", "--diff-added": "diag.diff_add", "--diff-removed": "diag.diff_delete",
     "--git-decoration-added": "diag.diff_add", "--git-decoration-modified": "diag.diff_change",
     "--git-decoration-deleted": "diag.diff_delete", "--git-decoration-renamed": "diag.ok",
     "--git-decoration-untracked": "diag.ok", "--git-decoration-copied": "diag.ok",
     "--git-decoration-ignored": "ui.text_secondary"}
 ORCA_TINTS = {  # translucent token -> (palette role, alpha); Orca paints these over the layer its checks name
     "--host-badge": ("ui.text", "17"), "--chat-user-message": ("ui.text", "12"),
+    # Painted over the editor, text at 28 lands on the selection color (overlay), and find matches still show through.
+    "--editor-selection": ("ui.text", "28"),
     # 12 % lines plus 12 % changed words stack to the 22 % diff tint, as in VS Code; the gutter takes the 22 % itself.
     "--diff-added-background": ("diag.diff_add", "1E"), "--diff-added-emphasis": ("diag.diff_add", "1D"),
     "--diff-added-gutter": ("diag.diff_add", "38"), "--diff-removed-background": ("diag.diff_delete", "1E"),
     "--diff-removed-emphasis": ("diag.diff_delete", "1D"), "--diff-removed-gutter": ("diag.diff_delete", "38")}
+# --tab-active-indicator is ignored from Orca 1.4.292; it is still set for the older versions the port supports.
 ORCA_FOCUS = {"--ring", "--sidebar-ring", "--worktree-sidebar-ring", "--tab-active-indicator"}
 ORCA_TERMINAL_ROLES = {"background": "term.background", "foreground": "term.foreground", "cursor": "term.cursor",
                        "cursorAccent": "term.cursor_text", "selectionBackground": "term.selection_bg",
@@ -1445,8 +1451,8 @@ ORCA_ANSI = {"black": "black", "red": "red", "green": "green", "yellow": "yellow
              "brightMagenta": "bright_magenta", "brightCyan": "bright_cyan", "brightWhite": "bright_white"}
 # Orca's derived chat colors (src/shared/plugins/artifacts/plugin-theme-css-fallbacks.ts, dark base): name ->
 # (percent of --foreground, the color it is mixed into).
-ORCA_CHAT_DERIVED = (("--chat-canvas", 5, "--background"), ("--chat-foreground", 78, "--chat-canvas"),
-                     ("--chat-foreground-strong", 90, "--chat-canvas"), ("--chat-code-foreground", 85, "--chat-canvas"),
+ORCA_CHAT_DERIVED = (("--chat-canvas", 5, "--background"), ("--chat-foreground", 88, "--chat-canvas"),
+                     ("--chat-foreground-strong", 98, "--chat-canvas"), ("--chat-code-foreground", 85, "--chat-canvas"),
                      ("--chat-link", 30, "--text-link"), ("--chat-diff-added", 30, "--diff-added"),
                      ("--chat-diff-removed", 30, "--diff-removed"))
 
@@ -1474,8 +1480,8 @@ def orca_painted(token: str, over: tuple[str, ...], e: dict[str, str]) -> str:
 
 
 def orca_contrast_rules() -> list[tuple[str, str, tuple[str, ...], float]]:
-    """(surface, text, layers beneath the surface, floor): src/renderer/src/lib/plugin-theme-contrast-rules.ts at
-    fca1d7b. The code-block/muted pair also passes there when no worse than on the chat; it clears 4.5 here anyway."""
+    """(surface, text, layers beneath the surface, floor): src/renderer/src/app-shell/appearance/
+    plugin-theme-contrast-rules.ts at cadff971. The code-block/muted pair also passes there when no worse than on the chat; it clears 4.5 here anyway."""
     def pair(surface, text, over=()):
         return (surface, text, tuple(over), 4.5)
 
@@ -1489,10 +1495,12 @@ def orca_contrast_rules() -> list[tuple[str, str, tuple[str, ...], float]]:
         ("--sidebar-primary", "--sidebar-primary-foreground"), ("--sidebar-accent", "--sidebar-accent-foreground"),
         ("--worktree-sidebar", "--worktree-sidebar-foreground"),
         ("--worktree-sidebar-accent", "--worktree-sidebar-accent-foreground"),
-        ("--tab-active", "--tab-active-foreground"), ("--tab-inactive", "--tab-inactive-foreground"),
-        ("--tab-inactive", "--tab-active-foreground"), ("--editor-surface", "--text-link"),
+        ("--editor-surface", "--text-link"), ("--text-link", "--theme-accent-foreground"),
         ("--chat-canvas", "--chat-bold-foreground"), ("--chat-canvas", "--chat-muted-foreground"))]
-    rules += [pair("--worktree-sidebar-active", "--worktree-sidebar-foreground", ["--worktree-sidebar"]),
+    rules += [pair(s, t, ["--tab-bar"]) for s, t in (("--tab-active", "--tab-active-foreground"),
+              ("--tab-inactive", "--tab-inactive-foreground"), ("--tab-inactive", "--tab-active-foreground"))]
+    rules += [pair("--editor-selection", "--foreground", ["--editor-surface"]),
+              pair("--worktree-sidebar-active", "--worktree-sidebar-foreground", ["--worktree-sidebar"]),
               pair("--host-badge", "--host-badge-foreground", ["--worktree-sidebar"]),
               chat("--chat-user-message", "--chat-foreground-strong"), chat("--chat-user-message", "--chat-bold-foreground"),
               chat("--chat-user-message", "--chat-link"), chat("--chat-code-block", "--chat-code-foreground"),
@@ -1522,8 +1530,8 @@ class OrcaPort(unittest.TestCase):
 
     def test_pinned_to_main_at_the_fixture_commit(self):
         p = port("orca")
-        self.assertEqual(p.target_version, "main (fca1d7b)")
-        self.assertEqual(structure.ORCA_FIXTURE, "orca-main-fca1d7b")
+        self.assertEqual(p.target_version, "main (cadff971)")
+        self.assertEqual(structure.ORCA_FIXTURE, "orca-main-cadff971")
         self.assertIn("/stablyai/orca/blob/main/", p.docs)
 
     def test_sets_every_token_and_terminal_key(self):
@@ -1565,10 +1573,12 @@ class OrcaPort(unittest.TestCase):
             self.assertEqual(len(self.e[text]), 7, f"{text} must be opaque")
             self.assertGreaterEqual(color.contrast(self.e[text], drawn), floor, f"{text} on {surface} over {over}")
         for ring, surface in (("--ring", "--background"), ("--sidebar-ring", "--sidebar"),
-                              ("--worktree-sidebar-ring", "--worktree-sidebar"), ("--tab-active-indicator", "--tab-active")):
+                              ("--worktree-sidebar-ring", "--worktree-sidebar")):
             self.assertGreaterEqual(color.contrast(self.t[ring], self.t[surface]), 2.0, ring)
-        for border in ("--border", "--input", "--sidebar-border", "--worktree-sidebar-border",
-                       "--worktree-sidebar-active-border", "--split-divider", "--split-divider-hover"):
+        for border in ("--border", "--floating-border", "--menu-separator", "--input", "--sidebar-border",
+                       "--worktree-sidebar-border", "--worktree-sidebar-section-divider",
+                       "--worktree-sidebar-active-border", "--split-divider", "--split-divider-hover",
+                       "--chat-inline-code-border"):
             self.assertRegex(self.t[border], f"^{HEX}$", border)
 
     def test_rows_and_chat_surfaces_stay_distinct(self):

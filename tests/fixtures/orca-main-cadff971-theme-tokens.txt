@@ -14,6 +14,8 @@
 --accent
 --accent-foreground
 --border
+--floating-border
+--menu-separator
 --input
 --ring
 --chart-1
@@ -34,6 +36,7 @@
 --worktree-sidebar-accent
 --worktree-sidebar-accent-foreground
 --worktree-sidebar-border
+--worktree-sidebar-section-divider
 --worktree-sidebar-ring
 --worktree-sidebar-active
 --worktree-sidebar-active-border
@@ -52,10 +55,13 @@
 --chat-muted-foreground
 --chat-inline-code
 --chat-inline-code-foreground
+--chat-inline-code-border
 --chat-code-block
 --chat-selection
 --chat-selection-foreground
 --text-link
+--theme-accent-foreground
+--editor-selection
 --diff-added
 --diff-added-background
 --diff-added-emphasis
