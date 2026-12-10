@@ -287,6 +287,16 @@
       "os": "macOS",
       "os_version": "26.6.2",
       "status": "verified"
+    },
+    {
+      "app_version": "1.4.302",
+      "date": "2026-12-10",
+      "digest": "sha256:25ec4ea031c1a31d3f26f7f3bc6e47c3b2cd8feea85ad37b562cd29b7e9f39ee",
+      "evidence": "",
+      "note": "0.6.0 loaded in the app. Theme files unchanged since the same-day checklist check; only the manifest version differs.",
+      "os": "macOS",
+      "os_version": "26.6.2",
+      "status": "verified"
     }
   ],
   "starship": [
