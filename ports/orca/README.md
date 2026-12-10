@@ -2,7 +2,7 @@
 
 > ⚠️ **Warning:** Orca paints some colors in code that no theme reaches. The code editor takes its cursor from the focus ring, so it is orange. Before Orca 1.4.260 the editor also takes its selection from the ring, so selections there are tinted orange (the ring at 30 %, 15 % when the editor is not focused) and comments inside a selection read about 2.7:1. The editor colors bracket pairs with Monaco's defaults (gold, orchid and blue). Agent status dots use Orca's own amber, trust and approval dialogs keep Orca's colors, and program icons keep their own.
 
-Tier: ✅ supported
+Tier: 🧪 experimental (the last verification was for an earlier revision of these files)
 
 Target version: main (cadff971) · Minimum version: 1.4.246 · Format documentation: https://github.com/stablyai/orca/blob/main/docs/reference/plugin-themes.md
 
@@ -32,7 +32,7 @@ Pick other themes in Appearance and Terminal, then remove the folder under Setti
 
 ## Verification
 
-Current digest: `sha256:7073c14f6c87d0db29b7430da48d61a125c840b31d6b01d014fcda879d8df0f8`
+Current digest: `sha256:25ec4ea031c1a31d3f26f7f3bc6e47c3b2cd8feea85ad37b562cd29b7e9f39ee`
 
 Print it yourself with `python3 tools/build.py digest orca`. It covers these files:
 

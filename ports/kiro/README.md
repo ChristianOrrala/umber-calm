@@ -4,7 +4,7 @@ Tier: ✅ supported
 
 Target version: 1.4.26 · Format documentation: https://kiro.dev/docs/upgrade-guides/migrating-from-vscode/
 
-Verified on: 1.4.86 · macOS 26.6.2 (2026-11-07)
+Verified on: 1.5.11 · macOS 26.6.2 (2026-12-10)
 
 ## Install
 
@@ -27,7 +27,7 @@ Uninstall Umber Calm for Kiro from the Extensions view.
 
 ## Verification
 
-Current digest: `sha256:20567f60da13fce57ef8c3b2e9c521c5f689315b7cad6e0a4ae522521d9cc4e7`
+Current digest: `sha256:042adab0e1a40ff6bafb0a39da601cb3f9c0a44a008cff78ebce8c4cd4301440`
 
 Print it yourself with `python3 tools/build.py digest kiro`. It covers these files:
 
@@ -37,6 +37,7 @@ Print it yourself with `python3 tools/build.py digest kiro`. It covers these fil
 
 | Date | Result | App version | OS | OS version | Note | Evidence | Digest |
 |---|---|---|---|---|---|---|---|
+| 2026-12-10 | ✅ verified | 1.5.11 | macOS | 26.6.2 | Clean profile, 0.6.0 vsix: 489/489 colors over CDP, 460 exact, 29 alpha rounding, no old greys; the 5 chat keys now resolve. |  | `042adab0e1a4` |
 | 2026-11-07 | ✅ verified | 1.4.86 | macOS | 26.6.2 | Clean profile, 0.5.0 vsix: 484/489 colors over CDP (5 VS Code-only chat keys), no old greys. |  | `20567f60da13` |
 | 2026-11-07 | ✅ verified | 1.4.86 | macOS | 26.6.2 | Clean profile: 484/489 colors resolve over CDP (5 VS Code-only chat keys), no old greys. |  | `d488a58bad20` |
 | 2026-11-05 | ✅ verified | 1.4.86 | macOS | 26.6.2 | Kiro 1.4.86, clean profile, 0.4.0 vsix: 484/489 colors resolve exactly over CDP (5 VS Code-only chat keys unregistered); theme unchanged since 0.3.0 |  | `ce445867b36e` |

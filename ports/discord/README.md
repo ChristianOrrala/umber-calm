@@ -27,7 +27,7 @@ Disable the theme and delete the file.
 
 ## Verification
 
-Current digest: `sha256:205ed35872db993016aca148755a8b430fad83d7cce5e1f8bdcaef8b041c4217`
+Current digest: `sha256:d053be45d3afae3c2f76d4ea1265daa48d1207bdf32f9c3db650bce8110e7084`
 
 Print it yourself with `python3 tools/build.py digest discord`. It covers these files:
 

@@ -32,7 +32,7 @@ Settings → Plugins → Umber Calm → Uninstall.
 
 ## Verification
 
-Current digest: `sha256:e670a288a4756af9d8a2265d065e27e038e31d30fd9723878cf501f3666626c5`
+Current digest: `sha256:8dd0f9c04af30894d73be7a2f2e48fa69e947f55f261d48ee1b5dcdc36aff64b`
 
 Print it yourself with `python3 tools/build.py digest jetbrains`. It covers these files:
 

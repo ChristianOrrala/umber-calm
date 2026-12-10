@@ -24,7 +24,7 @@ Choose another theme and delete the folder.
 
 ## Verification
 
-Current digest: `sha256:5713f2513941e36ed340aa4e30d6d0014ecfacc924843eb01c0c8de8900c0cce`
+Current digest: `sha256:0bd7fa9335a5d19ffd03cb9a8a47f910af4746c7a8c8433c864adf97a653c782`
 
 Print it yourself with `python3 tools/build.py digest obsidian`. It covers these files:
 

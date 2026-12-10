@@ -187,6 +187,16 @@
       "os": "macOS",
       "os_version": "26.6.2",
       "status": "verified"
+    },
+    {
+      "app_version": "1.5.11",
+      "date": "2026-12-10",
+      "digest": "sha256:042adab0e1a40ff6bafb0a39da601cb3f9c0a44a008cff78ebce8c4cd4301440",
+      "evidence": "",
+      "note": "Clean profile, 0.6.0 vsix: 489/489 colors over CDP, 460 exact, 29 alpha rounding, no old greys; the 5 chat keys now resolve.",
+      "os": "macOS",
+      "os_version": "26.6.2",
+      "status": "verified"
     }
   ],
   "kiro-crew": [
@@ -400,6 +410,16 @@
       "digest": "sha256:ae0a050733a17da289bb3e3abade5bc12c767dd8a4c44f37a65cc14995db0215",
       "evidence": "",
       "note": "Clean profile, 0.5.0 vsix: 489/489 colors over CDP, 460 exact, 29 alpha rounding, no old greys.",
+      "os": "macOS",
+      "os_version": "26.6.2",
+      "status": "verified"
+    },
+    {
+      "app_version": "1.147.0",
+      "date": "2026-12-10",
+      "digest": "sha256:609b0445fc3a02b82994dde0dc1230ea45439bad1920b1248bf066d1d3206438",
+      "evidence": "",
+      "note": "Clean profile, 0.6.0 vsix: 489/489 colors over CDP, 460 exact, 29 alpha rounding, no old greys.",
       "os": "macOS",
       "os_version": "26.6.2",
       "status": "verified"

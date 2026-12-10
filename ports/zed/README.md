@@ -24,7 +24,7 @@ Pick another theme and delete the file.
 
 ## Verification
 
-Current digest: `sha256:eebc1ce805a647445ff9e28e70d6e83b4b316c3614742a6c1ab900848fb3ca6c`
+Current digest: `sha256:822b7c16d589839d3aa110d959eb6864f455f49b571fe3e35aa1b8c6d7fc4eb4`
 
 Print it yourself with `python3 tools/build.py digest zed`. It covers these files:
 

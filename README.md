@@ -134,7 +134,7 @@ Umber Calm is in early development. Every port is generated from the app's docum
 
 <!-- ports:begin -->
 <details open>
-<summary><b>✅ supported (12)</b>: tested in the real app, on the exact files</summary>
+<summary><b>✅ supported (11)</b>: tested in the real app, on the exact files</summary>
 
 | App | Category | Download | Target version | Verified on | Notes |
 |---|---|---|---|---|---|
@@ -144,17 +144,16 @@ Umber Calm is in early development. Every port is generated from the app's docum
 | Zellij | multiplexer | [ports/zellij/](ports/zellij/) | 0.45.1 | 0.45.1 · macOS 26.6.2 |  |
 | Starship | shell | [ports/starship/](ports/starship/) | 1.20 | 1.27.0 · macOS 26.6.2 |  |
 | Fresh | editor | [ports/fresh/](ports/fresh/) | 0.5.4 | 0.5.7 · macOS 26.6.2 | ⚠️ Fresh leaves the cursor color to the terminal: the cursor is orange when the terminal runs Umber Calm (or sets an orange cursor), whatever the theme says. It also paints some colors in code that no theme reaches: the git gutter and its scrollbar marks (green, orange and red), the gutter marks of `fresh --diff`, and the embedded terminal's 16 colors, which come from VS Code's defaults. |
-| Kiro IDE | editor | [ports/kiro/](ports/kiro/) | 1.4.26 | 1.4.86 · macOS 26.6.2 |  |
+| Kiro IDE | editor | [ports/kiro/](ports/kiro/) | 1.4.26 | 1.5.11 · macOS 26.6.2 |  |
 | Neovim | editor | [ports/neovim/](ports/neovim/README.md) | 0.10 | 0.12.6 · macOS 26.6.2 |  |
-| VS Code | editor | [ports/vscode/](ports/vscode/) | 1.95 (min 1.95.0) | 1.144.1 · macOS 26.6.2 |  |
+| VS Code | editor | [ports/vscode/](ports/vscode/) | 1.95 (min 1.95.0) | 1.147.0 · macOS 26.6.2 |  |
 | Claude Code | ai | [ports/claude-code/](ports/claude-code/) | 2.1.319 | 2.1.319 · macOS 26.6.2 | ⚠️ Claude Code paints some colors outside the theme's reach. Inline code in replies takes its color from the base theme by name, so it stays the terminal's bright blue (#9DC2C5) whatever the theme sets (https://github.com/anthropics/claude-code/issues/98920). Its diff view rounds theme colors to the terminal's 256-color set, which turns tinted rows into the same grey and shifts green and red, so the theme leaves the six diff colors to the terminal, which paints them in Umber Calm's green and red (https://github.com/anthropics/claude-code/issues/85660). The mascot and agents you color orange are orange outside focus. |
 | OpenCode | ai | [ports/opencode/](ports/opencode/) | 2.2.5 | 2.2.5 · macOS 26.6.2 | ⚠️ OpenCode draws the main prompt's cursor in the text color and its bar in the agent's color, so neither is orange; dialogs, forms and the selected file are. It paints code builtins, built-in types and tags with its error color, so `string`, `null` and `<div>` are red in code, and it draws the markdown rule in a fixed gray. The file is a v2 theme document, which OpenCode reads but does not document yet; OpenCode 1 cannot read it. |
-| Orca | ai | [ports/orca/](ports/orca/) | main (cadff971) (min 1.4.246) | 1.4.302 · macOS 26.6.2 | ⚠️ Orca paints some colors in code that no theme reaches. The code editor takes its cursor from the focus ring, so it is orange. Before Orca 1.4.260 the editor also takes its selection from the ring, so selections there are tinted orange (the ring at 30 %, 15 % when the editor is not focused) and comments inside a selection read about 2.7:1. The editor colors bracket pairs with Monaco's defaults (gold, orchid and blue). Agent status dots use Orca's own amber, trust and approval dialogs keep Orca's colors, and program icons keep their own. |
 
 </details>
 
 <details>
-<summary><b>🧪 experimental (45)</b>: format confirmed, not yet tested in the app</summary>
+<summary><b>🧪 experimental (46)</b>: format confirmed, not yet tested in the app</summary>
 
 | App | Category | Download | Target version | Verified on | Notes |
 |---|---|---|---|---|---|
@@ -201,6 +200,7 @@ Umber Calm is in early development. Every port is generated from the app's docum
 | Tailwind CSS v4 | web | [ports/tailwind/](ports/tailwind/) | 4.0 | — |  |
 | aider | ai | [ports/aider/](ports/aider/) | 0.70 | — |  |
 | Kiro Crew | ai | [ports/kiro-crew/](ports/kiro-crew/) | 0.9.0 | 0.9.0 · Linux 24.04 | ⚠️ Kiro Crew paints code blocks (highlight.js, One Dark) and code and diff views (Shiki, pierre-dark) with fixed syntax colors that no theme pack can change; only comments, JSON tool details and the git panel diff follow the palette. The settings navigation icons sit on fixed colored tiles (`--tile-*`, orange and red among them) that a level-0 pack cannot set. The accent (blue) also draws its global keyboard-focus outline and terminal cursor; only text fields take the orange focus ring. The terminal derives black (the background) and the bright colors itself. |
+| Orca | ai | [ports/orca/](ports/orca/) | main (cadff971) (min 1.4.246) | 1.4.302 · macOS 26.6.2 | ⚠️ Orca paints some colors in code that no theme reaches. The code editor takes its cursor from the focus ring, so it is orange. Before Orca 1.4.260 the editor also takes its selection from the ring, so selections there are tinted orange (the ring at 30 %, 15 % when the editor is not focused) and comments inside a selection read about 2.7:1. The editor colors bracket pairs with Monaco's defaults (gold, orchid and blue). Agent status dots use Orca's own amber, trust and approval dialogs keep Orca's colors, and program icons keep their own. |
 | Tinted Theming (base24) | scheme | [ports/base24/](ports/base24/) | base24 0.2 | — |  |
 | JSON palette | data | [ports/json/](ports/json/) | schema 1 | — |  |
 
@@ -239,10 +239,10 @@ A tier is supported only while its last real-app test covers the exact files you
 | CSS variables | 🧪 experimental | — |  |  | `c71d8fe00710` |  |
 | delta | 🧪 experimental | — |  |  | `f58577a5c18d` |  |
 | dircolors (ls) | 🧪 experimental | — |  |  | `83b2b3860ea3` |  |
-| Discord | 🟡 candidate | — |  |  | `205ed35872db` |  |
+| Discord | 🟡 candidate | — |  |  | `d053be45d3af` |  |
 | dunst | 🧪 experimental | — |  |  | `f4fa23a8cbe9` |  |
 | eza | 🧪 experimental | — |  |  | `fa152632b3dc` |  |
-| Firefox | 🧪 experimental | — |  |  | `db034fd9b642` |  |
+| Firefox | 🧪 experimental | — |  |  | `daa8494fdb33` |  |
 | fish | 🧪 experimental | — |  |  | `e4966f821b52` |  |
 | foot | 🧪 experimental | — |  |  | `42fcd76b7cfe` |  |
 | Fresh | ✅ supported | 2026-11-07 | 0.5.7 | macOS 26.6.2 | `19a6ab041f94` |  |
@@ -256,19 +256,19 @@ A tier is supported only while its last real-app test covers the exact files you
 | Herdr TUI | 🧪 experimental | 2026-09-29 (earlier revision) | 0.9.1 | macOS 26.6.2 | `c32f22d9ce1d` |  |
 | i3 | 🧪 experimental | — |  |  | `0a15928b0b45` |  |
 | iTerm2 | 🧪 experimental | — |  |  | `6889e9ce81d5` |  |
-| JetBrains IDEs | 🧪 experimental | — |  |  | `e670a288a475` |  |
-| JSON palette | 🧪 experimental | — |  |  | `1a2d7d3a01e1` |  |
+| JetBrains IDEs | 🧪 experimental | — |  |  | `8dd0f9c04af3` |  |
+| JSON palette | 🧪 experimental | — |  |  | `3f3d607ff5c7` |  |
 | KDE Plasma | 🧪 experimental | — |  |  | `dd488b671004` |  |
 | Kiro Crew | 🧪 experimental | 2026-10-25 (earlier revision) | 0.9.0 | Linux 24.04 | `b837cb537027` |  |
-| Kiro IDE | ✅ supported | 2026-11-07 | 1.4.86 | macOS 26.6.2 | `20567f60da13` |  |
+| Kiro IDE | ✅ supported | 2026-12-10 | 1.5.11 | macOS 26.6.2 | `042adab0e1a4` |  |
 | Kitty | 🧪 experimental | — |  |  | `c646e3ef71c8` |  |
 | Konsole | 🧪 experimental | — |  |  | `563d60e1e6f0` |  |
 | lazygit | 🧪 experimental | — |  |  | `c915507922a2` |  |
 | Moshi | 🧪 experimental | 2026-11-02 (earlier revision) | 3.2.2 | iOS 27.3 | `ca6dce14efbc` |  |
 | Neovim | ✅ supported | 2026-11-07 | 0.12.6 | macOS 26.6.2 | `ed774b57c799` |  |
-| Obsidian | 🧪 experimental | — |  |  | `5713f2513941` |  |
+| Obsidian | 🧪 experimental | — |  |  | `0bd7fa9335a5` |  |
 | OpenCode | ✅ supported | 2026-11-07 | 2.2.5 | macOS 26.6.2 | `fa6fce334e3f` |  |
-| Orca | ✅ supported | 2026-12-10 | 1.4.302 | macOS 26.6.2 | `7073c14f6c87` |  |
+| Orca | 🧪 experimental | 2026-12-10 (earlier revision) | 1.4.302 | macOS 26.6.2 | `25ec4ea031c1` |  |
 | Ptyxis | 🟡 candidate | — |  |  | `4aa24eb96b4d` |  |
 | qt5ct / qt6ct | 🟡 candidate | — |  |  | `2608019f3897` |  |
 | rofi | 🧪 experimental | — |  |  | `f19ccbb7af97` |  |
@@ -284,7 +284,7 @@ A tier is supported only while its last real-app test covers the exact files you
 | Vim | 🧪 experimental | — |  |  | `57437cc42539` |  |
 | Vimium | 🟡 candidate | — |  |  | `8f4ba2ce1097` |  |
 | Vivaldi | 🟡 candidate | — |  |  | `d798edf8ec2e` |  |
-| VS Code | ✅ supported | 2026-11-07 | 1.144.1 | macOS 26.6.2 | `ae0a050733a1` |  |
+| VS Code | ✅ supported | 2026-12-10 | 1.147.0 | macOS 26.6.2 | `609b0445fc3a` |  |
 | Waybar | 🧪 experimental | — |  |  | `f055dac24595` |  |
 | WezTerm | ✅ supported | 2026-11-07 | 20260901 | macOS 26.6.2 | `a8fbc485f7f2` |  |
 | Windows Terminal | 🧪 experimental | — |  |  | `82d37fd73d36` |  |
@@ -292,7 +292,7 @@ A tier is supported only while its last real-app test covers the exact files you
 | Xresources (xterm, urxvt; st with the xresources patch) | 🧪 experimental | — |  |  | `7f9c13453c88` |  |
 | yazi | 🧪 experimental | — |  |  | `b2a69ec86e80` |  |
 | zathura | 🧪 experimental | — |  |  | `a687ceefae88` |  |
-| Zed | 🧪 experimental | — |  |  | `eebc1ce805a6` |  |
+| Zed | 🧪 experimental | — |  |  | `822b7c16d589` |  |
 | Zellij | ✅ supported | 2026-11-07 | 0.45.1 | macOS 26.6.2 | `b6864ab7f4b7` |  |
 <!-- verification:end -->
 

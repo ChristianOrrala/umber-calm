@@ -23,7 +23,7 @@ Remove it in about:addons (or restart for the temporary add-on).
 
 ## Verification
 
-Current digest: `sha256:db034fd9b642a867f0f7268e19560bc998cebef29ccf43482ec652e37261273f`
+Current digest: `sha256:daa8494fdb337a8e249e77958455268149df9857b940e052ac08eb34b8423bab`
 
 Print it yourself with `python3 tools/build.py digest firefox`. It covers these files:
 
