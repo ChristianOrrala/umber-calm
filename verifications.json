@@ -267,6 +267,16 @@
       "os": "macOS",
       "os_version": "26.6.2",
       "status": "verified"
+    },
+    {
+      "app_version": "1.4.302",
+      "date": "2026-12-10",
+      "digest": "sha256:7073c14f6c87d0db29b7430da48d61a125c840b31d6b01d014fcda879d8df0f8",
+      "evidence": "",
+      "note": "New tokens checked on Orca 1.4.300 and the rest of the checklist on 1.4.302; the theme files are the same in both.",
+      "os": "macOS",
+      "os_version": "26.6.2",
+      "status": "verified"
     }
   ],
   "starship": [

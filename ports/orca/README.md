@@ -2,11 +2,11 @@
 
 > ⚠️ **Warning:** Orca paints some colors in code that no theme reaches. The code editor takes its cursor from the focus ring, so it is orange. Before Orca 1.4.260 the editor also takes its selection from the ring, so selections there are tinted orange (the ring at 30 %, 15 % when the editor is not focused) and comments inside a selection read about 2.7:1. The editor colors bracket pairs with Monaco's defaults (gold, orchid and blue). Agent status dots use Orca's own amber, trust and approval dialogs keep Orca's colors, and program icons keep their own.
 
-Tier: 🧪 experimental (the last verification was for an earlier revision of these files)
+Tier: ✅ supported
 
 Target version: main (cadff971) · Minimum version: 1.4.246 · Format documentation: https://github.com/stablyai/orca/blob/main/docs/reference/plugin-themes.md
 
-Verified on: 1.4.253 · macOS 26.6.2 (2026-11-08)
+Verified on: 1.4.302 · macOS 26.6.2 (2026-12-10)
 
 ## Install
 
@@ -42,6 +42,7 @@ Print it yourself with `python3 tools/build.py digest orca`. It covers these fil
 
 | Date | Result | App version | OS | OS version | Note | Evidence | Digest |
 |---|---|---|---|---|---|---|---|
+| 2026-12-10 | ✅ verified | 1.4.302 | macOS | 26.6.2 | New tokens checked on Orca 1.4.300 and the rest of the checklist on 1.4.302; the theme files are the same in both. |  | `7073c14f6c87` |
 | 2026-11-08 | ✅ verified | 1.4.253 | macOS | 26.6.2 | Agent chat not checked: Orca 1.4.253 skips the chat tokens. Terminal selection not on screen. |  | `784b295cba54` |
 
 Generated from ports.toml and verifications.json — do not edit. MIT License — see the repository LICENSE.
